@@ -279,6 +279,9 @@ void PackageDownloader::download() try {
     auto removal_enforced = p_impl->keep_packages.has_value() && !p_impl->keep_packages.value();
     auto keep_enforced = p_impl->keep_packages.has_value() && p_impl->keep_packages.value();
     if (removal_enforced || (!keep_enforced && removal_configured)) {
+        // Skip persisting checksums as these will be deleted after the transaction.
+        flags = static_cast<LrPackageDownloadFlag>(flags | LR_PACKAGEDOWNLOAD_TRANSIENT);
+
         std::vector<std::string> package_paths;
         std::transform(
             p_impl->targets.begin(),
