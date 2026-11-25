@@ -201,6 +201,14 @@ def given_i_successfully_execute_rpm_with_args(context, args):
     assert_exitcode(context, 0)
 
 
+@behave.step("I assert package \"{package}\" is installed")
+def assert_package_installed(context, package):
+    """rpm -q also accepts full NEVRA (e.g. "one-2-1.noarch") which allows
+    asserting the exact installed version."""
+    context.execute_steps(u"When I execute rpm with args \"-q {0}\"".format(package))
+    assert_exitcode(context, 0)
+
+
 @behave.step("I set config option \"{option}\" to \"{value}\"")
 def step_impl(context, option, value):
     if "setopts" not in context.dnf:
