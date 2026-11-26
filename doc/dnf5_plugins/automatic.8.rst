@@ -48,6 +48,9 @@ Options
 ``--timer``
     | Apply random delay before execution.
 
+``--dump-config``
+    |  Print dnf-automatic configuration values, excluding the main [base] configuration, to stdout.
+
 The following options can be used to override values from the configuration file.
 
 ``--downloadupdates``
