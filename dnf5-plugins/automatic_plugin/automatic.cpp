@@ -495,6 +495,7 @@ void AutomaticCommand::run() {
         }
     }
 
+    bool email_delivery_failed = false;
     auto emit_no_updates = config_automatic.config_emitters.emit_no_updates.get_value();
     if (emit_no_updates || !success || !transaction.empty())
         for (const auto & emitter_name : config_automatic.config_emitters.emit_via.get_value()) {
@@ -516,7 +517,12 @@ void AutomaticCommand::run() {
                 logger.warning(_("Unknown report emitter for dnf5 automatic: \"{}\"."), emitter_name);
                 continue;
             }
-            emitter->notify();
+            try {
+                emitter->notify();
+            } catch (const EmailDeliveryError & ex) {
+                std::cerr << libdnf5::utils::sformat(_("Failed to send email: {}"), ex.what()) << std::endl;
+                email_delivery_failed = true;
+            }
         }
 
     if (!success) {
@@ -530,6 +536,9 @@ void AutomaticCommand::run() {
             throw libdnf5::cli::CommandExitError(
                 1, M_("Error: reboot command returned nonzero exit code: {}"), WEXITSTATUS(rc));
         }
+    }
+    if (email_delivery_failed) {
+        throw libdnf5::cli::SilentCommandExitError(3);
     }
 }
 
