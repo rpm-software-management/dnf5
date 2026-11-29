@@ -100,3 +100,26 @@ Given I use repository "dnf-ci-fedora"
      <REPOSYNC>
      """
   And stdout is empty
+
+
+@gh-dnf5-3011
+Scenario: check-upgrade reports replacements when no same-name upgrade is available
+Given I use repository "obsoletes-yum"
+  And I successfully execute dnf with args "install wood-1.0"
+ When I execute dnf with args "check-upgrade --exclude=wood-2.0*"
+ Then the exit code is 100
+  And stdout contains "Obsoleting packages"
+  And stdout contains "iron.x86_64"
+  And stdout contains "copper.x86_64"
+  And stdout contains "wood.x86_64"
+ When I execute dnf with args "check-upgrade wood --exclude=wood-2.0*"
+ Then the exit code is 100
+  And stdout contains "iron.x86_64"
+  And stdout contains "copper.x86_64"
+ When I execute dnf with args "check-upgrade copper --exclude=wood-2.0*"
+ Then the exit code is 100
+  And stdout contains "copper.x86_64"
+  And stdout does not contain "iron.x86_64"
+ When I execute dnf with args "check-upgrade --exclude=wood-2.0* --setopt=obsoletes=0"
+ Then the exit code is 0
+  And stdout is empty
