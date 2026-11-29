@@ -105,11 +105,25 @@ void History::dbus_register() {
 #endif
 }
 
-dnfdaemon::KeyValueMap history_package_to_map(const libdnf5::transaction::Package & trans_pkg) {
+dnfdaemon::KeyValueMap history_package_to_map(
+    const libdnf5::transaction::Package & trans_pkg, const std::vector<std::string> & attrs) {
     dnfdaemon::KeyValueMap dbus_package;
-    dbus_package.emplace("name", trans_pkg.get_name());
-    dbus_package.emplace("arch", trans_pkg.get_arch());
-    dbus_package.emplace("evr", get_evr(trans_pkg));
+    for (const auto & attr : attrs) {
+        switch (package_attribute_from_string(attr)) {
+            case PackageAttribute::name:
+                dbus_package.emplace(attr, trans_pkg.get_name());
+                break;
+            case PackageAttribute::arch:
+                dbus_package.emplace(attr, trans_pkg.get_arch());
+                break;
+            case PackageAttribute::evr:
+                dbus_package.emplace(attr, get_evr(trans_pkg));
+                break;
+            default:
+                // Other recognized attributes are unavailable for removed packages.
+                break;
+        }
+    }
     return dbus_package;
 }
 
@@ -274,7 +288,7 @@ sdbus::MethodReply History::recent_changes(sdbus::MethodCall & call) {
                     }
                 } else {
                     if (removed_requested) {
-                        auto removed_map = history_package_to_map(pkg);
+                        auto removed_map = history_package_to_map(pkg, pkg_attrs);
                         removed_map.emplace("transaction_time", latest_trans_time[pkg_key]);
                         out_removed.push_back(std::move(removed_map));
                     }

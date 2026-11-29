@@ -54,8 +54,10 @@ along with libdnf.  If not, see <https://www.gnu.org/licenses/>.
         option is set, advisories for all versions between the original and currently
         installed versions are also included.
 
-        For removed packages, only the name, arch, and evr of the removed
-        version are provided.
+        For removed packages, only the requested subset of name, arch, and evr
+        is returned. Other recognized package attributes, such as summary, are
+        omitted. An unrecognized attribute name raises an error when converting
+        a package.
 
         All packages in the output include a "transaction_time" attribute
         (uint64, unix timestamp) indicating when the transaction that caused

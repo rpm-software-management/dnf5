@@ -71,6 +71,9 @@ enum class PackageAttribute {
     group
 };
 
+/// Look up a package attribute by name, throwing if it is unsupported.
+PackageAttribute package_attribute_from_string(const std::string & name);
+
 dnfdaemon::KeyValueMap package_to_map(
     const libdnf5::rpm::Package & libdnf_package, const std::vector<std::string> & attributes);
 
