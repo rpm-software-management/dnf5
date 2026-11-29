@@ -139,17 +139,33 @@ void CheckUpgradeCommand::run() {
         }
     }
 
-    // Only consider updates from the highest priority repo. Must be done
-    // before `filter_upgrades()` since the filter needs to consider
-    // currently-installed packages as well as upgrades.
-    upgrades_query.filter_priority();
-
-    upgrades_query.filter_upgrades();
-
-    upgrades_query.filter_arch(std::vector<std::string>{"src", "nosrc"}, libdnf5::sack::QueryCmp::NOT_EXACT);
-
     libdnf5::rpm::PackageQuery installed_query(ctx.get_base());
     installed_query.filter_installed();
+
+    // Only consider updates from the highest priority repo.
+    upgrades_query.filter_priority();
+    libdnf5::rpm::PackageQuery obsoletes_query(upgrades_query);
+    if (config.get_obsoletes_option().get_value()) {
+        obsoletes_query.filter_obsoletes(installed_query);
+        if (!pkg_specs.empty()) {
+            // A spec can also name the installed package being replaced.
+            libdnf5::rpm::PackageQuery selected_installed(upgrades_query);
+            selected_installed.filter_installed();
+            if (!selected_installed.empty()) {
+                libdnf5::rpm::PackageQuery replacements(full_package_query);
+                replacements.filter_priority();
+                replacements.filter_obsoletes(selected_installed);
+                obsoletes_query |= replacements;
+            }
+        }
+        obsoletes_query.filter_available();
+    } else {
+        obsoletes_query.clear();
+    }
+    upgrades_query.filter_upgrades();
+    libdnf5::rpm::PackageQuery candidates(upgrades_query);
+    candidates |= obsoletes_query;
+    candidates.filter_arch(std::vector<std::string>{"src", "nosrc"}, libdnf5::sack::QueryCmp::NOT_EXACT);
 
     if (minimal->get_value()) {
         if ((advisory_name->get_value().empty() && !advisory_security->get_value() && !advisory_bugfix->get_value() &&
@@ -164,7 +180,7 @@ void CheckUpgradeCommand::run() {
     }
 
     // filter by advisory flags, e.g. `--security`
-    size_t size_before_filter_advisories = upgrades_query.size();
+    size_t size_before_filter_advisories = candidates.size();
     ErrorHandling error_mode = determine_error_mode(ctx, false);
     auto advisories = advisory_query_from_cli_input(
         ctx.get_base(),
@@ -178,20 +194,20 @@ void CheckUpgradeCommand::run() {
         advisory_cve->get_value(),
         error_mode);
     if (advisories.has_value()) {
-        upgrades_query.filter_latest_unresolved_advisories(
+        candidates.filter_latest_unresolved_advisories(
             std::move(advisories.value()), installed_query, libdnf5::sack::QueryCmp::GTE);
     }
 
     if (minimal->get_value()) {
         // when minimal is requested, keep only the earliest version
-        upgrades_query.filter_earliest_evr();
+        candidates.filter_earliest_evr();
     } else {
         // Last, only include latest upgrades
-        upgrades_query.filter_latest_evr();
+        candidates.filter_latest_evr();
     }
 
-    libdnf5::rpm::PackageQuery obsoletes_query(upgrades_query);
-    obsoletes_query.filter_obsoletes(installed_query);
+    upgrades_query &= candidates;
+    obsoletes_query &= candidates;
 
     // prepare a map of obsoleted packages {obsoleter_id: [obsoleted_pkgs]}
     std::map<libdnf5::rpm::PackageId, std::vector<libdnf5::rpm::Package>> obsoletes;
