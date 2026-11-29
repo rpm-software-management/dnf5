@@ -361,6 +361,10 @@ Given I use repository "dnf-ci-fedora-updates"
   And I successfully execute dnf with args "upgrade --offline"
   And file "/usr/lib/sysimage/libdnf5/offline/offline-transaction-state.toml" exists
   And file "/usr/lib/sysimage/libdnf5/offline/transaction.json" exists
+ When I execute dnf with args "install flac --setopt=tsflags=test"
+ Then the exit code is 0
+  And stderr does not contain "will be invalidated"
+  And stderr does not contain "has been invalidated"
  When I execute dnf with args "install flac"
  Then the exit code is 0
   And stderr contains lines matching
@@ -376,6 +380,10 @@ Given I use repository "dnf-ci-fedora-updates"
     .*/dnf upgrade --offline
   To reschedule, run the command above. To clean up, run `dnf5 offline clean`.
   """
+ When I execute dnf with args "remove flac"
+ Then the exit code is 0
+  And stderr does not contain "will be invalidated"
+  And stderr does not contain "has been invalidated"
 
 
 @bz2467655

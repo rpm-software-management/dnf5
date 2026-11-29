@@ -608,11 +608,20 @@ void Context::Impl::download_and_run(libdnf5::base::Transaction & transaction) {
     }
 
     auto state = libdnf5::offline::OfflineTransactionState::from_base(base);
-    if (state.is_pending()) {
+    const auto & tsflags = base.get_config().get_tsflags_option().get_value();
+    if (state.is_pending() && std::ranges::find(tsflags, "test") == tsflags.end()) {
         auto cmd_line = state.get_data().get_cmd_line();
-        state.invalidate();
+        try {
+            state.invalidate();
+        } catch (const std::exception & ex) {
+            print_error(libdnf5::utils::sformat(
+                _("Transaction completed, but failed to invalidate the offline transaction: {}"), ex.what()));
+            return;
+        }
         print_error(_("Warning: Pending offline transaction has been invalidated."));
-        if (!cmd_line.empty()) {
+        if (cmd_line == "dnf5daemon-server") {
+            print_error(_("To clean up, run `dnf5 offline clean`."));
+        } else if (!cmd_line.empty()) {
             print_error(libdnf5::utils::sformat(_("To reschedule, run: {}"), cmd_line));
         }
     }
