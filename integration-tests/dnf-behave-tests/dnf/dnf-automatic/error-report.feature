@@ -66,3 +66,18 @@ Scenario: {body} substituted in command_format for command emitter
     """
     Transaction failed: Rpm transaction failed.
     """
+
+
+@gh-dnf5-2292
+Scenario: Transaction failure takes precedence over mail delivery failure
+Given I create file "/etc/dnf/automatic.conf" with
+    """
+    [emitters]
+    emit_via = command_email
+    [command_email]
+    command_format = "exit 42"
+    """
+  And I successfully execute dnf with args "install test-1.0"
+ When I execute dnf with args "automatic --installupdates"
+ Then the exit code is 1
+  And stderr contains "Mail command exited with status 42"

@@ -27,12 +27,17 @@
 #include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/format.hpp>
 #include <sdbus-c++/sdbus-c++.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
+#include <cerrno>
 #include <cstdio>
+#include <cstring>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <map>
+#include <memory>
 
 namespace dnf5 {
 
@@ -149,12 +154,41 @@ void EmitterCommandEmail::notify() {
         fmt::arg("email_from", quote(email_from)),
         fmt::arg("email_to", email_to));
 
-    FILE * command_pipe = popen(command_string.c_str(), "w");
-    if (command_pipe) {
-        std::string stdin_format = config_automatic.config_command_email.stdin_format.get_value();
-        fputs(libdnf5::utils::sformat(stdin_format, fmt::arg("body", output_stream.str())).c_str(), command_pipe);
-        std::fflush(command_pipe);
-        pclose(command_pipe);
+    const auto & stdin_format = config_automatic.config_command_email.stdin_format.get_value();
+    const auto body = libdnf5::utils::sformat(stdin_format, fmt::arg("body", output_stream.str()));
+    // Some mail commands use {body} in their arguments and never read stdin. A file
+    // lets them exit early without a broken pipe interrupting the other emitters.
+    std::unique_ptr<FILE, int (*)(FILE *)> input(std::tmpfile(), &std::fclose);
+    if (!input || std::fwrite(body.data(), 1, body.size(), input.get()) != body.size() ||
+        std::fseek(input.get(), 0, SEEK_SET) != 0) {
+        throw EmailDeliveryError(std::strerror(errno));
+    }
+    const int input_fd = fileno(input.get());
+    const auto child = fork();
+    if (child == -1) {
+        throw EmailDeliveryError(std::strerror(errno));
+    }
+    if (child == 0) {
+        if (input_fd != STDIN_FILENO) {
+            if (dup2(input_fd, STDIN_FILENO) == -1) {
+                _exit(126);
+            }
+            close(input_fd);
+        }
+        execl("/bin/sh", "sh", "-c", command_string.c_str(), static_cast<char *>(nullptr));
+        _exit(127);
+    }
+    int status;
+    while (waitpid(child, &status, 0) == -1) {
+        if (errno != EINTR) {
+            throw EmailDeliveryError(std::strerror(errno));
+        }
+    }
+    if (WIFSIGNALED(status)) {
+        throw EmailDeliveryError(libdnf5::utils::sformat(_("Mail command terminated by signal {}"), WTERMSIG(status)));
+    }
+    if (WEXITSTATUS(status) != 0) {
+        throw EmailDeliveryError(libdnf5::utils::sformat(_("Mail command exited with status {}"), WEXITSTATUS(status)));
     }
 }
 
@@ -184,11 +218,18 @@ void EmitterEmail::notify() {
             // TODO(mblaha): option for switching the debugging messages on?
             // curl_easy_setopt(curl, CURLOPT_VERBOSE, 1L);
 
-            curl_easy_setopt(curl, CURLOPT_NETRC, CURL_NETRC_OPTIONAL);
+            // Keep the first setup error and only send a fully configured message.
+            auto setopt = [&](CURLoption option, auto value) {
+                if (res == CURLE_OK) {
+                    res = curl_easy_setopt(curl, option, value);
+                }
+            };
+
+            setopt(CURLOPT_NETRC, static_cast<long>(CURL_NETRC_OPTIONAL));
 
             const char * protocol = "smtp";
             if (tls == "starttls") {
-                curl_easy_setopt(curl, CURLOPT_USE_SSL, (long)CURLUSESSL_ALL);
+                setopt(CURLOPT_USE_SSL, (long)CURLUSESSL_ALL);
             } else if (tls == "yes") {
                 protocol = "smtps";
             }
@@ -198,28 +239,39 @@ void EmitterEmail::notify() {
                 protocol,
                 config_automatic.config_email.email_host.get_value(),
                 config_automatic.config_email.email_port.get_value());
-            curl_easy_setopt(curl, CURLOPT_URL, email_host.c_str());
+            setopt(CURLOPT_URL, email_host.c_str());
 
-            curl_easy_setopt(curl, CURLOPT_MAIL_FROM, from.c_str());
+            setopt(CURLOPT_MAIL_FROM, from.c_str());
 
             for (const auto & eml : to) {
-                recipients = curl_slist_append(recipients, eml.c_str());
+                auto * list = curl_slist_append(recipients, eml.c_str());
+                if (!list) {
+                    res = CURLE_OUT_OF_MEMORY;
+                    break;
+                }
+                recipients = list;
             }
-            curl_easy_setopt(curl, CURLOPT_MAIL_RCPT, recipients);
+            setopt(CURLOPT_MAIL_RCPT, recipients);
 
             FILE * payload_file = fmemopen(payload.data(), payload.size(), "r");
-            curl_easy_setopt(curl, CURLOPT_READDATA, payload_file);
-
-            curl_easy_setopt(curl, CURLOPT_UPLOAD, 1L);
-
-            res = curl_easy_perform(curl);
-            fclose(payload_file);
-            if (res != CURLE_OK) {
-                std::cerr << "libcurl error while sending e-mail: " << curl_easy_strerror(res) << std::endl;
+            if (payload_file) {
+                setopt(CURLOPT_READDATA, payload_file);
+                setopt(CURLOPT_UPLOAD, 1L);
+                if (res == CURLE_OK) {
+                    res = curl_easy_perform(curl);
+                }
+                fclose(payload_file);
+            } else {
+                res = CURLE_READ_ERROR;
             }
 
             curl_slist_free_all(recipients);
             curl_easy_cleanup(curl);
+        } else {
+            res = CURLE_FAILED_INIT;
+        }
+        if (res != CURLE_OK) {
+            throw EmailDeliveryError(curl_easy_strerror(res));
         }
     }
 }
