@@ -786,8 +786,17 @@ void RepoDownloader::add_countme_flag(DownloadData & download_data, LibrepoHandl
     if ((metalink.empty() || metalink.get_value().empty()) && (mirrorlist.empty() || mirrorlist.get_value().empty()))
         return;
 
-    if (!std::filesystem::is_directory(config.get_persistdir())) {
-        std::filesystem::create_directories(config.get_persistdir());
+    try {
+        if (!std::filesystem::is_directory(config.get_persistdir())) {
+            std::filesystem::create_directories(config.get_persistdir());
+        }
+    } catch (const std::exception & ex) {
+        logger.info(
+            "countme: skipping repo \"{}\": persistdir \"{}\" is not usable: {}",
+            config.get_id(),
+            config.get_persistdir(),
+            ex.what());
+        return;
     }
 
     // Load the cookie
@@ -858,7 +867,15 @@ void RepoDownloader::add_countme_flag(DownloadData & download_data, LibrepoHandl
     }
 
     // Save the cookie
-    utils::fs::File(file_path, "w").write(fmt::format("{} {} {} {}", COUNTME_VERSION, epoch, win, budget));
+    try {
+        utils::fs::File(file_path, "w").write(fmt::format("{} {} {} {}", COUNTME_VERSION, epoch, win, budget));
+    } catch (const std::exception & ex) {
+        logger.info(
+            "countme: failed to save cookie for repo \"{}\" to \"{}\": {}",
+            config.get_id(),
+            file_path.string(),
+            ex.what());
+    }
 }
 
 
