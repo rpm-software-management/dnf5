@@ -5,10 +5,8 @@ Feature: Test transasction output
 @bz1794856
 Scenario: Check whitespace between columns with long values in transaction table
 Given I use repository "dnf-ci-thirdparty"
-  And I set environment variable "DNF5_FORCE_COLUMNS" to "500"
  When I execute dnf with args "clean all"
- # Piping to grep forces DNF to print into a non-interactive terminal; DNF5_FORCE_COLUMNS
- # keeps the columns wide enough that the long values are shown in full (not truncated).
+ # Piping to grep is forcing DNF to print into non standard terminal which is by default limited to 80 columns.
   And I execute "eval dnf5 -y --releasever={context.dnf.releasever} --installroot={context.dnf.installroot} --disableplugin='*' install forTestingPurposesWeEvenHaveReallyLongVersions | grep -v xxxxxx" in "{context.dnf.installroot}"
  Then the exit code is 0
   And Transaction is following
@@ -22,10 +20,8 @@ Given I use repository "dnf-ci-thirdparty"
 @bz1794856
 Scenario: Check whitespace between columns with long values in transaction table
 Given I use repository "dnf-ci-thirdparty"
-  And I set environment variable "DNF5_FORCE_COLUMNS" to "500"
  When I execute dnf with args "clean all"
- # Piping to grep forces DNF to print into a non-interactive terminal; DNF5_FORCE_COLUMNS
- # keeps the columns wide enough that the long values are shown in full (not truncated).
+ # Piping to grep is forcing DNF to print into non standard terminal which is by default limited to 80 columns.
   And I execute "eval dnf5 -y --releasever={context.dnf.releasever} --installroot={context.dnf.installroot} --setopt=module_platform_id={context.dnf.module_platform_id} --disableplugin='*' install forTestingPurposesWeEvenHaveReallyLongVersions | grep -v xxxxxx" in "{context.dnf.installroot}"
  Then the exit code is 0
   And Transaction is following

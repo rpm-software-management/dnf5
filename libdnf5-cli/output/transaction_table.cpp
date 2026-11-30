@@ -17,11 +17,6 @@
 // You should have received a copy of the GNU Lesser General Public License
 // along with libdnf.  If not, see <https://www.gnu.org/licenses/>.
 
-// For wcwidth()
-#ifndef _XOPEN_SOURCE
-#define _XOPEN_SOURCE
-#endif
-
 #include "libdnf5-cli/output/transaction_table.hpp"
 
 #include "smartcols_table_wrapper.hpp"
@@ -38,14 +33,11 @@
 #include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/to_underlying.hpp>
 #include <libsmartcols/libsmartcols.h>
-#include <wchar.h>
 
 #include <algorithm>
 #include <cstdlib>
-#include <cwchar>
 #include <map>
 #include <optional>
-#include <unordered_map>
 #include <unordered_set>
 
 namespace libdnf5::cli::output {
@@ -77,74 +69,6 @@ const char * action_color(libdnf5::transaction::TransactionItemAction action) {
 }
 
 constexpr const char * SKIPPED_COLOR = "red";
-
-
-// Number of terminal columns occupied by a (possibly multi-byte, UTF-8) string.
-size_t display_width(const char * data) {
-    if (data == nullptr) {
-        return 0;
-    }
-    size_t width = 0;
-    std::mbstate_t state{};
-    const char * p = data;
-    size_t remaining = std::char_traits<char>::length(data);
-    while (remaining > 0) {
-        wchar_t wc;
-        size_t len = std::mbrtowc(&wc, p, remaining, &state);
-        if (len == 0) {
-            break;
-        }
-        if (len == static_cast<size_t>(-1) || len == static_cast<size_t>(-2)) {
-            // Invalid/incomplete sequence: count one column and resync.
-            width += 1;
-            p += 1;
-            remaining -= 1;
-            state = std::mbstate_t{};
-            continue;
-        }
-        int w = wcwidth(wc);
-        if (w > 0) {
-            width += static_cast<size_t>(w);
-        }
-        p += len;
-        remaining -= len;
-    }
-    return width;
-}
-
-
-// Translate the libsmartcols color names used by this table into ANSI escape
-// sequences, so a manually printed line matches the table's coloring. Returns an
-// empty string for unknown names (or if the value already is a raw escape).
-std::string color_name_to_ansi(const char * name) {
-    if (name == nullptr) {
-        return "";
-    }
-    const std::string n(name);
-    if (n == "bold") {
-        return "\033[1m";
-    }
-    if (n == "halfbright") {
-        return "\033[2m";
-    }
-    if (n == "red") {
-        return "\033[31m";
-    }
-    if (n == "green") {
-        return "\033[32m";
-    }
-    if (n == "brown") {
-        return "\033[33m";
-    }
-    if (n == "magenta") {
-        return "\033[35m";
-    }
-    // smartcols also accepts raw escape sequences; pass those through unchanged.
-    if (!n.empty() && n.front() == '\033') {
-        return n;
-    }
-    return "";
-}
 
 
 class TransactionTableSection {
@@ -352,7 +276,7 @@ TransactionTable::Impl::Impl(ITransaction & transaction) {
     scols_table_enable_noheadings(*tb, 1);
     struct libscols_line * header_ln = scols_table_new_line(*tb, NULL);
 
-    auto column = scols_table_new_column(*tb, _("Package"), 0.25, SCOLS_FL_TRUNC);
+    auto column = scols_table_new_column(*tb, _("Package"), 0.25, SCOLS_FL_WRAP);
     auto header = scols_column_get_header(column);
     auto cell = scols_line_get_cell(header_ln, COL_NAME);
     scols_cell_set_data(cell, scols_cell_get_data(header));
@@ -364,13 +288,13 @@ TransactionTable::Impl::Impl(ITransaction & transaction) {
     scols_cell_set_data(cell, scols_cell_get_data(header));
     scols_cell_set_color(cell, "bold");
 
-    column = scols_table_new_column(*tb, _("Version"), 0.5, SCOLS_FL_TRUNC);
+    column = scols_table_new_column(*tb, _("Version"), 0.5, SCOLS_FL_WRAP);
     header = scols_column_get_header(column);
     cell = scols_line_get_cell(header_ln, COL_EVR);
     scols_cell_set_data(cell, scols_cell_get_data(header));
     scols_cell_set_color(cell, "bold");
 
-    column = scols_table_new_column(*tb, _("Repository"), 0.1, SCOLS_FL_TRUNC);
+    column = scols_table_new_column(*tb, _("Repository"), 0.1, SCOLS_FL_WRAP);
     header = scols_column_get_header(column);
     cell = scols_line_get_cell(header_ln, COL_REPO);
     scols_cell_set_data(cell, scols_cell_get_data(header));
@@ -618,113 +542,14 @@ void TransactionTable::Impl::print_table() {
     }
     auto fd = scols_table_get_stream(*tb);
 
-    size_t name_w = 0, arch_w = 0, ver_w = 0, repo_w = 0, size_w = 0;
-    {
-        struct libscols_iter * m_itr = scols_new_iter(SCOLS_ITER_FORWARD);
-        struct libscols_line * m_ln = nullptr;
-        while (scols_table_next_line(*tb, m_itr, &m_ln) == 0) {
-            name_w = std::max(name_w, display_width(scols_cell_get_data(scols_line_get_cell(m_ln, COL_NAME))));
-            arch_w = std::max(arch_w, display_width(scols_cell_get_data(scols_line_get_cell(m_ln, COL_ARCH))));
-            ver_w = std::max(ver_w, display_width(scols_cell_get_data(scols_line_get_cell(m_ln, COL_EVR))));
-            repo_w = std::max(repo_w, display_width(scols_cell_get_data(scols_line_get_cell(m_ln, COL_REPO))));
-            size_w = std::max(size_w, display_width(scols_cell_get_data(scols_line_get_cell(m_ln, COL_SIZE))));
-        }
-        scols_free_iter(m_itr);
-    }
-
-    // Never shrink Package below its header, so the heading stays legible.
-    const size_t min_pkg =
-        display_width(scols_cell_get_data(scols_line_get_cell(sections.front().get_first_line(), COL_NAME)));
-
-    struct libscols_column * pkg_col = scols_table_get_column(*tb, COL_NAME);
-    const size_t termwidth = scols_table_get_termwidth(*tb);
-    if (termwidth > 0) {
-        const size_t separators = 4;
-        const size_t fixed = arch_w + size_w + separators;
-        if (termwidth > fixed) {
-            repo_w = std::min(repo_w, std::max<size_t>(12, termwidth / 5));
-            const size_t avail = termwidth - fixed;
-            // Smallest Version width kept when it must be truncated to make room
-            // for the package name (never larger than the actual content).
-            const size_t min_ver = std::min<size_t>(20, ver_w);
-            size_t pkg_budget;
-            size_t ver_budget;
-            if (termwidth > 80 && avail > repo_w + min_ver && name_w <= avail - repo_w - min_ver) {
-                // Wide terminal: prefer keeping the whole row (package name included) on a single line.
-                pkg_budget = std::max(min_pkg, std::min(name_w, avail - repo_w - min_ver));
-                ver_budget = std::min(ver_w, avail - pkg_budget - repo_w);
-                scols_column_set_flags(pkg_col, 0);
-            } else {
-                // Narrow terminal (<= 80 cols): prioritise Version so the full transition stays readable
-                ver_budget = ver_w;
-                if (avail > repo_w + min_pkg && ver_budget > avail - repo_w - min_pkg) {
-                    ver_budget = avail - repo_w - min_pkg;
-                }
-                pkg_budget = min_pkg;
-                if (avail > ver_budget + repo_w) {
-                    pkg_budget = std::max(min_pkg, std::min(name_w, avail - ver_budget - repo_w));
-                }
-                scols_column_set_flags(pkg_col, SCOLS_FL_TRUNC);
-            }
-            const double tw = static_cast<double>(termwidth);
-            scols_column_set_whint(pkg_col, static_cast<double>(pkg_budget) / tw);
-            scols_column_set_whint(scols_table_get_column(*tb, COL_EVR), static_cast<double>(ver_budget) / tw);
-            scols_column_set_whint(scols_table_get_column(*tb, COL_REPO), static_cast<double>(repo_w) / tw);
-        }
-    }
-
-    // Compute the layout once so we know the final Package column width and can
-    // detect names that would overflow it.
-    size_t pkg_w = 0;
-    {
-        char * tmp = nullptr;
-        if (scols_table_print_range_to_string(
-                *tb, sections.front().get_first_line(), sections.back().get_last_line(), &tmp) == 0) {
-            pkg_w = scols_column_get_width(pkg_col);
-        }
-        std::free(tmp);
-    }
-    const bool colors = scols_table_colors_wanted(*tb) == 1;
-
-    std::unordered_map<struct libscols_line *, std::string> section_headers;
     for (const auto & section : sections) {
-        if (!section.get_header().empty()) {
-            section_headers[section.get_first_line()] = section.get_header();
-        }
-    }
-
-    struct libscols_iter * itr = scols_new_iter(SCOLS_ITER_FORWARD);
-    struct libscols_line * ln = nullptr;
-    while (scols_table_next_line(*tb, itr, &ln) == 0) {
-        auto header_it = section_headers.find(ln);
-        if (header_it != section_headers.end()) {
-            std::fputs(header_it->second.c_str(), fd);
+        const auto header = section.get_header();
+        if (!header.empty()) {
+            std::fputs(section.get_header().c_str(), fd);
             std::fputc('\n', fd);
         }
-
-        struct libscols_cell * pkg_cell = scols_line_get_cell(ln, COL_NAME);
-        const char * name_data = scols_cell_get_data(pkg_cell);
-        if (name_data != nullptr && pkg_w > 0 && display_width(name_data) > pkg_w) {
-            std::string name(name_data);
-            std::string ansi = colors ? color_name_to_ansi(scols_cell_get_color(pkg_cell)) : "";
-            if (!ansi.empty()) {
-                std::fputs(ansi.c_str(), fd);
-                std::fputs(name.c_str(), fd);
-                std::fputs("\033[0m", fd);
-            } else {
-                std::fputs(name.c_str(), fd);
-            }
-            std::fputc('\n', fd);
-
-            scols_cell_set_data(pkg_cell, "");
-            scols_table_print_range(*tb, ln, ln);
-            scols_cell_set_data(pkg_cell, name.c_str());
-        } else {
-            scols_table_print_range(*tb, ln, ln);
-        }
+        scols_table_print_range(*tb, section.get_first_line(), section.get_last_line());
     }
-    scols_free_iter(itr);
-
     std::fputc('\n', fd);
     // add empty line after the transaction table
     std::fputc('\n', fd);
@@ -936,6 +761,36 @@ void TransactionTable::set_term_width(std::size_t width) {
 }
 
 
+void TransactionTable::set_unlimited_width() {
+    for (const int col : {COL_NAME, COL_ARCH, COL_EVR, COL_REPO, COL_SIZE}) {
+        scols_column_set_whint(scols_table_get_column(*p_impl->tb, static_cast<std::size_t>(col)), 0);
+    }
+    scols_table_enable_maxout(*p_impl->tb, 0);
+    scols_table_set_termwidth(*p_impl->tb, static_cast<std::size_t>(1) << 20);
+    scols_table_set_termforce(*p_impl->tb, SCOLS_TERMFORCE_ALWAYS);
+}
+
+
+bool TransactionTable::set_width_from_env() {
+    const char * columns = std::getenv("DNF5_FORCE_COLUMNS");
+    if (columns == nullptr) {
+        return false;
+    }
+    int forced = 1;
+    try {
+        forced = std::stoi(columns);
+    } catch (std::invalid_argument &) {
+    } catch (std::out_of_range &) {
+    }
+    if (forced <= 0) {
+        set_unlimited_width();
+    } else {
+        set_term_width(static_cast<std::size_t>(libdnf5::cli::tty::get_width()));
+    }
+    return true;
+}
+
+
 void TransactionTable::set_output_stream(FILE * fd) {
     scols_table_set_stream(*p_impl->tb, fd);
 }
@@ -987,13 +842,7 @@ bool print_transaction_table(ITransaction & transaction) {
 
     TransactionTable table(transaction);
 
-    // Only force a specific terminal width when the user explicitly requested one via
-    // DNF5_FORCE_COLUMNS. Otherwise let libsmartcols detect the width itself: it uses
-    // the real terminal width on a TTY and prints at full (untruncated) width when the
-    // output is not a TTY, which keeps long values readable in piped output.
-    if (std::getenv("DNF5_FORCE_COLUMNS") != nullptr) {
-        table.set_term_width(static_cast<std::size_t>(libdnf5::cli::tty::get_width()));
-    }
+    table.set_width_from_env();
     table.print_table();
 
     if (transaction.empty()) {

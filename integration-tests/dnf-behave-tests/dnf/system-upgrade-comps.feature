@@ -4,7 +4,6 @@ Feature: Test the system-upgrade plugin with comps
 
 
 Background:
-  Given I set environment variable "DNF5_FORCE_COLUMNS" to "500"
   Given I use repository "system-upgrade-comps-f$releasever"
 
 
