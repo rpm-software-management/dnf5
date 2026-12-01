@@ -361,10 +361,6 @@ Given I use repository "dnf-ci-fedora-updates"
   And I successfully execute dnf with args "upgrade --offline"
   And file "/usr/lib/sysimage/libdnf5/offline/offline-transaction-state.toml" exists
   And file "/usr/lib/sysimage/libdnf5/offline/transaction.json" exists
- When I execute dnf with args "install flac --setopt=tsflags=test"
- Then the exit code is 0
-  And stderr does not contain "will be invalidated"
-  And stderr does not contain "has been invalidated"
  When I execute dnf with args "install flac"
  Then the exit code is 0
   And stderr contains lines matching
@@ -380,6 +376,32 @@ Given I use repository "dnf-ci-fedora-updates"
     .*/dnf upgrade --offline
   To reschedule, run the command above. To clean up, run `dnf5 offline clean`.
   """
+
+
+@bz2467655
+Scenario: A test-only transaction preserves a pending offline transaction
+Given I use repository "dnf-ci-fedora-updates"
+  And I successfully execute dnf with args "upgrade --offline"
+ When I execute dnf with args "install flac --setopt=tsflags=test"
+ Then the exit code is 0
+  And stderr does not contain "will be invalidated"
+  And stderr does not contain "has been invalidated"
+ When I execute dnf with args "offline status"
+ Then the exit code is 0
+  And stdout contains lines
+      """
+      Run `dnf5 offline reboot` to reboot and perform the offline transaction.
+      """
+
+
+@bz2467655
+Scenario: Only the first online transaction warns about offline invalidation
+Given I use repository "dnf-ci-fedora-updates"
+  And I successfully execute dnf with args "upgrade --offline"
+ When I execute dnf with args "install flac"
+ Then the exit code is 0
+  And stderr contains "will be invalidated"
+  And stderr contains "has been invalidated"
  When I execute dnf with args "remove flac"
  Then the exit code is 0
   And stderr does not contain "will be invalidated"

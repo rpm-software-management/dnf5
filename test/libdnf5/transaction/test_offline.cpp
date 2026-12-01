@@ -84,13 +84,21 @@ void OfflineTransactionStateTest::test_invalidate() {
     OfflineTransactionState state2(state.get_path());
     CPPUNIT_ASSERT_EQUAL(STATUS_INVALIDATED, state2.get_data().get_status());
     CPPUNIT_ASSERT(!state2.is_pending());
+}
 
-    state2.get_data().set_status(STATUS_READY);
-    state2.write();
-    state2.invalidate();
-    OfflineTransactionState state3(state2.get_path());
-    CPPUNIT_ASSERT_EQUAL(STATUS_INVALIDATED, state3.get_data().get_status());
-    CPPUNIT_ASSERT(!state3.is_pending());
+
+void OfflineTransactionStateTest::test_invalidate_ready_without_symlink() {
+    auto state = OfflineTransactionState::from_base(base);
+    std::filesystem::create_directories(state.get_path().parent_path());
+    state.get_data().set_status(STATUS_READY);
+    state.write();
+    CPPUNIT_ASSERT(state.is_pending());
+
+    state.invalidate();
+
+    OfflineTransactionState reloaded(state.get_path());
+    CPPUNIT_ASSERT_EQUAL(STATUS_INVALIDATED, reloaded.get_data().get_status());
+    CPPUNIT_ASSERT(!reloaded.is_pending());
 }
 
 
