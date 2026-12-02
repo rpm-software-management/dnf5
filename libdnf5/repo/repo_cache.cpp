@@ -44,7 +44,13 @@ std::size_t remove(
     Logger & log) noexcept {
     try {
         std::error_code ec;
-        auto size = std::filesystem::file_size(path, ec);
+        std::uintmax_t size{0};
+        if (std::filesystem::is_regular_file(std::filesystem::symlink_status(path, ec))) {
+            const auto file_size = std::filesystem::file_size(path, ec);
+            if (!ec) {
+                size = file_size;
+            }
+        }
         if (ec.value() == 21) {
             // `path` is a directory. Allocated space is FS depended (usually 4096 bytes). Do not risk it
             size = 0;
@@ -90,6 +96,10 @@ RepoCache::RemoveStatistics RepoCache::Impl::cache_remove_attributes(const std::
 RepoCache::RemoveStatistics RepoCache::Impl::remove_recursive(const std::filesystem::path & dir_path, Logger & log) {
     RepoCache::RemoveStatistics status{};
     std::error_code ec;
+    if (std::filesystem::is_symlink(dir_path, ec)) {
+        status.p_impl->files_removed += remove(dir_path, status.p_impl->errors, status.p_impl->bytes_removed, log);
+        return status;
+    }
     for (const auto & dir_entry : std::filesystem::directory_iterator(dir_path, ec)) {
         if (dir_entry.is_directory() && !dir_entry.is_symlink()) {
             status += remove_recursive(dir_entry, log);
