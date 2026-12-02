@@ -15,8 +15,8 @@ x509KeyGen server2
 x509KeyGen client2
 x509SelfSign -t ca ca
 x509SelfSign -t ca ca2
-x509CertSign -t webserver --CA ca server
+x509CertSign -t webserver --subjectAltName DNS=localhost --CA ca server
 x509CertSign -t webclient --CA ca client
-x509CertSign -t webserver --CA ca2 server2
+x509CertSign -t webserver --subjectAltName DNS=localhost --CA ca2 server2
 x509CertSign -t webclient --CA ca2 client2
 popd
