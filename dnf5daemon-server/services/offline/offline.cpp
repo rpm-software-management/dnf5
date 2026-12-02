@@ -291,7 +291,7 @@ sdbus::MethodReply Offline::get_status(sdbus::MethodCall & call) {
 sdbus::MethodReply Offline::impl_cancel(sdbus::MethodCall & call, const dnfdaemon::KeyValueMap & options) {
     bool interactive = dnfdaemon::key_value_map_get<bool>(options, "interactive", true);
     if (!session.check_authorization(
-            dnfdaemon::POLKIT_EXECUTE_RPM_TRUSTED_TRANSACTION, call.getSender(), interactive)) {
+            dnfdaemon::POLKIT_EXECUTE_RPM_UPDATE_TRANSACTION, call.getSender(), interactive)) {
         throw std::runtime_error("Not authorized");
     }
     bool success = true;
@@ -340,7 +340,7 @@ sdbus::MethodReply Offline::cancel(sdbus::MethodCall & call) {
 sdbus::MethodReply Offline::impl_clean(sdbus::MethodCall & call, const dnfdaemon::KeyValueMap & options) {
     bool interactive = dnfdaemon::key_value_map_get<bool>(options, "interactive", true);
     if (!session.check_authorization(
-            dnfdaemon::POLKIT_EXECUTE_RPM_TRUSTED_TRANSACTION, call.getSender(), interactive)) {
+            dnfdaemon::POLKIT_EXECUTE_RPM_UPDATE_TRANSACTION, call.getSender(), interactive)) {
         throw std::runtime_error("Not authorized");
     }
     std::vector<std::string> error_msgs;
@@ -392,7 +392,7 @@ sdbus::MethodReply Offline::impl_set_finish_action(
     sdbus::MethodCall & call, const std::string & action, const dnfdaemon::KeyValueMap & options) {
     bool interactive = dnfdaemon::key_value_map_get<bool>(options, "interactive", true);
     if (!session.check_authorization(
-            dnfdaemon::POLKIT_EXECUTE_RPM_TRUSTED_TRANSACTION, call.getSender(), interactive)) {
+            dnfdaemon::POLKIT_EXECUTE_RPM_UPDATE_TRANSACTION, call.getSender(), interactive)) {
         throw std::runtime_error("Not authorized");
     }
     bool success{false};
@@ -438,7 +438,7 @@ sdbus::MethodReply Offline::schedule_for_next_boot(sdbus::MethodCall & call) {
 
     bool interactive = dnfdaemon::key_value_map_get<bool>(options, "interactive", true);
     if (!session.check_authorization(
-            dnfdaemon::POLKIT_EXECUTE_RPM_TRUSTED_TRANSACTION, call.getSender(), interactive)) {
+            dnfdaemon::POLKIT_EXECUTE_RPM_UPDATE_TRANSACTION, call.getSender(), interactive)) {
         throw std::runtime_error("Not authorized");
     }
     bool success{false};
