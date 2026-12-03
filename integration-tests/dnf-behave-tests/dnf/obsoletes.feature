@@ -49,6 +49,29 @@ Scenario: Upgrade a package with multiple obsoleters will install all of them
         | obsoleted     | PackageF-0:1.0-1.x86_64                   |
 
 
+Scenario: History records which packages replace each obsoleted package
+  Given I successfully execute dnf with args "install PackageA-1.0 PackageE-1.0 PackageF-1.0"
+    And I successfully execute dnf with args "install PackageA-Obsoleter PackageF-Obsoleter PackageF-Obsoleter-Second"
+   When I query the history database with
+        """
+        WITH packages AS (
+            SELECT ti.id, ti.trans_id, pkg_name.name FROM trans_item ti
+            JOIN rpm USING (item_id) JOIN pkg_name ON pkg_name.id = rpm.name_id
+        )
+        SELECT old.trans_id, old.name, new.trans_id, new.name FROM item_replaced_by
+        JOIN packages old ON old.id = trans_item_id
+        JOIN packages new ON new.id = by_trans_item_id
+        ORDER BY old.name, new.name
+        """
+   Then stdout is
+        """
+        2|PackageA|2|PackageA-Obsoleter
+        2|PackageE|2|PackageA-Obsoleter
+        2|PackageF|2|PackageF-Obsoleter
+        2|PackageF|2|PackageF-Obsoleter-Second
+        """
+
+
 Scenario: Do not install of obsoleting package using upgrade command, when obsoleted package not on the system
    When I execute dnf with args "upgrade PackageA-Obsoleter"
    Then the exit code is 1
