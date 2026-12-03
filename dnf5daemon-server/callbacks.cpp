@@ -43,7 +43,7 @@ sdbus::Signal DbusCallback::create_signal(
     return signal;
 }
 
-std::chrono::time_point<std::chrono::steady_clock> DbusCallback::prev_print_time = std::chrono::steady_clock::now();
+std::atomic<std::chrono::steady_clock::time_point> DbusCallback::prev_print_time{std::chrono::steady_clock::now()};
 
 
 sdbus::Signal DownloadCB::create_signal_download(const SDBUS_SIGNAL_NAME_TYPE & signal_name, void * user_data) {

@@ -173,7 +173,7 @@ public:
                 void (S::*method)(sdbus::MethodCall &, const std::string &),
                 sdbus::MethodCall call,
                 std::optional<std::string> thread_locale = std::nullopt) {
-                static unsigned int counter{0};
+                static std::atomic<unsigned int> counter{0};
                 locale_t new_locale{nullptr};
                 locale_t orig_locale{nullptr};
 
