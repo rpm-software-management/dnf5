@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-10-21 07:18+0000\n"
 "Last-Translator: Skyter Lin <linskyter@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://translate.fedoraproject.org/"
@@ -125,27 +125,27 @@ msgstr "命令 id「{}」不包含位置引數 id「{}」"
 msgid "Command id \"{}\" does not contain group with id \"{}\""
 msgstr "命令 ID「{}」不包含 ID 為「{}」的群組"
 
-#: argument_parser.cpp:1204 argument_parser.cpp:1425
+#: argument_parser.cpp:1204 argument_parser.cpp:1440
 #, c++-format
 msgid "Unknown argument \"{}\" for command \"{}\""
 msgstr "未知引數「{}」，命令「{}」無法提供"
 
-#: argument_parser.cpp:1219 argument_parser.cpp:1440
+#: argument_parser.cpp:1219 argument_parser.cpp:1455
 #, c++-format
 msgid "Missing positional argument \"{}\" for command \"{}\""
 msgstr "命令「{}」缺少位置引數「{}」"
 
-#: argument_parser.cpp:1301
+#: argument_parser.cpp:1305
 #, c++-format
 msgid "Missing value for command alias \"{}\""
 msgstr "命令別名「{}」的值有缺少"
 
-#: argument_parser.cpp:1647
+#: argument_parser.cpp:1662
 #, c++-format
 msgid "Named argument with path id \"{}\" not found"
 msgstr "未找到路徑 ID 為「{}」的已命名引數"
 
-#: argument_parser.cpp:1657
+#: argument_parser.cpp:1672
 #, c++-format
 msgid "Positional argument with path id \"{}\" not found"
 msgstr "未找到路徑 ID 為「{}」的位置引數"

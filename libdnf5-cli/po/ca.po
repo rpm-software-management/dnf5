@@ -3,13 +3,14 @@
 # This file is distributed under the same license as the PACKAGE package.
 # Languages add-on <noreply-addon-languages@weblate.org>, 2026.
 # David Medina <dmedinacpnl@gmail.com>, 2026.
+# Evan Goode <egoode@redhat.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-05 09:18+0000\n"
-"Last-Translator: David Medina <dmedinacpnl@gmail.com>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-18 20:41+0000\n"
+"Last-Translator: Evan Goode <egoode@redhat.com>\n"
 "Language-Team: Catalan <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5-cli/ca/>\n"
 "Language: ca\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: argument_parser.cpp:68
 #, c++-format
@@ -131,27 +132,27 @@ msgid "Command id \"{}\" does not contain group with id \"{}\""
 msgstr ""
 "L'identificador d'ordre \"{}\" no conté cap grup amb l'identificador \"{}\""
 
-#: argument_parser.cpp:1204 argument_parser.cpp:1425
+#: argument_parser.cpp:1204 argument_parser.cpp:1440
 #, c++-format
 msgid "Unknown argument \"{}\" for command \"{}\""
 msgstr "Argument desconegut \"{}\" per a l'ordre \"{}\""
 
-#: argument_parser.cpp:1219 argument_parser.cpp:1440
+#: argument_parser.cpp:1219 argument_parser.cpp:1455
 #, c++-format
 msgid "Missing positional argument \"{}\" for command \"{}\""
 msgstr "Manca l'argument posicional \"{}\" per a l'ordre \"{}\""
 
-#: argument_parser.cpp:1301
+#: argument_parser.cpp:1305
 #, c++-format
 msgid "Missing value for command alias \"{}\""
 msgstr "Falta el valor de l'àlies d'ordre \"{}\""
 
-#: argument_parser.cpp:1647
+#: argument_parser.cpp:1662
 #, c++-format
 msgid "Named argument with path id \"{}\" not found"
 msgstr "No s'ha trobat l'argument amb nom amb l'ID del camí «{}»"
 
-#: argument_parser.cpp:1657
+#: argument_parser.cpp:1672
 #, c++-format
 msgid "Positional argument with path id \"{}\" not found"
 msgstr "No s'ha trobat l'argument posicional amb l'ID del camí «{}»"
@@ -372,7 +373,7 @@ msgstr "Mida"
 #: output/transaction_table.cpp:476
 #, c++-format
 msgid "{} -> {}"
-msgstr "{} -} {}"
+msgstr "{} -> {}"
 
 #: output/transaction_table.cpp:381
 #, c++-format

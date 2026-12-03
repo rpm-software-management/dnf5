@@ -1,0 +1,106 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# w s <gilfobert@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-15 03:49+0000\n"
+"Last-Translator: w s <gilfobert@gmail.com>\n"
+"Language-Team: Ukrainian <https://translate.fedoraproject.org/projects/dnf5/"
+"dnf5-plugin-deptree/uk/>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#: deptree.cpp:31
+msgid "Display package dependency trees."
+msgstr "Показати дерева залежностей пакунків."
+
+#: deptree.cpp:35
+msgid "Package names, NEVRAs, or glob patterns."
+msgstr "Назви пакунків, NEVRA або шаблони glob."
+
+#: deptree.cpp:45
+msgid "Show packages requiring each package."
+msgstr "Показати пакунки, які потребують кожного пакунка."
+
+#: deptree.cpp:47
+msgid "Print a sorted, deduplicated package list."
+msgstr "Вивести відсортований список пакунків без повторів."
+
+#: deptree.cpp:49
+msgid "Show requirement capability nodes."
+msgstr "Показати вузли вимог."
+
+#: deptree.cpp:52
+msgid "Include all matching package versions."
+msgstr "Включити всі відповідні версії пакунків."
+
+#: deptree.cpp:54
+msgid "Display dependency trees for installed packages only."
+msgstr "Показати дерева залежностей лише для встановлених пакунків."
+
+#: deptree.cpp:59
+msgid ""
+"Show only branches leading to packages with specified names. List option, "
+"supports globs."
+msgstr ""
+"Показати лише гілки, що ведуть до пакунків із вказаними назвами. Параметр-"
+"список, підтримує шаблони."
+
+#: deptree.cpp:64
+msgid "Limit to packages of the specified architectures."
+msgstr "Обмежити пакунками вказаних архітектур."
+
+#: deptree.cpp:78
+msgid "Limit traversal to N dependency levels."
+msgstr "Обмежити обхід N рівнями залежностей."
+
+#: deptree.cpp:92
+msgid ""
+"Comma-separated dependency types: requires, recommends, suggests, "
+"supplements, enhances."
+msgstr ""
+"Типи залежностей через кому: requires, recommends, suggests, supplements, "
+"enhances."
+
+#: deptree.cpp:125
+#, c++-format
+msgid "No match for argument \"{}\"."
+msgstr "Немає відповідності для аргументу \"{}\"."
+
+#: deptree_graph.cpp:422
+#, c++-format
+msgid "choice: {}"
+msgstr "варіант: {}"
+
+#: deptree_graph.cpp:424
+#, c++-format
+msgid "if {}:"
+msgstr "якщо {}:"
+
+#: deptree_graph.cpp:426
+msgid "else:"
+msgstr "інакше:"
+
+#: deptree_graph.cpp:428
+#, c++-format
+msgid "requirement: {}"
+msgstr "вимога: {}"
+
+#: deptree_graph.cpp:430
+#, c++-format
+msgid "unsatisfied: {}"
+msgstr "незадоволено: {}"
+
+#: deptree_graph.cpp:452
+#, c++-format
+msgid "{} [expanded elsewhere]"
+msgstr "{} [розгорнуто в іншому місці]"

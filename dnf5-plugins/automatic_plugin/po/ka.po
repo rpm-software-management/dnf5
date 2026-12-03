@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-11-08 06:33+0000\n"
 "Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-"
 "memory@weblate.org>\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.1\n"
 
-#: automatic.cpp:228
+#: automatic.cpp:229
 msgid ""
 "An alternative CLI to 'dnf upgrade' suitable to be executed automatically "
 "and regularly."
@@ -28,27 +28,27 @@ msgstr ""
 "ალტერნატიული CLI ბრძანებისთვის 'dnf upgrade', რომელიც შესაფერისია "
 "რეგულარულად, ავტომატურად შესრულებისთვის."
 
-#: automatic.cpp:234
+#: automatic.cpp:235
 msgid "Apply random delay before execution."
 msgstr "შემთხვევითი დაყოვნების გამოყენება შესრულებამდე."
 
-#: automatic.cpp:239
+#: automatic.cpp:240
 msgid "Automatically download updated packages"
 msgstr "განახლებული პაკეტების ავტომატური გადმოწერა"
 
-#: automatic.cpp:246
+#: automatic.cpp:247
 msgid "Do not automatically download updated packages"
 msgstr "განახლებული პაკეტების ავტომატური გადმოწერა არ მოხდება"
 
-#: automatic.cpp:255
+#: automatic.cpp:256
 msgid "Automatically install downloaded updates"
 msgstr "გადმოწერილი განახლებების ავტომატური დაყენება"
 
-#: automatic.cpp:262
+#: automatic.cpp:263
 msgid "Do not automatically install downloaded updates"
 msgstr "გადმოწერილი განახლებების ავტომატური დაყენება არ მოხდება"
 
-#: automatic.cpp:322
+#: automatic.cpp:316
 #, c++-format
 msgid ""
 "Warning: Configuration file location \"{}\" for dnf automatic is deprecated. "
@@ -57,7 +57,7 @@ msgstr ""
 "გაფრთხილება: კონფიგურაციის ფაილის მდებარეობა \"{}\" dnf automatic-ისთვის "
 "მოძველებულია. დეტალებისთვის იხილეთ dnf5-automatic(8)."
 
-#: automatic.cpp:355
+#: automatic.cpp:382
 #, c++-format
 msgid ""
 "The \"email\" emitter is configured but the installed libcurl does not "
@@ -66,36 +66,36 @@ msgstr ""
 "გამომცემელი \"email\" მორგებულია, მაგრამ libcurl-ის დაყენებულ ვერსიას "
 "პროტოკოლის {} მხარდაჭერა არ აქვს."
 
-#: automatic.cpp:398
+#: automatic.cpp:425
 msgid "Resolved transaction:"
 msgstr "ტრანზაქცია ამოიხსნა:"
 
-#: automatic.cpp:427
+#: automatic.cpp:454
 msgid "Downloading packages:"
 msgstr "პაკეტების გადმოწერა:"
 
-#: automatic.cpp:437
+#: automatic.cpp:464
 msgid "Packages downloaded."
 msgstr "პაკეტების გადმოწერილია."
 
-#: automatic.cpp:440
+#: automatic.cpp:467
 msgid "Running transaction:"
 msgstr "ტრანზაქციის გაშვება:"
 
-#: automatic.cpp:454
+#: automatic.cpp:481
 msgid "Transaction finished."
 msgstr "ტრანზაქცია დასრულდა."
 
-#: automatic.cpp:456
+#: automatic.cpp:483
 msgid "Transaction failed: "
 msgstr "ტრანზაქცია ჩავარდა: "
 
-#: automatic.cpp:489
+#: automatic.cpp:516
 #, c++-format
 msgid "Unknown report emitter for dnf5 automatic: \"{}\"."
 msgstr "უცნაური ანგარიშის გამომცემელი ბრძანებისთვის dnf5 automatic: '{}'."
 
-#: automatic.cpp:504
+#: automatic.cpp:531
 #, c++-format
 msgid "Error: reboot command returned nonzero exit code: {}"
 msgstr "შეცდომა: ბრძანებამ reboot არანულოვანი გასვლის კოდი დააბრუნა: {}"

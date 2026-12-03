@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-11-03 09:44+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>\n"
 "Language-Team: Romanian <https://translate.fedoraproject.org/projects/dnf5/"
@@ -43,13 +43,13 @@ msgstr "Eroare la analizarea informațiilor despre tranzacție: {}"
 msgid "Invalid option value: enabled={}"
 msgstr "Valoare nevalidă a opțiunii: enabled={}"
 
-#: base/goal.cpp:492
+#: base/goal.cpp:491
 #, c++-format
 msgid "Unsupported argument for REMOVE action: {}"
 msgstr "Argument neacceptat pentru acțiunea REMOVE: {}"
 
 #. TODO(lukash) throw a proper exception
-#: base/goal.cpp:1743
+#: base/goal.cpp:1742
 #, c++-format
 msgid "Incorrect configuration value for multilib_policy: {}"
 msgstr "Valoare de configurare incorectă pentru multilib_policy: {}"
@@ -801,32 +801,32 @@ msgstr ""
 msgid "Invalid tsflag: {}"
 msgstr "tsflag nevalid: {}"
 
-#: base/transaction.cpp:1611
+#: base/transaction.cpp:1617
 #, c++-format
 msgid "Public key \"{}\" is already present, not importing."
 msgstr "Cheia publică „{}” este deja prezentă, nu se importă."
 
-#: base/transaction.cpp:1634
+#: base/transaction.cpp:1640
 #, c++-format
 msgid "An error occurred importing key \"{}\": {}"
 msgstr "A apărut o eroare la importarea cheii „{}”: {}"
 
-#: base/transaction.cpp:1668
+#: base/transaction.cpp:1674
 #, c++-format
 msgid "OpenPGP check for package \"{}\" ({}) from repo \"{}\" has failed: "
 msgstr ""
 "Verificarea OpenPGP pentru pachetul „{}” ({}) din depozitul „{}” a eșuat: "
 
-#: base/transaction.cpp:1696
+#: base/transaction.cpp:1702
 msgid "Import of the key didn't help, wrong key?"
 msgstr "Importarea cheii nu a ajutat, cheie greșită?"
 
-#: base/transaction.cpp:1715
+#: base/transaction.cpp:1721
 msgctxt "It is a joining character for repositories IDs"
 msgid ", "
 msgstr ", "
 
-#: base/transaction.cpp:1718
+#: base/transaction.cpp:1724
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repository: {1}"
 msgid_plural ""
@@ -838,7 +838,7 @@ msgstr[1] ""
 msgstr[2] ""
 "Atenție: verificări OpenPGP omise pentru {0} de pachete din depozitul: {1}"
 
-#: base/transaction.cpp:1721
+#: base/transaction.cpp:1727
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repositories: {1}"
 msgid_plural ""
@@ -1109,8 +1109,8 @@ msgstr "Nu se pot activa fluxuri multiple pentru modulul „{}”"
 #. DNF_ERROR_REMOVAL_OF_PROTECTED_PKG);
 #. }
 #. TODO(lukash) replace with a proper and descriptive exception
-#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:374
-#: rpm/solv/goal_private.cpp:796
+#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:389
+#: rpm/solv/goal_private.cpp:811
 msgid "no solution possible"
 msgstr "nicio soluție posibilă"
 
@@ -1248,7 +1248,7 @@ msgstr ""
 msgid "Repository \"{}\" has unsupported type \"{}\", skipping."
 msgstr "Depozitul „{}” are tipul neacceptat „{}”, se omite."
 
-#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:370
+#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:374
 #, c++-format
 msgid "Failed to download metadata ({}: \"{}\") for repository \"{}\": {}"
 msgstr "Descărcarea metadatelor ({}: „{}”) pentru depozitul „{}” a eșuat: {}"
@@ -1359,7 +1359,7 @@ msgstr "Eșec la listarea cheilor OpenPGP: {}"
 msgid "Failed to import OpenPGP keys: {}"
 msgstr "Importare eșuată a cheilor OpenPGP: {}"
 
-#: repo/repo_sack.cpp:159
+#: repo/repo_sack.cpp:160
 #, c++-format
 msgid ""
 "Failed to create repo \"{}\": Id is present more than once in the "
@@ -1368,7 +1368,7 @@ msgstr ""
 "Nu s-a reușit crearea depozitului „{}”: Id-ul este prezent de mai multe ori "
 "în configurație"
 
-#: repo/repo_sack.cpp:637
+#: repo/repo_sack.cpp:641
 #, c++-format
 msgid "Cache-only enabled but no cache for repository \"{}\""
 msgstr ""
@@ -1445,6 +1445,10 @@ msgstr ""
 "A apărut o eroare la analizarea fișierului de memorie a fișierelor temporare "
 "în „{}”: {}"
 
+#: rpm/arch.cpp:50
+msgid "Failed to execute uname()"
+msgstr "Execuția uname() a eșuat"
+
 #: rpm/checksum.cpp:98
 msgid "Unknown checksum type"
 msgstr "Tip de sumă de control necunoscut"
@@ -1487,7 +1491,7 @@ msgstr "Pachetul nu este semnat."
 msgid "Problem occurred when opening the package."
 msgstr "A apărut o problemă la deschiderea pachetului."
 
-#: rpm/rpm_signature.cpp:64 system/state.cpp:792
+#: rpm/rpm_signature.cpp:64 system/state.cpp:793
 #, c++-format
 msgid "Failed to set rpm transaction rootDir \"{}\"."
 msgstr "Definirea opțiunii „rootDir” a tranzacției rpm „{}” a eșuat."
@@ -1602,7 +1606,7 @@ msgstr "Nu se poate instala pachetul „{}”"
 msgid "Error parsing versionlock file \"{}\": {}"
 msgstr "Eroare la analizarea fișierului versionlock „{}”: {}"
 
-#: rpm/versionlock_config.cpp:297 system/state.cpp:614
+#: rpm/versionlock_config.cpp:297 system/state.cpp:615
 #, c++-format
 msgid "{}"
 msgstr "{}"
@@ -1929,38 +1933,38 @@ msgstr "Filtrele de pachete nu acceptă direcția „eq”. Utilizați „in” 
 msgid "{func}(): Policy index {idx} is out of range"
 msgstr "{func}(): Indicele politicii {idx} este în afara intervalului"
 
-#: system/state.cpp:291 system/state.cpp:300
+#: system/state.cpp:292 system/state.cpp:301
 #, c++-format
 msgid "Invalid TOML version \"{}\", \"MAJOR.MINOR\" expected"
 msgstr "Versiune TOML nevalidă „{}”, se aștepta „V_MAJORĂ.V_MINORĂ”"
 
-#: system/state.cpp:308
+#: system/state.cpp:309
 #, c++-format
 msgid "{} state for \"{}\" not found."
 msgstr "Starea {} pentru „{}” nu a fost găsită."
 
-#: system/state.cpp:312
+#: system/state.cpp:313
 #, c++-format
 msgid "Loading system state TOML file {} failed (see dnf5-system-state(7)): {}"
 msgstr ""
 "Încărcarea fișierului TOML de stare a sistemului {} a eșuat (consultați dnf5-"
 "system-state(7)): {}"
 
-#: system/state.cpp:649
+#: system/state.cpp:650
 #, c++-format
 msgid "Unsupported TOML version \"{}\", maximum supported version is \"{}\""
 msgstr "Versiune TOML neacceptată „{}”, versiunea maximă acceptată este „{}”"
 
-#: system/state.cpp:798
+#: system/state.cpp:799
 #, c++-format
 msgid "Error {} opening rpm database"
 msgstr "Eroare {} la deschiderea bazei de date rpm"
 
-#: system/state.cpp:802
+#: system/state.cpp:803
 msgid "Failed to get rpm database"
 msgstr "Nu s-a putut accesa baza de date rpm"
 
-#: system/state.cpp:808
+#: system/state.cpp:809
 msgid "Failed to initialize database index iterator"
 msgstr "Inițializarea iteratorului de index al bazei de date a eșuat"
 
@@ -2582,13 +2586,9 @@ msgstr "interogarea în timpul operațiilor de In/Ieș ale subprocesului a eșua
 msgid "unexpected child process status after waitpid"
 msgstr "starea neașteptată a procesului-copil după apelul «waitpid»"
 
-#: utils/system.cpp:34
+#: utils/system.cpp:33
 msgid "failed to read rpm config files"
 msgstr "eșec la citirea fișierelor de configurare RPM"
-
-#: utils/system.cpp:52
-msgid "Failed to execute uname()"
-msgstr "Execuția uname() a eșuat"
 
 #~ msgid "Empty vendor policy string"
 #~ msgstr "Șir de politică pentru furnizor gol"

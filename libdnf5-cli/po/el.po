@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-11-03 09:58+0000\n"
 "Last-Translator: Efstathios Iosifidis <eiosifidis@yandex.com>\n"
 "Language-Team: Greek <https://translate.fedoraproject.org/projects/dnf5/"
@@ -137,27 +137,27 @@ msgstr ""
 msgid "Command id \"{}\" does not contain group with id \"{}\""
 msgstr "Το αναγνωριστικό εντολής «{}» δεν περιέχει ομάδα με αναγνωριστικό «{}»"
 
-#: argument_parser.cpp:1204 argument_parser.cpp:1425
+#: argument_parser.cpp:1204 argument_parser.cpp:1440
 #, c++-format
 msgid "Unknown argument \"{}\" for command \"{}\""
 msgstr "Άγνωστο όρισμα «{}» για την εντολή «{}»"
 
-#: argument_parser.cpp:1219 argument_parser.cpp:1440
+#: argument_parser.cpp:1219 argument_parser.cpp:1455
 #, c++-format
 msgid "Missing positional argument \"{}\" for command \"{}\""
 msgstr "Λείπει το όρισμα θέσης «{}» για την εντολή «{}»"
 
-#: argument_parser.cpp:1301
+#: argument_parser.cpp:1305
 #, c++-format
 msgid "Missing value for command alias \"{}\""
 msgstr "Λείπει η τιμή για το ψευδώνυμο εντολής «{}»"
 
-#: argument_parser.cpp:1647
+#: argument_parser.cpp:1662
 #, c++-format
 msgid "Named argument with path id \"{}\" not found"
 msgstr "Το ονομαστικό όρισμα με αναγνωριστικό διαδρομής «{}» δεν βρέθηκε"
 
-#: argument_parser.cpp:1657
+#: argument_parser.cpp:1672
 #, c++-format
 msgid "Positional argument with path id \"{}\" not found"
 msgstr "Το όρισμα θέσης με αναγνωριστικό διαδρομής «{}» δεν βρέθηκε"

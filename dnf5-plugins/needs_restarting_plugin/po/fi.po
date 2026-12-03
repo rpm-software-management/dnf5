@@ -2,13 +2,14 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # Jiri Grönroos <jiri.gronroos@iki.fi>, 2024.
+# Jan Kuparinen <copper_fin@hotmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2024-11-02 17:15+0000\n"
-"Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-12 17:55+0000\n"
+"Last-Translator: Jan Kuparinen <copper_fin@hotmail.com>\n"
 "Language-Team: Finnish <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-needs-restarting/fi/>\n"
 "Language: fi\n"
@@ -16,14 +17,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8.2\n"
+"X-Generator: Weblate 2026.11.1\n"
 
-#: needs_restarting.cpp:384
+#: needs_restarting.cpp:385
 #, c++-format
 msgid "Couldn't connect to D-Bus: {}"
 msgstr "Yhteys D-Busiin ei onnistunut: {}"
 
-#: needs_restarting.cpp:495
+#: needs_restarting.cpp:496
 msgid ""
 "Warning: The following services should not be restarted but require a reboot:"
 msgstr ""
+"Varoitus: Seuraavia palveluita ei tule käynnistää uudelleen, vaan ne "
+"edellyttävät järjestelmän uudelleenkäynnistystä:"

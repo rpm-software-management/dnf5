@@ -7,10 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-10 21:56+0000\n"
-"Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-"
-"memory@weblate.org>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-12 10:19+0000\n"
+"Last-Translator: Priit Jõerüüt "
+"<jrtkbfdr@users.noreply.translate.fedoraproject.org>\n"
 "Language-Team: Estonian <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-automatic/et/>\n"
 "Language: et\n"
@@ -20,76 +20,76 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.1\n"
 
-#: automatic.cpp:228
+#: automatic.cpp:229
 msgid ""
 "An alternative CLI to 'dnf upgrade' suitable to be executed automatically "
 "and regularly."
 msgstr ""
 
-#: automatic.cpp:234
+#: automatic.cpp:235
 msgid "Apply random delay before execution."
 msgstr ""
 
-#: automatic.cpp:239
+#: automatic.cpp:240
 msgid "Automatically download updated packages"
 msgstr ""
 
-#: automatic.cpp:246
+#: automatic.cpp:247
 msgid "Do not automatically download updated packages"
 msgstr ""
 
-#: automatic.cpp:255
+#: automatic.cpp:256
 msgid "Automatically install downloaded updates"
 msgstr ""
 
-#: automatic.cpp:262
+#: automatic.cpp:263
 msgid "Do not automatically install downloaded updates"
 msgstr ""
 
-#: automatic.cpp:322
+#: automatic.cpp:316
 #, c++-format
 msgid ""
 "Warning: Configuration file location \"{}\" for dnf automatic is deprecated. "
 "See dnf5-automatic(8) for details."
 msgstr ""
 
-#: automatic.cpp:355
+#: automatic.cpp:382
 #, c++-format
 msgid ""
 "The \"email\" emitter is configured but the installed libcurl does not "
 "support the {} protocol."
 msgstr ""
 
-#: automatic.cpp:398
+#: automatic.cpp:425
 msgid "Resolved transaction:"
 msgstr ""
 
-#: automatic.cpp:427
+#: automatic.cpp:454
 msgid "Downloading packages:"
-msgstr ""
+msgstr "Laadin pakette alla:"
 
-#: automatic.cpp:437
+#: automatic.cpp:464
 msgid "Packages downloaded."
 msgstr "Paketid on allalaaditud."
 
-#: automatic.cpp:440
+#: automatic.cpp:467
 msgid "Running transaction:"
 msgstr "Transaktsioon on töös:"
 
-#: automatic.cpp:454
+#: automatic.cpp:481
 msgid "Transaction finished."
 msgstr "Transaktsioon on lõppenud."
 
-#: automatic.cpp:456
+#: automatic.cpp:483
 msgid "Transaction failed: "
 msgstr "Transaktsioon ei õnnestunud: "
 
-#: automatic.cpp:489
+#: automatic.cpp:516
 #, c++-format
 msgid "Unknown report emitter for dnf5 automatic: \"{}\"."
 msgstr ""
 
-#: automatic.cpp:504
+#: automatic.cpp:531
 #, c++-format
 msgid "Error: reboot command returned nonzero exit code: {}"
 msgstr ""
@@ -119,7 +119,7 @@ msgstr ""
 
 #: emitters.cpp:85
 msgid "Failed to download upgrades."
-msgstr ""
+msgstr "Uuenduste allalaadimine ei õnnestunud."
 
 #: emitters.cpp:88
 msgid "Failed to install upgrades."

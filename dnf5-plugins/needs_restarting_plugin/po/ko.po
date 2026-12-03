@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-10-12 09:18+0000\n"
 "Last-Translator: 김인수 <simmon@nplob.com>\n"
 "Language-Team: Korean <https://translate.fedoraproject.org/projects/dnf5/"
@@ -20,12 +20,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.10.1\n"
 
-#: needs_restarting.cpp:384
+#: needs_restarting.cpp:385
 #, c++-format
 msgid "Couldn't connect to D-Bus: {}"
 msgstr "D-Bus에 연결할 수 없습니다: {}"
 
-#: needs_restarting.cpp:495
+#: needs_restarting.cpp:496
 msgid ""
 "Warning: The following services should not be restarted but require a reboot:"
 msgstr "경고: 다음 서비스는 재시작되지 않지만 재부팅이 필요합니다:"

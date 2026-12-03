@@ -2,18 +2,18 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # Dennis Koerner <dennis@bumblebeeman.dev>, 2024.
-# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2024.
+# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2024, 2026.
 # Fabio D <fabio1977@arcor.de>, 2024.
-# Ettore Atalan <atalanttore@googlemail.com>, 2024, 2025.
+# Ettore Atalan <atalanttore@googlemail.com>, 2024, 2025, 2026.
 # Mario Blättermann <mario.blaettermann@gmail.com>, 2025, 2026.
 # Moritz Baumann <codemonkey@landkeks.de>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-03 09:42+0000\n"
-"Last-Translator: Mario Blättermann <mario.blaettermann@gmail.com>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-30 12:20+0000\n"
+"Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
 "Language-Team: German <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5-cli/de/>\n"
 "Language: de\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: argument_parser.cpp:68
 #, c++-format
@@ -131,27 +131,27 @@ msgstr "Befehls-ID „{}“ enthält kein positionsabhängiges Argument mit ID �
 msgid "Command id \"{}\" does not contain group with id \"{}\""
 msgstr "Befehls-ID „{}“ enthält keine Gruppe mit ID „{}“"
 
-#: argument_parser.cpp:1204 argument_parser.cpp:1425
+#: argument_parser.cpp:1204 argument_parser.cpp:1440
 #, c++-format
 msgid "Unknown argument \"{}\" for command \"{}\""
 msgstr "Unbekanntes Argument „{}“ für Befehl „{}“"
 
-#: argument_parser.cpp:1219 argument_parser.cpp:1440
+#: argument_parser.cpp:1219 argument_parser.cpp:1455
 #, c++-format
 msgid "Missing positional argument \"{}\" for command \"{}\""
 msgstr "Fehlendes positionsabhängiges Argument „{}“ für Befehl „{}“"
 
-#: argument_parser.cpp:1301
+#: argument_parser.cpp:1305
 #, c++-format
 msgid "Missing value for command alias \"{}\""
 msgstr "Fehlender Wert für Befehlsalias „{}“"
 
-#: argument_parser.cpp:1647
+#: argument_parser.cpp:1662
 #, c++-format
 msgid "Named argument with path id \"{}\" not found"
 msgstr "Benanntes Argument mit Pfad ID „{}“ nicht gefunden"
 
-#: argument_parser.cpp:1657
+#: argument_parser.cpp:1672
 #, c++-format
 msgid "Positional argument with path id \"{}\" not found"
 msgstr "Positionsabhängiges Argument mit Pfad-ID „{}“ nicht gefunden"
@@ -255,49 +255,39 @@ msgstr "Übereinstimmende Felder: "
 
 #: output/status.cpp:45
 msgid "Groups"
-msgstr ""
+msgstr "Gruppen"
 
 #: output/status.cpp:46 output/status.cpp:55 output/status.cpp:72
-#, fuzzy
-#| msgid "Installed size"
 msgid "installed"
-msgstr "Installationsgröße"
+msgstr "installiert"
 
 #: output/status.cpp:47 output/status.cpp:56 output/status.cpp:73
 msgid "available"
-msgstr ""
+msgstr "verfügbar"
 
 #: output/status.cpp:54
 msgid "Environments"
-msgstr ""
+msgstr "Umgebungen"
 
 #: output/status.cpp:71
-#, fuzzy
-#| msgid "Package"
 msgid "Packages"
-msgstr "Paket"
+msgstr "Pakete"
 
 #: output/status.cpp:74
 msgid "user-installed"
-msgstr ""
+msgstr "vom Benutzer installiert"
 
 #: output/status.cpp:84
-#, fuzzy
-#| msgid "Installed size"
 msgid "Installed Size"
-msgstr "Installationsgröße"
+msgstr "Installierte Größe"
 
 #: output/status.cpp:90
-#, fuzzy
-#| msgid "Repository"
 msgid "Enabled Repositories"
-msgstr "Paketquelle"
+msgstr "Aktivierte Paketquellen"
 
 #: output/status.cpp:101
-#, fuzzy
-#| msgid "Transaction Summary:\n"
 msgid "Last Transaction"
-msgstr "Transaktionszusammenfassung:\n"
+msgstr "Letzte Transaktion"
 
 #: output/transaction_table.cpp:129
 msgid "Transaction Summary:\n"
@@ -467,10 +457,8 @@ msgid "Upgrading groups:"
 msgstr "Gruppen werden aktualisiert:"
 
 #: output/transaction_table.cpp:631
-#, fuzzy
-#| msgid "Changing reason:"
 msgid "Changing reason of installed groups:"
-msgstr "Grund wird geändert:"
+msgstr "Änderungsgrund für installierte Gruppen:"
 
 #: output/transaction_table.cpp:658
 msgid "Installing environmental groups:"
@@ -502,7 +490,7 @@ msgstr "Modul-Streams werden umgeschaltet:"
 
 #: output/transaction_table.cpp:776 output/transaction_table.cpp:777
 msgid "(none)"
-msgstr ""
+msgstr "(keine)"
 
 #: output/transaction_table.cpp:783
 #, c++-format
@@ -518,11 +506,11 @@ msgstr "Nichts zu tun."
 #. The two spaces indent the table the same way as child lines in KeyValueTable
 #: output/transactioninfo.cpp:73
 msgid "Action"
-msgstr ""
+msgstr "Aktion"
 
 #: output/transactioninfo.cpp:75
 msgid "Reason"
-msgstr ""
+msgstr "Grund"
 
 #: output/transactioninfo.cpp:98
 #, fuzzy
@@ -532,7 +520,7 @@ msgstr "Transaktionszusammenfassung:\n"
 
 #: output/transactioninfo.cpp:99
 msgid "Begin time"
-msgstr ""
+msgstr "Startzeit"
 
 #: output/transactioninfo.cpp:100
 msgid "Begin rpmdb"
@@ -540,7 +528,7 @@ msgstr ""
 
 #: output/transactioninfo.cpp:101
 msgid "End time"
-msgstr ""
+msgstr "Endzeit"
 
 #: output/transactioninfo.cpp:102
 msgid "End rpmdb"
@@ -548,11 +536,11 @@ msgstr ""
 
 #: output/transactioninfo.cpp:104
 msgid "User"
-msgstr ""
+msgstr "Benutzer"
 
 #: output/transactioninfo.cpp:105
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: output/transactioninfo.cpp:106
 #, fuzzy
@@ -562,19 +550,19 @@ msgstr "Release"
 
 #: output/transactioninfo.cpp:108
 msgid "Comment"
-msgstr ""
+msgstr "Kommentar"
 
 #: output/transactioninfo.cpp:111
 msgid "Packages altered:"
-msgstr ""
+msgstr "Geänderte Pakete:"
 
 #: output/transactioninfo.cpp:112
 msgid "Groups altered:"
-msgstr ""
+msgstr "Geänderte Gruppen:"
 
 #: output/transactioninfo.cpp:113
 msgid "Environments altered:"
-msgstr ""
+msgstr "Geänderte Umgebungen:"
 
 #: output/transactionlist.cpp:65
 msgid "ID"
@@ -582,19 +570,19 @@ msgstr ""
 
 #: output/transactionlist.cpp:66
 msgid "Command line"
-msgstr ""
+msgstr "Befehlszeile"
 
 #: output/transactionlist.cpp:67
 msgid "Date and time"
-msgstr ""
+msgstr "Datum und Zeit"
 
 #: output/transactionlist.cpp:68
 msgid "Action(s)"
-msgstr ""
+msgstr "Aktion(en)"
 
 #: output/transactionlist.cpp:69
 msgid "Altered"
-msgstr ""
+msgstr "Verändert"
 
 #. namespace
 #: progressbar/multi_progress_bar.cpp:85
@@ -618,11 +606,11 @@ msgstr ""
 
 #: utils/userconfirm.cpp:57
 msgid "Is this ok [Y/n]: "
-msgstr ""
+msgstr "Ist dies in Ordnung? [J/n]: "
 
 #: utils/userconfirm.cpp:60
 msgid "Is this ok [y/N]: "
-msgstr ""
+msgstr "Ist dies in Ordnung? [j/N]: "
 
 #~ msgid "No matches found."
 #~ msgstr "Keine Übereinstimmungen gefunden."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-11-05 09:18+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://translate.fedoraproject.org/projects/dnf5/"
@@ -42,13 +42,13 @@ msgstr "Kesalahan saat mengurai informasi transaksi: {}"
 msgid "Invalid option value: enabled={}"
 msgstr "Nilai opsi tidak valid: enabled={}"
 
-#: base/goal.cpp:492
+#: base/goal.cpp:491
 #, c++-format
 msgid "Unsupported argument for REMOVE action: {}"
 msgstr "Argumen yang tidak didukung untuk tindakan REMOVE: {}"
 
 #. TODO(lukash) throw a proper exception
-#: base/goal.cpp:1743
+#: base/goal.cpp:1742
 #, c++-format
 msgid "Incorrect configuration value for multilib_policy: {}"
 msgstr "Nilai konfigurasi yang salah untuk multilib_policy: {}"
@@ -802,33 +802,33 @@ msgstr ""
 msgid "Invalid tsflag: {}"
 msgstr "Tsflag tidak valid: {}"
 
-#: base/transaction.cpp:1611
+#: base/transaction.cpp:1617
 #, c++-format
 msgid "Public key \"{}\" is already present, not importing."
 msgstr "Kunci publik \"{}\" sudah ada, tidak perlu diimpor."
 
-#: base/transaction.cpp:1634
+#: base/transaction.cpp:1640
 #, c++-format
 msgid "An error occurred importing key \"{}\": {}"
 msgstr "Terjadi kesalahan saat mengimpor kunci \"{}\": {}"
 
-#: base/transaction.cpp:1668
+#: base/transaction.cpp:1674
 #, c++-format
 msgid "OpenPGP check for package \"{}\" ({}) from repo \"{}\" has failed: "
 msgstr ""
 "Pemeriksaan OpenPGP untuk paket \"{}\" ({}) dari repositori \"{}\" telah "
 "gagal: "
 
-#: base/transaction.cpp:1696
+#: base/transaction.cpp:1702
 msgid "Import of the key didn't help, wrong key?"
 msgstr "Impor kunci tidak membantu, apakah kuncinya salah?"
 
-#: base/transaction.cpp:1715
+#: base/transaction.cpp:1721
 msgctxt "It is a joining character for repositories IDs"
 msgid ", "
 msgstr ", "
 
-#: base/transaction.cpp:1718
+#: base/transaction.cpp:1724
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repository: {1}"
 msgid_plural ""
@@ -836,7 +836,7 @@ msgid_plural ""
 msgstr[0] ""
 "Peringatan: Pemeriksaan OpenPGP dilewati untuk paket {0} dari repositori: {1}"
 
-#: base/transaction.cpp:1721
+#: base/transaction.cpp:1727
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repositories: {1}"
 msgid_plural ""
@@ -1097,8 +1097,8 @@ msgstr "Tidak dapat mengaktifkan beberapa aliran untuk modul '{}'"
 #. DNF_ERROR_REMOVAL_OF_PROTECTED_PKG);
 #. }
 #. TODO(lukash) replace with a proper and descriptive exception
-#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:374
-#: rpm/solv/goal_private.cpp:796
+#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:389
+#: rpm/solv/goal_private.cpp:811
 msgid "no solution possible"
 msgstr "tidak ada solusi yang mungkin"
 
@@ -1236,7 +1236,7 @@ msgstr ""
 msgid "Repository \"{}\" has unsupported type \"{}\", skipping."
 msgstr "Repositori \"{}\" memiliki tipe yang tidak didukung \"{}\", dilewati."
 
-#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:370
+#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:374
 #, c++-format
 msgid "Failed to download metadata ({}: \"{}\") for repository \"{}\": {}"
 msgstr "Gagal mengunduh metadata ({}: \"{}\") untuk repositori \"{}\": {}"
@@ -1347,7 +1347,7 @@ msgstr "Gagal menampilkan kunci OpenPGP: {}"
 msgid "Failed to import OpenPGP keys: {}"
 msgstr "Gagal mengimpor kunci OpenPGP: {}"
 
-#: repo/repo_sack.cpp:159
+#: repo/repo_sack.cpp:160
 #, c++-format
 msgid ""
 "Failed to create repo \"{}\": Id is present more than once in the "
@@ -1356,7 +1356,7 @@ msgstr ""
 "Gagal membuat repositori \"{}\": ID muncul lebih dari sekali dalam "
 "konfigurasi"
 
-#: repo/repo_sack.cpp:637
+#: repo/repo_sack.cpp:641
 #, c++-format
 msgid "Cache-only enabled but no cache for repository \"{}\""
 msgstr "Cache-only diaktifkan tetapi tidak ada cache untuk repositori \"{}\""
@@ -1425,6 +1425,10 @@ msgid ""
 "An error occurred when parsing the temporary files memory file at '{}': {}"
 msgstr "Terjadi kesalahan saat memproses berkas sementara di '{}': {}"
 
+#: rpm/arch.cpp:50
+msgid "Failed to execute uname()"
+msgstr "Gagal menjalankan fungsi uname()"
+
 #: rpm/checksum.cpp:98
 msgid "Unknown checksum type"
 msgstr "Tipe checksum tidak dikenal"
@@ -1467,7 +1471,7 @@ msgstr "Paket ini tidak ditandatangani."
 msgid "Problem occurred when opening the package."
 msgstr "Masalah terjadi saat membuka paket."
 
-#: rpm/rpm_signature.cpp:64 system/state.cpp:792
+#: rpm/rpm_signature.cpp:64 system/state.cpp:793
 #, c++-format
 msgid "Failed to set rpm transaction rootDir \"{}\"."
 msgstr "Gagal menetapkan rootDir transaksi rpm \"{}\"."
@@ -1579,7 +1583,7 @@ msgstr "Tidak dapat menginstal paket \"{}\""
 msgid "Error parsing versionlock file \"{}\": {}"
 msgstr "Kesalahan saat mengurai berkas versionlock \"{}\": {}"
 
-#: rpm/versionlock_config.cpp:297 system/state.cpp:614
+#: rpm/versionlock_config.cpp:297 system/state.cpp:615
 #, c++-format
 msgid "{}"
 msgstr "{}"
@@ -1897,39 +1901,39 @@ msgstr "Filter paket tidak mendukung arah 'eq'. Gunakan 'in' atau 'out'"
 msgid "{func}(): Policy index {idx} is out of range"
 msgstr "{func}(): Indeks kebijakan {idx} berada di luar rentang"
 
-#: system/state.cpp:291 system/state.cpp:300
+#: system/state.cpp:292 system/state.cpp:301
 #, c++-format
 msgid "Invalid TOML version \"{}\", \"MAJOR.MINOR\" expected"
 msgstr "Versi TOML tidak valid \"{}\", diharapkan \"MAJOR.MINOR\""
 
-#: system/state.cpp:308
+#: system/state.cpp:309
 #, c++-format
 msgid "{} state for \"{}\" not found."
 msgstr "{} status untuk \"{}\" tidak ditemukan."
 
-#: system/state.cpp:312
+#: system/state.cpp:313
 #, c++-format
 msgid "Loading system state TOML file {} failed (see dnf5-system-state(7)): {}"
 msgstr ""
 "Pemuatan berkas TOML status sistem {} gagal (lihat dnf5-system-state(7)): {}"
 
-#: system/state.cpp:649
+#: system/state.cpp:650
 #, c++-format
 msgid "Unsupported TOML version \"{}\", maximum supported version is \"{}\""
 msgstr ""
 "Versi TOML yang tidak didukung \"{}\", versi maksimum yang didukung adalah "
 "\"{}\""
 
-#: system/state.cpp:798
+#: system/state.cpp:799
 #, c++-format
 msgid "Error {} opening rpm database"
 msgstr "Kesalahan {} saat membuka basis data rpm"
 
-#: system/state.cpp:802
+#: system/state.cpp:803
 msgid "Failed to get rpm database"
 msgstr "Gagal memperoleh basis data rpm"
 
-#: system/state.cpp:808
+#: system/state.cpp:809
 msgid "Failed to initialize database index iterator"
 msgstr "Gagal menginisialisasi iterator indeks basis data"
 
@@ -2554,13 +2558,9 @@ msgstr "poll gagal selama I/O subproses"
 msgid "unexpected child process status after waitpid"
 msgstr "status proses anak tidak terduga setelah waitpid"
 
-#: utils/system.cpp:34
+#: utils/system.cpp:33
 msgid "failed to read rpm config files"
 msgstr "gagal membaca berkas konfigurasi RPM"
-
-#: utils/system.cpp:52
-msgid "Failed to execute uname()"
-msgstr "Gagal menjalankan fungsi uname()"
 
 #~ msgid "Empty vendor policy string"
 #~ msgstr "String kebijakan vendor kosong"

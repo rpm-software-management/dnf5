@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-03 09:42+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-30 12:20+0000\n"
 "Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
 "Language-Team: German <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5-plugin-actions/de/>\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: actions.cpp:239
 #, c++-format
@@ -78,8 +78,7 @@ msgid "Missing command"
 msgstr "Befehl fehlt"
 
 #: actions.cpp:946
-#, fuzzy, c++-format
-#| msgid "Synax error: Missing equal sign (=) in action output line: {}"
+#, c++-format
 msgid "Syntax error: Missing equal sign (=) in action output line: {}"
 msgstr ""
 "Syntaxfehler: Gleichheitszeichen (=) in Ausgabezeile der Aktion fehlt: {}"

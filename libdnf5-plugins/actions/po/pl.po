@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-09-22 17:55+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-18 10:44+0000\n"
 "Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
 "Language-Team: Polish <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5-plugin-actions/pl/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.9.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: actions.cpp:239
 #, c++-format
@@ -83,7 +83,7 @@ msgstr "Błąd składni: Brak znaku równości (=) w wierszu wyjściowym akcji: 
 #: actions.cpp:957
 #, c++-format
 msgid "Cannot set option: Action output line: {}"
-msgstr "Nie można ustawić opcji: Linia wyjściowa akcji: {}"
+msgstr "Nie można ustawić opcji: Wiersz wyjściowy akcji: {}"
 
 #: actions.cpp:975
 #, c++-format
@@ -116,7 +116,7 @@ msgstr "Błąd odczytu z akcji (z potoku)"
 #: actions.cpp:1031
 #, c++-format
 msgid "Syntax error in json request from action: Missing starting '{{' char"
-msgstr "Błąd składni w żądaniu json z akcji: Brak początkowego znaku '{{'"
+msgstr "Błąd składni w żądaniu json z akcji: Brak początkowego znaku „{{”"
 
 #: actions.cpp:1055
 msgid "Error during processing of a request from action."
@@ -141,7 +141,7 @@ msgstr "Wtyczka akcji: Nie można utworzyć potoku"
 
 #: actions.cpp:1911
 msgid "Actions plugin: Cannot fork"
-msgstr "Wtyczka akcji: Nie można rozwidlić"
+msgstr "Wtyczka akcji: Nie można rozdzielić procesu"
 
 #: actions.cpp:1966
 msgid "Actions plugin: Cannot bind command stdin"

@@ -7,14 +7,14 @@
 # Ville-Pekka Vainio <vpvainio@iki.fi>, 2024, 2026.
 # Jouko Tiilikainen <jti65@users.noreply.translate.fedoraproject.org>, 2026.
 # GitHub webhook <noreply-webhook-github@weblate.org>, 2026.
+# Jan Kuparinen <copper_fin@hotmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-03 09:42+0000\n"
-"Last-Translator: Jouko Tiilikainen "
-"<jti65@users.noreply.translate.fedoraproject.org>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-12 18:11+0000\n"
+"Last-Translator: Jan Kuparinen <copper_fin@hotmail.com>\n"
 "Language-Team: Finnish <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5/fi/>\n"
 "Language: fi\n"
@@ -22,13 +22,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.1\n"
 
-#: cmdline_aliases.cpp:84 context.cpp:222 main.cpp:1617
+#: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
+#: main.cpp:1617
 msgid ", "
 msgstr ", "
 
-#: cmdline_aliases.cpp:145
+#: cmdline_aliases.cpp:129
 #, c++-format
 msgid ""
 "Attached named argument \"{}\" not found: {}: Requested in file \"{}\" on "
@@ -37,7 +38,7 @@ msgstr ""
 "Liitettyä argumenttia \"{}\" ei löydy: {}: Pyydetty tiedostossa \"{}\" "
 "rivillä {}: {}"
 
-#: cmdline_aliases.cpp:159
+#: cmdline_aliases.cpp:143
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of attached named argument for alias \"{}\" in file "
@@ -46,59 +47,59 @@ msgstr ""
 "Tuntematon attribuutti \"{}\" liitteenä olevan nimetyn argumentin aliakselle "
 "\"{}\" tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:171
+#: cmdline_aliases.cpp:155
 #, c++-format
 msgid "Missing attribute \"id_path\" for alias \"{}\" in file \"{}\""
-msgstr "Tiedostosta \"{}\" puuttuu aliaksen \"{}\" attribuutti \"id_path\""
+msgstr "Aliaksen \"{}\" attribuutti \"id_path\" puuttuu tiedostosta \"{}\""
 
-#: cmdline_aliases.cpp:208
+#: cmdline_aliases.cpp:192
 #, c++-format
 msgid "Unsupported version \"{}\" in file \"{}\". Supported versions: {}"
 msgstr "Ei tuettu versio \"{}\" tiedostossa \"{}\". Tuetut versiot: {}"
 
-#: cmdline_aliases.cpp:218
+#: cmdline_aliases.cpp:202
 #, c++-format
 msgid "Bad value type of attribute \"version\" in file \"{}\" on line {}: {}"
 msgstr ""
 "Virheellinen attribuutin \"versio\" arvotyyppi tiedostossa \"{}\" rivillä "
 "{}: {}"
 
-#: cmdline_aliases.cpp:224
+#: cmdline_aliases.cpp:208
 #, c++-format
 msgid "Missing attribute \"version\" in file \"{}\""
 msgstr "Tiedostosta \"{}\" puuttuu attribuutti \"versio\""
 
-#: cmdline_aliases.cpp:236
+#: cmdline_aliases.cpp:220
 #, c++-format
 msgid "Unknown key \"{}\" in file \"{}\" on line {}: {}"
 msgstr "Tuntematon avain \"{}\" tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:253
+#: cmdline_aliases.cpp:237
 #, c++-format
 msgid "Empty or bad element id path in file \"{}\" on line {}: {}"
 msgstr ""
 "Tyhjä tai virheellinen elementin tunnuspolku tiedostossa \"{}\" rivillä {}: "
 "{}"
 
-#: cmdline_aliases.cpp:272
+#: cmdline_aliases.cpp:256
 #, c++-format
 msgid ""
 "Parent command \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr ""
 "Pääkomentoa \"{}\" ei löydy: {}: Pyydetty tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:301
+#: cmdline_aliases.cpp:285
 #, c++-format
 msgid "Unknown type \"{}\" of element \"{}\" in file \"{}\" on line {}: {}"
 msgstr ""
 "Tuntematon tyyppi \"{}\" elementin \"{}\" tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:312
+#: cmdline_aliases.cpp:296
 #, c++-format
 msgid "Missing attribute \"type\" for element \"{}\" in file \"{}\""
-msgstr "Tiedoston \"{}\" elementistä \"{}\" puuttuu attribuutti \"type\""
+msgstr "Elementin \"{}\" attribuutti \"type\" puuttuu tiedostosta \"{}\""
 
-#: cmdline_aliases.cpp:331
+#: cmdline_aliases.cpp:315
 #, c++-format
 msgid ""
 "Named argument \"{}\" already registered. Requested in file \"{}\" on line "
@@ -107,26 +108,26 @@ msgstr ""
 "Nimetty argumentti \"{}\" on jo rekisteröity. Pyydetty tiedostossa \"{}\" "
 "rivillä {}: {}"
 
-#: cmdline_aliases.cpp:347
+#: cmdline_aliases.cpp:331
 #, c++-format
 msgid ""
 "Command \"{}\" already registered. Requested in file \"{}\" on line {}: {}"
 msgstr ""
 "Komento \"{}\" on jo rekisteröity. Pyydetty tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:375
+#: cmdline_aliases.cpp:359
 #, c++-format
 msgid "Unknown attribute \"{}\" of group \"{}\" in file \"{}\" on line {}: {}"
 msgstr ""
 "Tuntematon attribuutti \"{}\" ryhmästä \"{}\" tiedostossa \"{}\" rivillä {}: "
 "{}"
 
-#: cmdline_aliases.cpp:387
+#: cmdline_aliases.cpp:371
 #, c++-format
 msgid "Missing attribute \"header\" for element \"{}\" in file \"{}\""
-msgstr "Tiedoston \"{}\" elementistä \"{}\" puuttuu attribuutti \"header\""
+msgstr "Elementin \"{}\" attribuutti \"header\" puuttuu tiedostosta \"{}\""
 
-#: cmdline_aliases.cpp:428 cmdline_aliases.cpp:538
+#: cmdline_aliases.cpp:412 cmdline_aliases.cpp:522
 #, c++-format
 msgid ""
 "The \"short_name\" attribute of named argument \"{}\" must be one character "
@@ -135,34 +136,34 @@ msgstr ""
 "Nimetyn argumentin \"{}\" attribuutin \"short_name\" on oltava yksi merkki "
 "tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:446
+#: cmdline_aliases.cpp:430
 #, c++-format
 msgid "Source \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr ""
 "Lähdettä \"{}\" ei löydy: {}: Pyydetty tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:462 cmdline_aliases.cpp:563 cmdline_aliases.cpp:676
+#: cmdline_aliases.cpp:446 cmdline_aliases.cpp:547 cmdline_aliases.cpp:660
 #, c++-format
 msgid "Group \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "Ryhmää \"{}\" ei löydy: {}: Pyydetty tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:476 cmdline_aliases.cpp:579
+#: cmdline_aliases.cpp:460 cmdline_aliases.cpp:563
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of named argument \"{}\" in file \"{}\" on line {}: "
 "{}"
 msgstr ""
-"Nimetyn argumentin \"{}\" tuntematon attribuutti \"{}\" tiedostossa \"{}\" "
-"rivillä {}: {}"
+"Tuntematon attribuutti \"{}\" nimetylle argumentille \"{}\" tiedostossa \"{}"
+"\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:489
+#: cmdline_aliases.cpp:473
 #, c++-format
 msgid "Missing attribute \"source\" for named argument \"{}\" in file \"{}\""
 msgstr ""
-"Tiedostossa \"{}\" nimetylle argumentille \"{}\" puuttuu attribuutti "
-"\"source\""
+"Nimetyltä argumentilta \"{}\" puuttuu attribuutti \"source\" tiedostossa \"{}"
+"\""
 
-#: cmdline_aliases.cpp:498 cmdline_aliases.cpp:592
+#: cmdline_aliases.cpp:482 cmdline_aliases.cpp:576
 #, c++-format
 msgid ""
 "At least one of the attributes \"long_name\" and \"short_name\" must be set "
@@ -171,7 +172,7 @@ msgstr ""
 "Vähintään yksi attribuuteista \"long_name\" ja \"short_name\" on asetettava "
 "nimetylle argumentille \"{}\" tiedostossa \"{}\""
 
-#: cmdline_aliases.cpp:657
+#: cmdline_aliases.cpp:641
 #, c++-format
 msgid ""
 "Attached command \"{}\" not found: {}: Requested in file \"{}\" on line {}: "
@@ -180,16 +181,16 @@ msgstr ""
 "Liitettyä komentoa \"{}\" ei löydy: {}: Pyydetty tiedostossa \"{}\" rivillä "
 "{}: {}"
 
-#: cmdline_aliases.cpp:691
+#: cmdline_aliases.cpp:675
 #, c++-format
 msgid ""
 "Used config file version \"1.0\" for attribute \"{}\" of command \"{}\" in "
 "file \"{}\" on line {}: {}"
 msgstr ""
-"Käytettiin konfiguraatiotiedoston versiota \"1.0\" komennon \"{}\" "
-"attribuutille \"{}\" tiedostossa \"{}\" rivillä {}: {}"
+"Käytettiin konfiguraatiotiedoston versiota \"1.0\" attribuutille \"{}\" "
+"komennossa \"{}\" tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:713
+#: cmdline_aliases.cpp:697
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of required value for alias \"{}\" in file \"{}\" "
@@ -198,7 +199,7 @@ msgstr ""
 "Tuntematon attribuutti \"{}\", jonka vaadittu arvo aliakselle \"{}\" "
 "tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:726
+#: cmdline_aliases.cpp:710
 #, c++-format
 msgid ""
 "Missing attribute \"value_help\" of required value for alias \"{}\" in file "
@@ -207,7 +208,7 @@ msgstr ""
 "Aliaksen \"{}\" pakollisen arvon attribuutti \"value_help\" puuttuu "
 "tiedostosta \"{}\""
 
-#: cmdline_aliases.cpp:740
+#: cmdline_aliases.cpp:724
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of command \"{}\" in file \"{}\" on line {}: {}"
@@ -215,7 +216,7 @@ msgstr ""
 "Tuntematon attribuutti \"{}\" komennon \"{}\" tiedostossa \"{}\" rivillä {}: "
 "{}"
 
-#: cmdline_aliases.cpp:756
+#: cmdline_aliases.cpp:740
 #, c++-format
 msgid ""
 "Missing attribute \"attached_command\" for command \"{}\" in file \"{}\""
@@ -223,12 +224,12 @@ msgstr ""
 "Puuttuva attribuutti \"attached_command\" komennolta \"{}\" tiedostosta \"{}"
 "\""
 
-#: cmdline_aliases.cpp:791
+#: cmdline_aliases.cpp:775
 #, c++-format
 msgid "Bad value type in file \"{}\" on line {}: {}"
 msgstr "Virheellinen arvotyyppi tiedostossa \"{}\" rivillä {}: {}"
 
-#: cmdline_aliases.cpp:804
+#: cmdline_aliases.cpp:788
 #, c++-format
 msgid "Syntax error in file \"{}\" on line {}:"
 msgstr "Syntaksivirhe tiedostossa \"{}\" rivillä {}:"
@@ -305,7 +306,7 @@ msgid ""
 "supports globs."
 msgstr ""
 "Näytä vain neuvoja, jotka sisältävät paketteja tietyillä nimillä. "
-"Luettelovaihtoehto, tukee laajamittaisia."
+"Luettelovalitsin, tukee jokerimerkkejä."
 
 #: commands/advisory/arguments.hpp:83 commands/history/arguments.hpp:81
 msgid "PACKAGE_NAME,..."
@@ -347,7 +348,7 @@ msgid ""
 "Include content contained in advisories with specified name. List option."
 msgstr ""
 "Sisällytä määritetyllä nimellä varustettujen tiedotteiden sisältö. "
-"Luettelovaihtoehto."
+"Luettelovalitsin."
 
 #: commands/advisory_shared.hpp:194
 msgid "ADVISORY_NAME,..."
@@ -375,12 +376,12 @@ msgid ""
 "option. Can be \"critical\", \"important\", \"moderate\", \"low\", \"none\"."
 msgstr ""
 "Sisällytä tiedotteissa oleva sisältö, jolla on määritelty vakavuusaste. "
-"Luettelovaihtoehto. Voi olla 'critical', 'important', 'moderate', 'low', "
+"Luettelovalitsin. Voi olla 'critical', 'important', 'moderate', 'low', "
 "'none'."
 
 #: commands/advisory_shared.hpp:235
 msgid "ADVISORY_SEVERITY,..."
-msgstr "NEUVON_VAKAVUUS..."
+msgstr "NEUVON_VAKAVUUS,..."
 
 #: commands/advisory_shared.hpp:247
 msgid ""
@@ -388,7 +389,7 @@ msgid ""
 "List option."
 msgstr ""
 "Sisällytä tiedotteissa oleva sisältö, jotka korjaavat jokin Bugzilla-"
-"tunnuksen, esim. 123123. Luettelovaihtoehto."
+"tunnuksen, esim. 123123. Luettelovalitsin."
 
 #: commands/advisory_shared.hpp:248
 msgid "BUGZILLA_ID,..."
@@ -401,7 +402,7 @@ msgid ""
 msgstr ""
 "Sisällytä tiedotteissa oleva sisältö, jotka korjaavat jokin CVE (Common "
 "Vulnerabilities and Exposures)-tunnuksen, esim. CVE-2201-0123. "
-"Luettelovaihtoehto."
+"Luettelovalitsin."
 
 #: commands/advisory_shared.hpp:260
 msgid "CVE_ID,..."
@@ -450,6 +451,32 @@ msgstr "Tarkista packagedb ongelmien varalta"
 msgid "Check discovered {} problem(s) in {} package(s)"
 msgstr "Tarkistus löysi {} ongelmaa {} paketissa"
 
+#: commands/clean/clean.cpp:52
+msgid "Delete all cached data from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:53
+#, fuzzy
+#| msgid "List packages recently added into the repositories."
+msgid "Delete packages from the repositories cache"
+msgstr "Luetteloi äskettäin ohjelmistolähteisiin lisätyt paketit."
+
+#: commands/clean/clean.cpp:55
+msgid "Delete the metadata and dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:57
+msgid "Delete dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:58
+msgid "Mark the repositories cache as expired"
+msgstr ""
+
+#: commands/clean/clean.cpp:76
+msgid "Remove or expire cached data"
+msgstr ""
+
 #: commands/clean/clean.cpp:91
 #, c++-format
 msgid "List of cache types to clean up. Supported types: {0}"
@@ -460,21 +487,54 @@ msgstr "Luettelo siivottavista välimuistityypeistä. Tuetut tyypit: {0}"
 msgid "Unknown cache type \"{0}\". Supported types: {1}"
 msgstr "Tuntematon välimuistityyppi ”{0}”. Tuetut tyypit: {1}"
 
-#: commands/clean/clean.cpp:166
+#. Note for translators: This is a shell completion for "dnf5 clean" command.
+#: commands/clean/clean.cpp:123
+#, c++-format
+msgid "{:15} ({})"
+msgstr ""
+
+#: commands/clean/clean.cpp:167
 #, c++-format
 msgid "Failed to cleanup repository cache in path \"{0}\": {1}"
 msgstr ""
 "Ohjelmistolähteen välimuistin siivoaminen polussa ”{0}” epäonnistui: {1}"
 
-#: commands/clean/clean.cpp:176
+#: commands/clean/clean.cpp:177
 #, c++-format
 msgid "Cache directory \"{}\" does not exist. Nothing to clean."
 msgstr "Välimuistihakemistoa ”{}” ei ole olemassa. Ei siivottavaa."
 
-#: commands/clean/clean.cpp:181
+#: commands/clean/clean.cpp:182
 #, c++-format
 msgid "Cannot iterate cache directory \"{}\": {}"
 msgstr "Välimuistihakemistoa \"{}\" ei voi iteroida: {}"
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:189
+#, c++-format
+msgid "{} file"
+msgid_plural "{} files"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:193
+#, c++-format
+msgid "{} directory"
+msgid_plural "{} directories"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Note for translators: The first two arguments are "{} files" and
+#. "{} directories" translated above. The third and forth arguments are
+#. a number and a unit of information amount (e.g. "0 B").
+#. The fifth argument is a counter of the errors.
+#: commands/clean/clean.cpp:200
+#, c++-format
+msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
+msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
+msgstr[0] ""
+msgstr[1] ""
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -542,29 +602,36 @@ msgstr "Ympäristöjen ja ryhmien uudelleenasentamista ei tueta."
 msgid "Downgrade software"
 msgstr "Varhenna ohjelmistoja"
 
-#: commands/download/download.cpp:123
+#: commands/download/download.cpp:132
 msgid "When running with --url, prints URLs from all available mirrors"
 msgstr ""
 "Suoritettaessa valitsimen ”--url” kanssa tulosta kaikkien saatavilla olevien "
 "peilipalvelimien URL:t"
 
-#: commands/download/download.cpp:139
+#: commands/download/download.cpp:148
 #, c++-format
 msgid "Invalid urlprotocol option: {}"
 msgstr "Virheellinen urlprotocol-valitsin: {}"
 
-#: commands/download/download.cpp:166 main.cpp:831
+#: commands/download/download.cpp:175 main.cpp:831
 #, c++-format
 msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr "Arkkitehtuuria ”{0}” ei tueta. Ole hyvä ja valitse yksi joukosta {1}"
 
+#: commands/download/download.cpp:214
+#, fuzzy
+#| msgid "Option \"--alldeps\" should be used with \"--resolve\""
+msgid "Option \"--together\" should be used with \"--resolve\""
+msgstr ""
+"Valitsinta”'--alldeps” tulee käyttää yhdessä valitsimen ”--resolve” kanssa"
+
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
-#: commands/download/download.cpp:207
+#: commands/download/download.cpp:221
 msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgstr ""
 "Valitsinta”'--alldeps” tulee käyttää yhdessä valitsimen ”--resolve” kanssa"
 
-#: commands/download/download.cpp:261
+#: commands/download/download.cpp:275
 #, c++-format
 msgid ""
 "No package \"{}\" available; You might want to use --skip-unavailable option."
@@ -621,7 +688,7 @@ msgid ""
 "supports globs."
 msgstr ""
 "Näytä vain ryhmät, jotka sisältävät paketteja tietyillä nimillä. "
-"Luettelovaihtoehto, tukee laajamittaisia."
+"Luettelovalitsin, tukee jokerimerkkejä."
 
 #: commands/group/arguments.hpp:67
 msgid "Pattern matching group identifiers."
@@ -670,7 +737,7 @@ msgstr[1] "saatavilla"
 
 #: commands/history/arguments.hpp:37
 msgid "Transaction ID"
-msgstr "Transaktion tunniste"
+msgstr "Tapahtuman tunnus"
 
 #: commands/history/arguments.hpp:44
 msgid "Reverse the order of transactions."
@@ -696,7 +763,7 @@ msgid ""
 "option, supports globs."
 msgstr ""
 "Näytä vain tapahtumat, jotka sisältävät paketteja tietyillä nimillä. "
-"Luettelovaihtoehto, tukee laajamittaisia."
+"Luettelovalitsin, tukee jokerimerkkejä."
 
 #: commands/history/history.cpp:41
 msgid "Manage transaction history"
@@ -923,14 +990,16 @@ msgstr "Yhteys D-Busiin ei onnistunut: {}"
 #, c++-format
 msgid "Waiting for {0} process blocking shutdown ({1}/{2}s)"
 msgid_plural "Waiting for {0} processes blocking shutdown ({1}/{2}s)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Odotetaan {0} sammutuksen estävää prosessia ({1}/{2} s)"
+msgstr[1] "Odotetaan {0} sammutuksen estävää prosessia ({1}/{2} s)"
 
 #: commands/offline/offline.cpp:348
 msgid ""
 "Timed out waiting for processes blocking shutdown. Continuing shutdown "
 "request."
 msgstr ""
+"Aikakatkaisu odotettaessa sammutuksen estäviä prosesseja. Jatketaan "
+"sammutuspyyntöä."
 
 #: commands/offline/offline.cpp:411
 msgid ""
@@ -1343,8 +1412,8 @@ msgstr "Paketti ”{}” on jo suljettu pois."
 #, c++-format
 msgid "{} day, {}:{:02}:{:02}"
 msgid_plural "{} days, {}:{:02}:{:02}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} päivä, {}:{:02}:{:02}"
+msgstr[1] "{} päivää, {}:{:02}:{:02}"
 
 #: context.cpp:97
 #, c++-format
@@ -1486,7 +1555,7 @@ msgstr "Päivitetään ja ladataan ohjelmistolähteet:"
 #: context.cpp:371
 #, c++-format
 msgid "Last metadata expiration check: {} ago on {}."
-msgstr ""
+msgstr "Metatietojen vanhenemisen viimeisin tarkistus: {} sitten, {}."
 
 #: context.cpp:378
 msgid "Repositories loaded."
@@ -1781,69 +1850,52 @@ msgid "do not allow automatic package replacements from different vendors"
 msgstr "älä salli pakettien automaattista korvaamista eri toimittajilta"
 
 #: main.cpp:375
-#, fuzzy
-#| msgid ""
-#| "Enable additional repositories. List option. Supports globs, can be "
-#| "specified multiple times."
 msgid ""
 "Allow switching packages from any vendor to packages from VENDOR. Supports "
 "globs, can be specified multiple times."
 msgstr ""
-"Ota käyttöön lisäohjelmistolähteitä. Luettelovalitsin. Tukee globeja "
-"(joukkoja), voidaan määrittää useita kertoja."
+"Salli pakettien vaihtaminen minkä tahansa toimittajan paketeista toimittajan "
+"VENDOR paketteihin. Tukee jokerimerkkejä, voidaan määrittää useita kertoja."
 
 #: main.cpp:394
-#, fuzzy
-#| msgid ""
-#| "Disable repositories. List option. Supports globs, can be specified "
-#| "multiple times."
 msgid ""
 "Allow replacing packages from VENDOR to packages from any vendor. Supports "
 "globs, can be specified multiple times."
 msgstr ""
-"Poista ohjelmistolähteet käytöstä. Luettelovalitsin. Tukee globeja "
-"(joukkoja), voidaan määrittää useita kertoja."
+"Salli toimittajan VENDOR pakettien korvaaminen minkä tahansa toimittajan "
+"paketeilla. Tukee jokerimerkkejä, voidaan määrittää useita kertoja."
 
 #: main.cpp:413
-#, fuzzy
-#| msgid ""
-#| "Enable libdnf5 plugins by name. List option. Supports globs, can be "
-#| "specified multiple times."
 msgid ""
 "Allow vendor changes for packages matching PKG_NAME (bidirectional). List "
 "option. Supports globs, can be specified multiple times."
 msgstr ""
-"Ota libdnf5-lisäosat käyttöön nimen mukaan. Luettelovaihtoehto. Tukee "
-"laajamittaisia, voidaan määrittää useita kertoja."
+"Salli toimittajan vaihto paketeille, jotka vastaavat nimeä PKG_NAME "
+"(molempiin suuntiin). Luettelovalitsin. Tukee jokerimerkkejä, voidaan "
+"määrittää useita kertoja."
 
 #: main.cpp:442
-#, fuzzy
-#| msgid ""
-#| "Disable repositories. List option. Supports globs, can be specified "
-#| "multiple times."
 msgid ""
 "Add a vendor change policy for this run. Can be specified multiple times."
 msgstr ""
-"Poista ohjelmistolähteet käytöstä. Luettelovalitsin. Tukee globeja "
-"(joukkoja), voidaan määrittää useita kertoja."
+"Lisää toimittajanvaihtokäytäntö tälle suorituskerralle. Voidaan määrittää "
+"useita kertoja."
 
 #: main.cpp:457
 #, c++-format
 msgid ""
 "Remove all vendor change policies. Can be combined with {} to replace them."
 msgstr ""
+"Poista kaikki toimittajanvaihtokäytännöt. Voidaan yhdistää valitsimen {} "
+"kanssa niiden korvaamiseksi."
 
 #: main.cpp:476
-#, fuzzy
-#| msgid ""
-#| "Disable repositories. List option. Supports globs, can be specified "
-#| "multiple times."
 msgid ""
 "Disable vendor change policies whose source matches the specified pattern. "
 "Supports globs, can be specified multiple times."
 msgstr ""
-"Poista ohjelmistolähteet käytöstä. Luettelovalitsin. Tukee globeja "
-"(joukkoja), voidaan määrittää useita kertoja."
+"Poista käytöstä toimittajanvaihtokäytännöt, joiden lähde vastaa annettua "
+"kuviota. Tukee jokerimerkkejä, voidaan määrittää useita kertoja."
 
 #: main.cpp:493
 msgid ""
@@ -1862,24 +1914,24 @@ msgid ""
 "Enable additional repositories. List option. Supports globs, can be "
 "specified multiple times."
 msgstr ""
-"Ota käyttöön lisäohjelmistolähteitä. Luettelovalitsin. Tukee globeja "
-"(joukkoja), voidaan määrittää useita kertoja."
+"Ota käyttöön lisäohjelmistolähteitä. Luettelovalitsin. Tukee jokerimerkkejä, "
+"voidaan määrittää useita kertoja."
 
 #: main.cpp:546
 msgid ""
 "Disable repositories. List option. Supports globs, can be specified multiple "
 "times."
 msgstr ""
-"Poista ohjelmistolähteet käytöstä. Luettelovalitsin. Tukee globeja "
-"(joukkoja), voidaan määrittää useita kertoja."
+"Poista ohjelmistolähteet käytöstä. Luettelovalitsin. Tukee jokerimerkkejä, "
+"voidaan määrittää useita kertoja."
 
 #: main.cpp:564
 msgid ""
 "Enable just specific repositories. List option. Supports globs, can be "
 "specified multiple times."
 msgstr ""
-"Ota käyttöön vain tietyt tietovarastot. Luettelovaihtoehto. Tukee "
-"laajamittaisia, voidaan määrittää useita kertoja."
+"Ota käyttöön vain tietyt tietovarastot. Luettelovalitsin. Tukee "
+"jokerimerkkejä, voidaan määrittää useita kertoja."
 
 #: main.cpp:586
 msgid "disable OpenPGP signature checking (if RPM policy allows)"
@@ -1896,16 +1948,16 @@ msgid ""
 "Enable libdnf5 plugins by name. List option. Supports globs, can be "
 "specified multiple times."
 msgstr ""
-"Ota libdnf5-lisäosat käyttöön nimen mukaan. Luettelovaihtoehto. Tukee "
-"laajamittaisia, voidaan määrittää useita kertoja."
+"Ota libdnf5-lisäosat käyttöön nimen mukaan. Luettelovalitsin. Tukee "
+"jokerimerkkejä, voidaan määrittää useita kertoja."
 
 #: main.cpp:628
 msgid ""
 "Disable libdnf5 plugins by name. List option. Supports globs, can be "
 "specified multiple times."
 msgstr ""
-"Poista libdnf5-lisäosat käytöstä nimen mukaan. Luettelovaihtoehto. Tukee "
-"laajamittaisia, voidaan määrittää useita kertoja."
+"Poista libdnf5-lisäosat käytöstä nimen mukaan. Luettelovalitsin. Tukee "
+"jokerimerkkejä, voidaan määrittää useita kertoja."
 
 #: main.cpp:645
 msgid "add a comment to transaction"
@@ -1963,18 +2015,16 @@ msgstr "Tulosta päämääritysarvot stdout:een"
 msgid ""
 "Print repository configuration values to stdout. List option. Supports globs"
 msgstr ""
-"Tulosta ohjelmistolähteen määritysarvot stdout:een. Luettelovaihtoehto. "
-"Tukee laajamittaisia"
+"Tulosta ohjelmistolähteen määritysarvot stdout:een. Luettelovalitsin. Tukee "
+"jokerimerkkejä"
 
 #: main.cpp:770
 msgid "Print variable values to stdout"
 msgstr "Tulosta muuttujan arvot oletustulosteeseen (stdout)"
 
 #: main.cpp:784
-#, fuzzy
-#| msgid "Print variable values to stdout"
 msgid "Print loaded vendor change policies to stdout"
-msgstr "Tulosta muuttujan arvot oletustulosteeseen (stdout)"
+msgstr "Tulosta ladatut toimittajanvaihtokäytännöt stdout:iin"
 
 #: main.cpp:798
 msgid "Show DNF5 version and exit"
@@ -2097,10 +2147,8 @@ msgid "======== Variables: ========"
 msgstr "======== Muuttujat: ========"
 
 #: main.cpp:1167
-#, fuzzy
-#| msgid "======== Variables: ========"
 msgid "======== Vendor Change Policies: ========"
-msgstr "======== Muuttujat: ========"
+msgstr "======== Toimittajanvaihtokäytännöt: ========"
 
 #: main.cpp:1171
 #, c++-format
@@ -2168,16 +2216,14 @@ msgid "{} to skip uninstallable packages"
 msgstr "{} ei-asennettavissa olevien pakettien ohittamiseksi"
 
 #: main.cpp:1392
-#, fuzzy, c++-format
-#| msgid "{} to allow changing package vendors"
+#, c++-format
 msgid "{} to allow switching to packages from VENDOR"
-msgstr "{} mahdollistaakseen pakettien toimittajien vaihtamisen"
+msgstr "{} salliaksesi vaihtamisen toimittajan VENDOR paketteihin"
 
 #: main.cpp:1394
-#, fuzzy, c++-format
-#| msgid "{} to allow changing package vendors"
+#, c++-format
 msgid "{} to allow replacing packages from VENDOR"
-msgstr "{} mahdollistaakseen pakettien toimittajien vaihtamisen"
+msgstr "{} salliaksesi toimittajan VENDOR pakettien korvaamisen"
 
 #: main.cpp:1396
 #, c++-format
@@ -2185,10 +2231,9 @@ msgid "{} to add specific vendor change rules"
 msgstr "{} lisätäksesi tiettyjä toimittajanvaihtosääntöjä"
 
 #: main.cpp:1397
-#, fuzzy, c++-format
-#| msgid "{} to allow changing package vendors"
+#, c++-format
 msgid "{} to allow all vendor changes"
-msgstr "{} mahdollistaakseen pakettien toimittajien vaihtamisen"
+msgstr "{} salliaksesi kaikki toimittajanvaihdot"
 
 #: main.cpp:1401
 msgid "You can try to add to command line:"

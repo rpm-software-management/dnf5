@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-03 09:45+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-28 15:18+0000\n"
 "Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
 "Language-Team: Polish <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5/pl/>\n"
@@ -22,22 +22,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.2\n"
 
-#: cmdline_aliases.cpp:84 context.cpp:222 main.cpp:1617
+#: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
+#: main.cpp:1617
 msgid ", "
 msgstr ", "
 
-#: cmdline_aliases.cpp:145
+#: cmdline_aliases.cpp:129
 #, c++-format
 msgid ""
 "Attached named argument \"{}\" not found: {}: Requested in file \"{}\" on "
 "line {}: {}"
 msgstr ""
-"Dołączony argument nazwany „{}” nie został znaleziony: {}: Żądano w pliku "
+"Nie odnaleziono dołączonego argumentu nazwanego „{}”: {}: Żądano w pliku "
 "„{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:159
+#: cmdline_aliases.cpp:143
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of attached named argument for alias \"{}\" in file "
@@ -46,58 +47,58 @@ msgstr ""
 "Nieznany atrybut „{}” dołączonego nazwanego argumentu aliasu „{}” w pliku "
 "„{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:171
+#: cmdline_aliases.cpp:155
 #, c++-format
 msgid "Missing attribute \"id_path\" for alias \"{}\" in file \"{}\""
 msgstr "Brak atrybutu „id_path” aliasu „{}” w pliku „{}”"
 
-#: cmdline_aliases.cpp:208
+#: cmdline_aliases.cpp:192
 #, c++-format
 msgid "Unsupported version \"{}\" in file \"{}\". Supported versions: {}"
 msgstr "Nieobsługiwana wersja „{}” w pliku „{}”. Obsługiwane wersje: {}"
 
-#: cmdline_aliases.cpp:218
+#: cmdline_aliases.cpp:202
 #, c++-format
 msgid "Bad value type of attribute \"version\" in file \"{}\" on line {}: {}"
 msgstr ""
 "Nieprawidłowy typ wartości atrybutu „version” w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:224
+#: cmdline_aliases.cpp:208
 #, c++-format
 msgid "Missing attribute \"version\" in file \"{}\""
-msgstr "Brak atrybutu „wersja” w pliku „{}”"
+msgstr "Brak atrybutu „version” w pliku „{}”"
 
-#: cmdline_aliases.cpp:236
+#: cmdline_aliases.cpp:220
 #, c++-format
 msgid "Unknown key \"{}\" in file \"{}\" on line {}: {}"
 msgstr "Nieznany klucz „{}” w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:253
+#: cmdline_aliases.cpp:237
 #, c++-format
 msgid "Empty or bad element id path in file \"{}\" on line {}: {}"
 msgstr ""
 "Pusta lub błędna ścieżka identyfikatora elementu w pliku „{}” w wierszu {}: "
 "{}"
 
-#: cmdline_aliases.cpp:272
+#: cmdline_aliases.cpp:256
 #, c++-format
 msgid ""
 "Parent command \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr ""
-"Nie znaleziono polecenia nadrzędnego „{}”: {}: Żądano w pliku „{}” w wierszu "
-"{}: {}"
+"Nie odnaleziono polecenia nadrzędnego „{}”: {}: Żądano w pliku „{}” w "
+"wierszu {}: {}"
 
-#: cmdline_aliases.cpp:301
+#: cmdline_aliases.cpp:285
 #, c++-format
 msgid "Unknown type \"{}\" of element \"{}\" in file \"{}\" on line {}: {}"
 msgstr "Nieznany typ „{}” elementu „{}” w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:312
+#: cmdline_aliases.cpp:296
 #, c++-format
 msgid "Missing attribute \"type\" for element \"{}\" in file \"{}\""
 msgstr "Brak atrybutu „type” elementu „{}” w pliku „{}”"
 
-#: cmdline_aliases.cpp:331
+#: cmdline_aliases.cpp:315
 #, c++-format
 msgid ""
 "Named argument \"{}\" already registered. Requested in file \"{}\" on line "
@@ -106,7 +107,7 @@ msgstr ""
 "Nazwany argument „{}” jest już zarejestrowany. Zażądano w pliku „{}” w "
 "wierszu {}: {}"
 
-#: cmdline_aliases.cpp:347
+#: cmdline_aliases.cpp:331
 #, c++-format
 msgid ""
 "Command \"{}\" already registered. Requested in file \"{}\" on line {}: {}"
@@ -114,17 +115,17 @@ msgstr ""
 "Polecenie „{}” jest już zarejestrowane. Zażądano w pliku „{}” w wierszu {}: "
 "{}"
 
-#: cmdline_aliases.cpp:375
+#: cmdline_aliases.cpp:359
 #, c++-format
 msgid "Unknown attribute \"{}\" of group \"{}\" in file \"{}\" on line {}: {}"
 msgstr "Nieznany atrybut „{}” grupy „{}” w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:387
+#: cmdline_aliases.cpp:371
 #, c++-format
 msgid "Missing attribute \"header\" for element \"{}\" in file \"{}\""
 msgstr "Brak atrybutu „header” elementu „{}” w pliku „{}”"
 
-#: cmdline_aliases.cpp:428 cmdline_aliases.cpp:538
+#: cmdline_aliases.cpp:412 cmdline_aliases.cpp:522
 #, c++-format
 msgid ""
 "The \"short_name\" attribute of named argument \"{}\" must be one character "
@@ -133,19 +134,17 @@ msgstr ""
 "Atrybut „short_name” argumentu nazwanego „{}” musi mieć długość jednego "
 "znaku w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:446
+#: cmdline_aliases.cpp:430
 #, c++-format
 msgid "Source \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
-msgstr ""
-"Źródło „{}” nie zostało znalezione: {}: Żądano w pliku „{}” w wierszu {}: {}"
+msgstr "Nie odnaleziono źródła „{}”: {}: Żądano w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:462 cmdline_aliases.cpp:563 cmdline_aliases.cpp:676
+#: cmdline_aliases.cpp:446 cmdline_aliases.cpp:547 cmdline_aliases.cpp:660
 #, c++-format
 msgid "Group \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
-msgstr ""
-"Grupa „{}” nie została znaleziona: {}: Żądano w pliku „{}” w wierszu {}: {}"
+msgstr "Nie odnaleziono grupy „{}”: {}: Żądano w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:476 cmdline_aliases.cpp:579
+#: cmdline_aliases.cpp:460 cmdline_aliases.cpp:563
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of named argument \"{}\" in file \"{}\" on line {}: "
@@ -153,12 +152,12 @@ msgid ""
 msgstr ""
 "Nieznany atrybut „{}” argumentu nazwanego „{}” w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:489
+#: cmdline_aliases.cpp:473
 #, c++-format
 msgid "Missing attribute \"source\" for named argument \"{}\" in file \"{}\""
 msgstr "Brak atrybutu „source” argumentu nazwanego „{}” w pliku „{}”"
 
-#: cmdline_aliases.cpp:498 cmdline_aliases.cpp:592
+#: cmdline_aliases.cpp:482 cmdline_aliases.cpp:576
 #, c++-format
 msgid ""
 "At least one of the attributes \"long_name\" and \"short_name\" must be set "
@@ -167,16 +166,16 @@ msgstr ""
 "Co najmniej jeden z atrybutów „long_name” i „short_name” musi być ustawiony "
 "dla argumentu nazwanego „{}” w pliku „{}”"
 
-#: cmdline_aliases.cpp:657
+#: cmdline_aliases.cpp:641
 #, c++-format
 msgid ""
 "Attached command \"{}\" not found: {}: Requested in file \"{}\" on line {}: "
 "{}"
 msgstr ""
-"Dołączone polecenie „{}” nie zostało znalezione: {}: Żądano w pliku „{}” w "
+"Nie odnaleziono dołączonego polecenia „{}”: {}: Żądano w pliku „{}” w "
 "wierszu {}: {}"
 
-#: cmdline_aliases.cpp:691
+#: cmdline_aliases.cpp:675
 #, c++-format
 msgid ""
 "Used config file version \"1.0\" for attribute \"{}\" of command \"{}\" in "
@@ -185,7 +184,7 @@ msgstr ""
 "Użyto pliku konfiguracyjnego w wersji „1.0” dla atrybutu „{}” polecenia „{}” "
 "w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:713
+#: cmdline_aliases.cpp:697
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of required value for alias \"{}\" in file \"{}\" "
@@ -194,31 +193,31 @@ msgstr ""
 "Nieznany atrybut „{}” wymaganej wartości aliasu „{}” w pliku „{}” w wierszu "
 "{}: {}"
 
-#: cmdline_aliases.cpp:726
+#: cmdline_aliases.cpp:710
 #, c++-format
 msgid ""
 "Missing attribute \"value_help\" of required value for alias \"{}\" in file "
 "\"{}\""
 msgstr "Brak atrybutu „value_help” wymaganej wartości aliasu „{}” w pliku „{}”"
 
-#: cmdline_aliases.cpp:740
+#: cmdline_aliases.cpp:724
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of command \"{}\" in file \"{}\" on line {}: {}"
 msgstr "Nieznany atrybut „{}” polecenia „{}” w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:756
+#: cmdline_aliases.cpp:740
 #, c++-format
 msgid ""
 "Missing attribute \"attached_command\" for command \"{}\" in file \"{}\""
 msgstr "Brak atrybutu „attached_command” polecenia „{}” w pliku „{}”"
 
-#: cmdline_aliases.cpp:791
+#: cmdline_aliases.cpp:775
 #, c++-format
 msgid "Bad value type in file \"{}\" on line {}: {}"
 msgstr "Nieprawidłowy typ wartości w pliku „{}” w wierszu {}: {}"
 
-#: cmdline_aliases.cpp:804
+#: cmdline_aliases.cpp:788
 #, c++-format
 msgid "Syntax error in file \"{}\" on line {}:"
 msgstr "Błąd składni w pliku „{}” w wierszu {}:"
@@ -238,7 +237,7 @@ msgstr "Wyświetl listę ostrzeżeń"
 #: commands/advisory/advisory_subcommand.cpp:93 commands/no_matches.cpp:74
 #: commands/repoquery/repoquery.cpp:903
 msgid "No matches found: no repositories are enabled."
-msgstr "Nie znaleziono wyników: żadne repozytoria nie są włączone."
+msgstr "Nie odnaleziono wyników: żadne repozytoria nie są włączone."
 
 #: commands/advisory/advisory_summary.cpp:44
 msgid "All"
@@ -262,21 +261,22 @@ msgstr "Wyświetl podsumowanie ostrzeżeń"
 
 #: commands/advisory/arguments.hpp:34
 msgid "Show advisories containing any version of installed packages."
-msgstr "Pokaż ostrzeżenia zawierające dowolną wersję zainstalowanych pakietów."
+msgstr ""
+"Wyświetl ostrzeżenia zawierające dowolną wersję zainstalowanych pakietów."
 
 #: commands/advisory/arguments.hpp:45
 msgid ""
 "Show advisories containing newer versions of installed packages. This is the "
 "default behavior."
 msgstr ""
-"Pokaż ostrzeżenia zawierające nowsze wersje zainstalowanych pakietów. Jest "
-"to domyślne zachowanie."
+"Wyświetl ostrzeżenia zawierające nowsze wersje zainstalowanych pakietów. "
+"Jest to domyślne zachowanie."
 
 #: commands/advisory/arguments.hpp:57
 msgid ""
 "Show advisories containing equal and older versions of installed packages."
 msgstr ""
-"Pokaż ostrzeżenia zawierające takie same i starsze wersje zainstalowanych "
+"Wyświetl ostrzeżenia zawierające takie same i starsze wersje zainstalowanych "
 "pakietów."
 
 #: commands/advisory/arguments.hpp:69
@@ -284,7 +284,7 @@ msgid ""
 "Show advisories containing newer versions of installed packages for which a "
 "newer version is available."
 msgstr ""
-"Pokaż ostrzeżenia zawierające nowsze wersje zainstalowanych pakietów, dla "
+"Wyświetl ostrzeżenia zawierające nowsze wersje zainstalowanych pakietów, dla "
 "których jest dostępna nowsza wersja."
 
 #: commands/advisory/arguments.hpp:82
@@ -292,7 +292,7 @@ msgid ""
 "Show only advisories containing packages with specified names. List option, "
 "supports globs."
 msgstr ""
-"Pokaż tylko ostrzeżenia zawierające pakiety o określonych nazwach. Opcja "
+"Wyświetl tylko ostrzeżenia zawierające pakiety o określonych nazwach. Opcja "
 "listy, obsługuje wzorce."
 
 #: commands/advisory/arguments.hpp:83 commands/history/arguments.hpp:81
@@ -305,33 +305,32 @@ msgstr "Lista wzorców dopasowanych do nazw ostrzeżeń."
 
 #: commands/advisory/arguments.hpp:100
 msgid "Show only advisories referencing a bugzilla."
-msgstr "Pokaż tylko ostrzeżenia odnoszące się do bugzilli."
+msgstr "Wyświetl tylko ostrzeżenia odnoszące się do bugzilli."
 
 #: commands/advisory/arguments.hpp:107
 msgid "Show only advisories referencing a CVE."
-msgstr "Pokaż tylko ostrzeżenia odnoszące się do CVE."
+msgstr "Wyświetl tylko ostrzeżenia odnoszące się do CVE."
 
 #: commands/advisory_shared.hpp:93
 #, c++-format
 msgid "No advisory found matching the requested name: \"{}\""
 msgstr ""
-"Nie znaleziono żadnego ostrzeżenia odpowiadającego żądanej nazwie: „{}”"
+"Nie odnaleziono żadnego ostrzeżenia odpowiadającego żądanej nazwie: „{}”"
 
 #: commands/advisory_shared.hpp:132
 #, c++-format
 msgid "No advisory found fixing the Bugzilla ID: \"{}\""
 msgstr ""
-"Nie znaleziono żadnego ostrzeżenia dotyczących naprawy identyfikatora "
-"Bugzilli: „{}”"
+"Nie odnaleziono ostrzeżenia naprawiającego identyfikator Bugzilli: „{}”"
 
 #: commands/advisory_shared.hpp:157
 #, c++-format
 msgid "No advisory found fixing the CVE ID: \"{}\""
-msgstr "Nie znaleziono ostrzeżenia naprawiającej identyfikator CVE: „{}”"
+msgstr "Nie odnaleziono ostrzeżenia naprawiającego identyfikator CVE: „{}”"
 
 #: commands/advisory_shared.hpp:178
 msgid "No advisory found matching the specified filters."
-msgstr "Nie znaleziono żadnych ostrzeżeń odpowiadających wybranym filtrom."
+msgstr "Nie odnaleziono żadnych ostrzeżeń odpowiadających wybranym filtrom."
 
 #: commands/advisory_shared.hpp:193
 msgid ""
@@ -352,11 +351,11 @@ msgstr "Uwzględnij treści zawarte w ostrzeżeniach o poprawkach błędów."
 
 #: commands/advisory_shared.hpp:215
 msgid "Include content contained in enhancement advisories."
-msgstr "Uwzględnij treści w ostrzeżeniami dotyczącymi ulepszeń."
+msgstr "Uwzględnij treści zawarte w ostrzeżeniach dotyczących ulepszeń."
 
 #: commands/advisory_shared.hpp:222
 msgid "Include content contained in newpackage advisories."
-msgstr "Uwzględnij treści zawarte w nowych ostrzeżeniach dotyczących pakietów."
+msgstr "Uwzględnij treści zawarte w ostrzeżeniach dotyczących nowych pakietów."
 
 #: commands/advisory_shared.hpp:233
 msgid ""
@@ -387,7 +386,7 @@ msgid ""
 "Include content contained in advisories that fix a CVE (Common "
 "Vulnerabilities and Exposures) ID, Eg. CVE-2201-0123. List option."
 msgstr ""
-"Dołącz zawartość zawartą w ostrzeżeniach, które naprawiają identyfikator CVE "
+"Dołącz treści zawarte w ostrzeżeniach, które naprawiają identyfikator CVE "
 "(Common Vulnerabilities and Exposures), np. CVE-2201-0123. Opcja listy."
 
 #: commands/advisory_shared.hpp:260
@@ -436,6 +435,30 @@ msgstr "Sprawdź, czy nie ma problemów w packagedb"
 msgid "Check discovered {} problem(s) in {} package(s)"
 msgstr "Sprawdzanie wykryło {} problemów w {} pakietach"
 
+#: commands/clean/clean.cpp:52
+msgid "Delete all cached data from the repositories cache"
+msgstr "Usuń wszystkie dane z pamięci podręcznej repozytoriów"
+
+#: commands/clean/clean.cpp:53
+msgid "Delete packages from the repositories cache"
+msgstr "Usuń pakiety z pamięci podręcznej repozytoriów"
+
+#: commands/clean/clean.cpp:55
+msgid "Delete the metadata and dbcache from the repositories cache"
+msgstr "Usuń metadane i dbcache z pamięci podręcznej repozytoriów"
+
+#: commands/clean/clean.cpp:57
+msgid "Delete dbcache from the repositories cache"
+msgstr "Usuń dbcache z pamięci podręcznej repozytoriów"
+
+#: commands/clean/clean.cpp:58
+msgid "Mark the repositories cache as expired"
+msgstr "Oznacz pamięć podręczną repozytoriów jako wygasłą"
+
+#: commands/clean/clean.cpp:76
+msgid "Remove or expire cached data"
+msgstr "Usuń lub unieważnij dane w pamięci podręcznej"
+
 #: commands/clean/clean.cpp:91
 #, c++-format
 msgid "List of cache types to clean up. Supported types: {0}"
@@ -446,22 +469,58 @@ msgstr "Lista typów pamięci podręcznej do wyczyszczenia. Obsługiwane typy: {
 msgid "Unknown cache type \"{0}\". Supported types: {1}"
 msgstr "Nieznany typ pamięci podręcznej „{0}”. Obsługiwane typy: {1}"
 
-#: commands/clean/clean.cpp:166
+#. Note for translators: This is a shell completion for "dnf5 clean" command.
+#: commands/clean/clean.cpp:123
+#, c++-format
+msgid "{:15} ({})"
+msgstr "{:15} ({})"
+
+#: commands/clean/clean.cpp:167
 #, c++-format
 msgid "Failed to cleanup repository cache in path \"{0}\": {1}"
 msgstr ""
 "Nie udało się wyczyścić pamięci podręcznej repozytorium w ścieżce „{0}”: {1}"
 
-#: commands/clean/clean.cpp:176
+#: commands/clean/clean.cpp:177
 #, c++-format
 msgid "Cache directory \"{}\" does not exist. Nothing to clean."
 msgstr ""
 "Katalog pamięci podręcznej „{}” nie istnieje. Nie ma nic do czyszczenia."
 
-#: commands/clean/clean.cpp:181
+#: commands/clean/clean.cpp:182
 #, c++-format
 msgid "Cannot iterate cache directory \"{}\": {}"
 msgstr "Nie można iterować katalogu pamięci podręcznej „{}”: {}"
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:189
+#, c++-format
+msgid "{} file"
+msgid_plural "{} files"
+msgstr[0] "{} plik"
+msgstr[1] "{} pliki"
+msgstr[2] "{} plików"
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:193
+#, c++-format
+msgid "{} directory"
+msgid_plural "{} directories"
+msgstr[0] "{} katalog"
+msgstr[1] "{} katalogi"
+msgstr[2] "{} katalogów"
+
+#. Note for translators: The first two arguments are "{} files" and
+#. "{} directories" translated above. The third and forth arguments are
+#. a number and a unit of information amount (e.g. "0 B").
+#. The fifth argument is a counter of the errors.
+#: commands/clean/clean.cpp:200
+#, c++-format
+msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
+msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
+msgstr[0] "Usunięto {}, {} (łącznie {:.0f} {:s}). Wystąpił {} błąd."
+msgstr[1] "Usunięto {}, {} (łącznie {:.0f} {:s}). Wystąpiły {} błędy."
+msgstr[2] "Usunięto {}, {} (łącznie {:.0f} {:s}). Wystąpiło {} błędów."
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -476,7 +535,7 @@ msgstr ""
 
 #: commands/do/do.cpp:42
 msgid "Do transaction"
-msgstr "Wykonywaj transakcje"
+msgstr "Wykonaj transakcję"
 
 #: commands/do/do.cpp:47
 msgid "Action to be done on the following items."
@@ -498,11 +557,11 @@ msgstr "Nieobsługiwany typ elementu „{}”"
 
 #: commands/do/do.cpp:98
 msgid "List of items to take action on"
-msgstr "Lista rzeczy, nad którymi należy podjąć działania"
+msgstr "Lista elementów, na których należy wykonać działanie"
 
 #: commands/do/do.cpp:131 commands/do/do.cpp:135
 msgid "Only package downgrade is supported."
-msgstr "Obsługiwana jest tylko obniżona wersja pakietu."
+msgstr "Obsługiwana jest wyłącznie instalacja poprzedniej wersji pakietów."
 
 #: commands/do/do.cpp:142 commands/do/do.cpp:146
 msgid "Only package reinstall is supported."
@@ -519,7 +578,7 @@ msgstr "Nieprawidłowa specyfikacja środowiska/grupy: {}"
 
 #: commands/do/do.cpp:317
 msgid "Downgrading environments and groups is not supported."
-msgstr "Obniżanie wersji środowisk i grup nie jest obsługiwane."
+msgstr "Instalowanie poprzedniej wersji środowisk i grup nie jest obsługiwane."
 
 #: commands/do/do.cpp:332
 msgid "Reinstalling environments and groups is not supported."
@@ -527,30 +586,34 @@ msgstr "Ponowna instalacja środowisk i grup nie jest obsługiwana."
 
 #: commands/downgrade/downgrade.cpp:40
 msgid "Downgrade software"
-msgstr "Obniżanie wersji oprogramowania"
+msgstr "Zainstaluj poprzednią wersję oprogramowania"
 
-#: commands/download/download.cpp:123
+#: commands/download/download.cpp:132
 msgid "When running with --url, prints URLs from all available mirrors"
 msgstr ""
-"Po uruchomieniu z opcją --url drukuje adresy URL ze wszystkich dostępnych "
+"Po uruchomieniu z opcją --url wyświetla adresy URL ze wszystkich dostępnych "
 "serwerów lustrzanych"
 
-#: commands/download/download.cpp:139
+#: commands/download/download.cpp:148
 #, c++-format
 msgid "Invalid urlprotocol option: {}"
 msgstr "Nieprawidłowa opcja urlprotocol: {}"
 
-#: commands/download/download.cpp:166 main.cpp:831
+#: commands/download/download.cpp:175 main.cpp:831
 #, c++-format
 msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr "Nieobsługiwana architektura „{0}”. Wybierz jedną z {1}"
 
+#: commands/download/download.cpp:214
+msgid "Option \"--together\" should be used with \"--resolve\""
+msgstr "Opcja „--together” powinna być używana z opcją „--resolve”"
+
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
-#: commands/download/download.cpp:207
+#: commands/download/download.cpp:221
 msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgstr "Opcja „--alldeps” powinna być używana z opcją „--resolve”"
 
-#: commands/download/download.cpp:261
+#: commands/download/download.cpp:275
 #, c++-format
 msgid ""
 "No package \"{}\" available; You might want to use --skip-unavailable option."
@@ -558,15 +621,15 @@ msgstr "Brak dostępnego pakietu „{}”. Można użyć opcji --skip-unavailabl
 
 #: commands/environment/arguments.hpp:33
 msgid "Show only available environments."
-msgstr "Pokaż tylko dostępne środowiska."
+msgstr "Wyświetl tylko dostępne środowiska."
 
 #: commands/environment/arguments.hpp:40
 msgid "Show only installed environments."
-msgstr "Pokaż tylko zainstalowane środowiska."
+msgstr "Wyświetl tylko zainstalowane środowiska."
 
 #: commands/environment/arguments.hpp:47
 msgid "Pattern matching environment identifiers."
-msgstr "Dopasowywanie wzorców identyfikatorów środowisk."
+msgstr "Wzorzec pasujący do identyfikatorów środowisk."
 
 #: commands/environment/environment.cpp:38
 msgid "Manage comps environments"
@@ -575,45 +638,45 @@ msgstr "Zarządzaj środowiskami comps"
 #: commands/environment/environment_info.cpp:101
 #: commands/environment/environment_list.cpp:99
 msgid "No matches found: no environments are installed."
-msgstr "Nie znaleziono wyników: nie zainstalowano żadnych środowisk."
+msgstr "Nie odnaleziono wyników: nie zainstalowano żadnych środowisk."
 
 #: commands/environment/environment_info.cpp:103
 #: commands/environment/environment_list.cpp:101
 msgid "No matches found: no environments are available."
-msgstr "Nie znaleziono wyników: nie ma dostępnych środowisk."
+msgstr "Nie odnaleziono wyników: nie ma dostępnych środowisk."
 
 #: commands/environment/environment_info.cpp:105
 #: commands/environment/environment_list.cpp:103
 msgid "No matches found: no environments exist."
-msgstr "Nie znaleziono wyników: nie istnieją żadne środowiska."
+msgstr "Nie odnaleziono wyników: nie istnieją żadne środowiska."
 
 #: commands/group/arguments.hpp:34
 msgid "Show only available groups."
-msgstr "Pokaż tylko dostępne grupy."
+msgstr "Wyświetl tylko dostępne grupy."
 
 #: commands/group/arguments.hpp:41
 msgid "Show also hidden groups."
-msgstr "Pokaż także ukryte grupy."
+msgstr "Wyświetl także ukryte grupy."
 
 #: commands/group/arguments.hpp:48
 msgid "Show only installed groups."
-msgstr "Pokaż tylko zainstalowane grupy."
+msgstr "Wyświetl tylko zainstalowane grupy."
 
 #: commands/group/arguments.hpp:59
 msgid ""
 "Show only groups containing packages with specified names. List option, "
 "supports globs."
 msgstr ""
-"Pokaż tylko grupy zawierające pakiety o określonych nazwach. Opcja listy, "
+"Wyświetl tylko grupy zawierające pakiety o określonych nazwach. Opcja listy, "
 "obsługuje wzorce."
 
 #: commands/group/arguments.hpp:67
 msgid "Pattern matching group identifiers."
-msgstr "Identyfikatory grup dopasowywania wzorców."
+msgstr "Wzorzec pasujący do identyfikatorów grup."
 
 #: commands/group/arguments.hpp:77
 msgid "Pattern matching group or environment identifiers."
-msgstr "Identyfikatory grupy lub środowiska dopasowywania wzorców."
+msgstr "Wzorzec pasujący do identyfikatorów grup lub środowisk."
 
 #: commands/group/arguments.hpp:86
 msgid "Include optional packages from groups."
@@ -621,19 +684,20 @@ msgstr "Dołącz opcjonalne pakiety z grup."
 
 #: commands/group/arguments.hpp:97
 msgid "Operate on environments and groups only, no packages are changed."
-msgstr "Działa tylko w środowiskach i grupach, żadne pakiety nie są zmieniane."
+msgstr ""
+"Działa tylko na środowiskach i grupach, żadne pakiety nie są zmieniane."
 
 #: commands/group/group_list.cpp:114
 msgid "No matches found: no groups are installed."
-msgstr "Nie znaleziono wyników: nie zainstalowano żadnych grup."
+msgstr "Nie odnaleziono wyników: nie zainstalowano żadnych grup."
 
 #: commands/group/group_list.cpp:116
 msgid "No matches found: no groups are available."
-msgstr "Nie znaleziono wyników: nie ma dostępnych grup."
+msgstr "Nie odnaleziono wyników: nie ma dostępnych grup."
 
 #: commands/group/group_list.cpp:118
 msgid "No matches found: no groups exist."
-msgstr "Nie znaleziono wyników: nie istnieją żadne grupy."
+msgstr "Nie odnaleziono wyników: nie istnieją żadne grupy."
 
 #: commands/group/group_list.cpp:144
 #, c++-format
@@ -643,16 +707,16 @@ msgstr "Grupy: {0} ({1} {2}, {3} {4})"
 #: commands/group/group_list.cpp:147
 msgid "installed"
 msgid_plural "installed"
-msgstr[0] "Zainstalowany"
-msgstr[1] "Zainstalowane"
-msgstr[2] "Zainstalowane"
+msgstr[0] "zainstalowana"
+msgstr[1] "zainstalowane"
+msgstr[2] "zainstalowanych"
 
 #: commands/group/group_list.cpp:149
 msgid "available"
 msgid_plural "available"
-msgstr[0] "Dostępny"
-msgstr[1] "Dostępne"
-msgstr[2] "Dostępnych"
+msgstr[0] "dostępna"
+msgstr[1] "dostępne"
+msgstr[2] "dostępnych"
 
 #: commands/history/arguments.hpp:37
 msgid "Transaction ID"
@@ -681,7 +745,7 @@ msgid ""
 "Show only transactions containing packages with specified names. List "
 "option, supports globs."
 msgstr ""
-"Pokaż tylko transakcje zawierające pakiety o określonych nazwach. Opcja "
+"Wyświetl tylko transakcje zawierające pakiety o określonych nazwach. Opcja "
 "listy, obsługuje wzorce."
 
 #: commands/history/history.cpp:41
@@ -693,24 +757,24 @@ msgid ""
 "No match found, history info defaults to considering only the last "
 "transaction, specify \"1..last\" range to search all transactions."
 msgstr ""
-"Nie znaleziono dopasowania. Historia domyślnie bierze pod uwagę tylko "
-"ostatnią transakcję. Aby przeszukać wszystkie transakcje, należy określić "
-"zakres „1..ostatnia”."
+"Nie odnaleziono dopasowania. Polecenie history info domyślnie bierze pod "
+"uwagę tylko ostatnią transakcję. Aby przeszukać wszystkie transakcje, należy "
+"określić zakres „1..last”."
 
 #: commands/history/history_redo.cpp:56
 #: commands/history/history_rollback.cpp:60
 #: commands/history/history_store.cpp:65 commands/history/history_undo.cpp:59
 msgid "No matching transaction ID found, exactly one required."
 msgstr ""
-"Nie znaleziono pasującego identyfikatora transakcji. Wymagany jest dokładnie "
-"jeden."
+"Nie odnaleziono pasującego identyfikatora transakcji. Wymagany jest "
+"dokładnie jeden."
 
 #: commands/history/history_redo.cpp:60
 #: commands/history/history_rollback.cpp:64
 #: commands/history/history_undo.cpp:63
 msgid "Matched more than one transaction ID, exactly one required."
 msgstr ""
-"Znaleziono więcej niż jeden identyfikator transakcji, wymagany jest "
+"Odnaleziono więcej niż jeden identyfikator transakcji, wymagany jest "
 "dokładnie jeden."
 
 #: commands/history/history_store.cpp:68
@@ -720,7 +784,7 @@ msgstr "Wybrano wiele transakcji do zapisania, dozwolona jest tylko jedna."
 #: commands/history/history_store.cpp:80
 #, c++-format
 msgid "File \"{}\" already exists, it will be overwritten.\n"
-msgstr "Plik „{}” już istnieje, zostanie nadpisany.\n"
+msgstr "Plik „{}” już istnieje, zostanie zastąpiony.\n"
 
 #: commands/history/transaction_id.cpp:32
 #, c++-format
@@ -728,7 +792,7 @@ msgid ""
 "Invalid transaction ID range \"{}\", \"ID\" or \"ID..ID\" expected, where ID "
 "is \"NUMBER\", \"last\" or \"last-NUMBER\"."
 msgstr ""
-"Nieprawidłowy zakresu identyfikatorów transakcji: „{}”, oczekiwano „ID” lub "
+"Nieprawidłowy zakres identyfikatorów transakcji: „{}”, oczekiwano „ID” lub "
 "„ID..ID”, gdzie identyfikatorem jest „NUMBER”, „last” lub „last-NUMBER”."
 
 #: commands/install/install.cpp:41
@@ -758,7 +822,7 @@ msgstr ""
 
 #: commands/list/list.cpp:61
 msgid "Show all versions of the packages, not only the latest ones."
-msgstr "Pokaż wszystkie wersje pakietów, nie tylko najnowsze."
+msgstr "Wyświetl wszystkie wersje pakietów, nie tylko najnowsze."
 
 #: commands/list/list.cpp:69
 msgid "List installed packages."
@@ -812,11 +876,11 @@ msgstr "Dostępne aktualizacje"
 
 #: commands/list/list.cpp:252
 msgid "Obsoleting packages"
-msgstr "Zastępowanie pakietów"
+msgstr "Pakiety zastępujące"
 
 #: commands/list/list.cpp:257
 msgid "Autoremove packages"
-msgstr "Automatycznie usuń pakiety"
+msgstr "Pakiety do automatycznego usunięcia"
 
 #: commands/list/list.cpp:261
 msgid "Extra packages"
@@ -836,15 +900,15 @@ msgstr "Zmień powód zainstalowania pakietu"
 
 #: commands/module/arguments.hpp:35
 msgid "Show enabled modules."
-msgstr "Pokaż włączone moduły."
+msgstr "Wyświetl włączone moduły."
 
 #: commands/module/arguments.hpp:42
 msgid "Show disabled modules."
-msgstr "Pokaż wyłączone moduły."
+msgstr "Wyświetl wyłączone moduły."
 
 #: commands/module/arguments.hpp:49
 msgid "Pattern matching module NSVCAs."
-msgstr "Moduł dopasowywania wzorców NSVCA."
+msgstr "Wzorzec pasujący do NSVCA modułów."
 
 #: commands/module/module.cpp:43
 msgid "Manage modules"
@@ -852,33 +916,33 @@ msgstr "Zarządzaj modułami"
 
 #: commands/module/module_list.cpp:88
 msgid "No matches found: no module streams are enabled."
-msgstr "Nie znaleziono wyników: nie włączono żadnego strumienia modułu."
+msgstr "Nie odnaleziono wyników: nie włączono żadnego strumienia modułu."
 
 #: commands/module/module_list.cpp:90
 msgid "No matches found: no module streams are disabled."
-msgstr "Nie znaleziono wyników: żaden strumień modułu nie jest wyłączony."
+msgstr "Nie odnaleziono wyników: żaden strumień modułu nie jest wyłączony."
 
 #: commands/module/module_list.cpp:92
 msgid "No matches found: no module streams exist."
-msgstr "Nie znaleziono wyników: nie istnieją żadne strumienie modułów."
+msgstr "Nie odnaleziono wyników: nie istnieją żadne strumienie modułów."
 
 #: commands/no_matches.cpp:14
 #, c++-format
 msgid "No matches found for \"{}\"."
-msgstr "Nie znaleziono wyników dla „{}”."
+msgstr "Nie odnaleziono wyników dla „{}”."
 
 #: commands/no_matches.cpp:28
 msgid ""
 "No repositories were loaded from the installroot. To use the configuration "
 "and repositories of the host system, pass --use-host-config."
 msgstr ""
-"Żadne repozytoria nie zostały załadowane z katalogu instalacyjnego. Aby użyć "
+"Żadne repozytoria nie zostały wczytane z katalogu instalacyjnego. Aby użyć "
 "konfiguracji i repozytoriów systemu hosta, należy podać parametr --use-host-"
 "config."
 
 #: commands/no_matches.cpp:78 commands/no_matches.hpp:45
 msgid "No matches found."
-msgstr "Nie znaleziono wyników."
+msgstr "Nie odnaleziono wyników."
 
 #: commands/offline/offline.cpp:220
 msgid "Manage offline transactions"
@@ -918,7 +982,7 @@ msgid "Waiting for {0} process blocking shutdown ({1}/{2}s)"
 msgid_plural "Waiting for {0} processes blocking shutdown ({1}/{2}s)"
 msgstr[0] "Czekanie na {0} proces blokujący wyłączenie ({1}/{2}s)"
 msgstr[1] "Czekanie na {0} procesy blokujące wyłączenie ({1}/{2}s)"
-msgstr[2] "Czekanie na {0} procesy blokujące wyłączenie ({1}/{2}s)"
+msgstr[2] "Czekanie na {0} procesów blokujących wyłączenie ({1}/{2}s)"
 
 #: commands/offline/offline.cpp:348
 msgid ""
@@ -942,7 +1006,7 @@ msgstr "Po zakończeniu operacji wyłącz system"
 
 #: commands/offline/offline.cpp:429
 msgid "No offline transaction is stored."
-msgstr "Żadna transakcja offline nie jest przechowywana."
+msgstr "Nie zapisano żadnej transakcji offline."
 
 #: commands/offline/offline.cpp:438
 msgid "System is not ready for offline transaction."
@@ -982,15 +1046,16 @@ msgstr ""
 
 #: commands/offline/offline.cpp:545
 msgid "Trigger file does not exist. Exiting."
-msgstr "Plik wyzwalacza nie istnieje. Wyjście."
+msgstr "Plik wyzwalacza nie istnieje. Kończenie działania."
 
 #: commands/offline/offline.cpp:549
 msgid "Another offline transaction tool is running. Exiting."
-msgstr "Inne narzędzie do transakcji offline jest uruchomione. Wyjście."
+msgstr ""
+"Inne narzędzie do transakcji offline jest uruchomione. Kończenie działania."
 
 #: commands/offline/offline.cpp:581
 msgid "Starting offline transaction. This will take a while."
-msgstr "Rozpoczęcie transakcji offline. To potrwa chwilę."
+msgstr "Rozpoczynanie transakcji offline. Może to chwilę zająć."
 
 #: commands/offline/offline.cpp:585
 msgid "Starting system upgrade. This will take a while."
@@ -1002,7 +1067,7 @@ msgstr "Aby rozpocząć transakcję, użyj polecenia `dnf5 offline reboot`."
 
 #: commands/offline/offline.cpp:650
 msgid "Transaction failed: "
-msgstr "Transakcja się nie powiodła "
+msgstr "Transakcja się nie powiodła: "
 
 #: commands/offline/offline.cpp:720
 #, c++-format
@@ -1016,17 +1081,17 @@ msgstr "Dodanie dopasowania dziennika się nie powiodło: {}"
 
 #: commands/offline/offline.cpp:754
 msgid "No logs were found."
-msgstr "Nie znaleziono żadnych dzienników."
+msgstr "Nie odnaleziono żadnych dzienników."
 
 #: commands/offline/offline.cpp:758
 msgid "The following boots appear to contain offline transaction logs:"
 msgstr ""
-"Następujące operacje rozruchu wydają się zawierać dzienniki transakcji "
+"Następujące uruchomienia systemu wydają się zawierać dzienniki transakcji "
 "offline:"
 
 #: commands/offline/offline.cpp:775
 msgid "Cannot find logs with this index."
-msgstr "Nie można odnaleźć dzienników za pomocą tego indeksu."
+msgstr "Nie można odnaleźć dzienników o tym indeksie."
 
 #: commands/offline/offline.cpp:782
 msgid "Unable to match systemd journal entry."
@@ -1034,13 +1099,13 @@ msgstr "Nie można dopasować wpisu dziennika systemd."
 
 #: commands/offline/offline.cpp:794
 msgid "Show logs from past offline transactions"
-msgstr "Pokaż dzienniki z poprzednich transakcji offline"
+msgstr "Wyświetl dzienniki z poprzednich transakcji offline"
 
 #: commands/offline/offline.cpp:802
 msgid ""
 "Which log to show. Run without any arguments to get a list of available logs."
 msgstr ""
-"Który dziennik pokazać. Uruchom bez żadnych argumentów, aby uzyskać listę "
+"Który dziennik wyświetlić. Uruchom bez żadnych argumentów, aby uzyskać listę "
 "dostępnych dzienników."
 
 #: commands/offline/offline.cpp:817
@@ -1053,7 +1118,7 @@ msgstr ""
 
 #: commands/offline/offline.cpp:822
 msgid "Show status of the current offline transaction"
-msgstr "Pokaż stan bieżącej transakcji offline"
+msgstr "Wyświetl stan bieżącej transakcji offline"
 
 #: commands/offline/offline.cpp:838
 msgid ""
@@ -1068,7 +1133,7 @@ msgstr ""
 msgid ""
 "To reschedule, run the command above. To clean up, run `dnf5 offline clean`."
 msgstr ""
-"Aby zmienić harmonogram, uruchom powyższe polecenie. Aby wyczyścić, uruchom "
+"Aby zaplanować ponownie, uruchom powyższe polecenie. Aby wyczyścić, uruchom "
 "polecenie `dnf5 offline clean`."
 
 #: commands/offline/offline.cpp:846
@@ -1098,19 +1163,19 @@ msgstr "Nieznany stan transakcji offline: "
 
 #: commands/provides/provides.cpp:50
 msgid "Find what package provides the given value"
-msgstr "Znajdź pakiet dostarczający podaną wartość"
+msgstr "Wyszukaj pakiet dostarczający podaną wartość"
 
 #: commands/provides/provides.cpp:136
 msgid ""
 "If searching for a file, try specifying the full path or using a wildcard "
 "prefix (\"*/\") at the beginning."
 msgstr ""
-"Jeśli szukasz pliku, spróbuj podać pełną ścieżkę lub użyj symbolu "
+"Przy wyszukiwaniu pliku spróbuj podać pełną ścieżkę lub użyć symbolu "
 "wieloznacznego („*/”) na początku."
 
 #: commands/reinstall/reinstall.cpp:40
 msgid "Reinstall software"
-msgstr "Ponowna instalacja oprogramowania"
+msgstr "Zainstaluj ponownie oprogramowanie"
 
 #: commands/remove/remove.cpp:48
 msgid "Remove (uninstall) software"
@@ -1147,7 +1212,7 @@ msgid ""
 msgstr ""
 "Ostrzeżenie: aktualnie działające jądro „{}” nie jest najnowszą "
 "zainstalowaną wersją i nie zostało usunięte. Uruchom ponownie komputer z "
-"najnowszym jądrem i uruchom tę komendę ponownie, aby zakończyć czyszczenie."
+"najnowszym jądrem i uruchom to polecenie ponownie, aby zakończyć czyszczenie."
 
 #: commands/replay/replay.cpp:38
 msgid "Replay a transaction that was previously stored to a directory"
@@ -1155,19 +1220,19 @@ msgstr "Odtwórz transakcję, która została wcześniej zapisana w katalogu"
 
 #: commands/repo/arguments.hpp:35
 msgid "Show all repositories."
-msgstr "Pokaż wszystkie repozytoria."
+msgstr "Wyświetl wszystkie repozytoria."
 
 #: commands/repo/arguments.hpp:42
 msgid "Show enabled repositories (default)."
-msgstr "Pokaż włączone repozytoria (domyślne)."
+msgstr "Wyświetl włączone repozytoria (domyślne)."
 
 #: commands/repo/arguments.hpp:49
 msgid "Show disabled repositories."
-msgstr "Pokaż wyłączone repozytoria."
+msgstr "Wyświetl wyłączone repozytoria."
 
 #: commands/repo/arguments.hpp:56
 msgid "Pattern matching repo IDs."
-msgstr "Dopasowywanie wzorców identyfikatorów repozytoriów."
+msgstr "Wzorzec pasujący do identyfikatorów repozytoriów."
 
 #: commands/repo/repo.cpp:38
 msgid "Manage repositories"
@@ -1195,11 +1260,11 @@ msgstr ""
 
 #: commands/search/arguments.hpp:37
 msgid "Search also package description and URL."
-msgstr "wyszukuje także opis i adres URL pakietu."
+msgstr "Wyszukaj także w opisie i adresie URL pakietu."
 
 #: commands/search/arguments.hpp:45
 msgid "Patterns"
-msgstr "Wzory"
+msgstr "Wzorce"
 
 #: commands/search/search.cpp:49
 msgid "Search for software matching all specified strings"
@@ -1219,7 +1284,7 @@ msgstr "Usuń oprogramowanie i zainstaluj inne w jednej transakcji"
 
 #: commands/system-upgrade/system-upgrade.cpp:56
 msgid "Prepare system for upgrade to a new release"
-msgstr "Przygotowuje system do aktualizacji do nowego wydania"
+msgstr "Przygotuj system do aktualizacji do nowego wydania"
 
 #: commands/system-upgrade/system-upgrade.cpp:72
 msgid "Download everything needed to upgrade to a new release"
@@ -1230,12 +1295,12 @@ msgid ""
 "Do not install packages from the new release if they are older than what is "
 "currently installed"
 msgstr ""
-"Nie instaluj pakietów z nowej wersji, jeśli są starsze od aktualnie "
+"Nie instaluj pakietów z nowego wydania, jeśli są starsze od aktualnie "
 "zainstalowanych"
 
 #: commands/system-upgrade/system-upgrade.cpp:101
 msgid "Need a --releasever greater than the current system version."
-msgstr "Wymagana jest wersja --releasever większa niż bieżąca wersja systemu."
+msgstr "Wymagana jest wartość --releasever większa niż bieżąca wersja systemu."
 
 #: commands/system-upgrade/system-upgrade.cpp:150
 msgid "Store a distro-sync transaction to be performed offline"
@@ -1285,17 +1350,17 @@ msgstr "Lista pakietów do zablokowania w ich bieżących wersjach"
 #: commands/versionlock/versionlock_exclude.cpp:128
 #, c++-format
 msgid "No package found for \"{}\"."
-msgstr "Nie znaleziono pakietu dla „{}”."
+msgstr "Nie odnaleziono pakietu dla „{}”."
 
 #: commands/versionlock/versionlock_add.cpp:134
 #, c++-format
 msgid "Adding versionlock on \"{0} = {1}\"."
-msgstr "Dodanie blokady wersji dla „{0} = {1}”."
+msgstr "Dodawanie blokady wersji dla „{0} = {1}”."
 
 #: commands/versionlock/versionlock_add.cpp:137
 #, c++-format
 msgid "Package \"{}\" is already locked."
-msgstr "Pakiet {} jest już zablokowany."
+msgstr "Pakiet „{}” jest już zablokowany."
 
 #: commands/versionlock/versionlock_clear.cpp:32
 msgid "Remove all entries from versionlock configuration"
@@ -1329,12 +1394,12 @@ msgstr ""
 #: commands/versionlock/versionlock_exclude.cpp:103
 #, c++-format
 msgid "Adding versionlock exclude on \"{0} = {1}\"."
-msgstr "Dodanie wykluczenia blokady wersji dla „{0} = {1}”."
+msgstr "Dodawanie wykluczenia blokady wersji dla „{0} = {1}”."
 
 #: commands/versionlock/versionlock_exclude.cpp:142
 #, c++-format
 msgid "Package \"{}\" is already excluded."
-msgstr "Pakiet {} jest już wykluczony."
+msgstr "Pakiet „{}” jest już wykluczony."
 
 #: context.cpp:82
 #, c++-format
@@ -1389,8 +1454,8 @@ msgid ""
 " Fingerprint: {}\n"
 " From       : {}\n"
 msgstr ""
-" Odcisk palca: {}\n"
-" Od       : {}\n"
+" Odcisk klucza            : {}\n"
+" Z                        : {}\n"
 
 #: context.cpp:159
 msgid "The key was successfully imported."
@@ -1404,12 +1469,12 @@ msgstr "Następujący klucz OpenPGP (0x{}) zostanie usunięty:"
 #: context.cpp:170
 #, c++-format
 msgid " Reason     : {}\n"
-msgstr " Powód     : {}\n"
+msgstr " Powód                    : {}\n"
 
 #: context.cpp:174
 #, c++-format
 msgid " Fingerprint: {}\n"
-msgstr " Odcisk palca: {}\n"
+msgstr " Odcisk klucza            : {}\n"
 
 #: context.cpp:176
 msgid "As a result, installing packages signed with this key will fail."
@@ -1425,7 +1490,7 @@ msgstr "Zaleca się usunięcie wygasłego klucza, aby umożliwić importowanie"
 msgid ""
 "an updated key. This might leave already installed packages unverifiable."
 msgstr ""
-"zaktualizowany klucz. To może sprawić, że zainstalowane pakiety staną się "
+"zaktualizowanego klucza. To może sprawić, że zainstalowane pakiety staną się "
 "niemożliwe do zweryfikowania."
 
 #: context.cpp:181
@@ -1449,7 +1514,7 @@ msgid ""
 "pass --use-host-config option"
 msgstr ""
 "Brak pasujących repozytoriów dla {}. Aby użyć repozytoriów z systemu hosta, "
-"przekaż opcję --use-host-config"
+"podaj opcję --use-host-config"
 
 #: context.cpp:230
 #, c++-format
@@ -1479,7 +1544,7 @@ msgstr "Aby ominąć blokadę, użyj opcji „--skip-file-locks”."
 #. If we're only loading the system repo, we can skip the message.
 #: context.cpp:324
 msgid "Updating and loading repositories:"
-msgstr "Aktualizowanie i ładowanie repozytoriów:"
+msgstr "Aktualizowanie i wczytywanie repozytoriów:"
 
 #: context.cpp:371
 #, c++-format
@@ -1488,7 +1553,7 @@ msgstr "Ostatnio sprawdzono ważność metadanych: {} temu w dniu {}."
 
 #: context.cpp:378
 msgid "Repositories loaded."
-msgstr "Załadowano repozytoria."
+msgstr "Wczytano repozytoria."
 
 #: context.cpp:385
 msgid "Testing offline transaction"
@@ -1510,7 +1575,7 @@ msgid ""
 "Location \"{}\" already contains a stored transaction, it will be "
 "overwritten."
 msgstr ""
-"Lokalizacja „{}” zawiera już zapisaną transakcję, zostanie ona nadpisana."
+"Lokalizacja „{}” zawiera już zapisaną transakcję, zostanie ona zastąpiona."
 
 #: context.cpp:538
 msgid ""
@@ -1535,7 +1600,7 @@ msgid ""
 "downloaded files, use `dnf5 offline clean`."
 msgstr ""
 "Transakcja zapisana do wykonania w trybie offline. Uruchom `dnf5 offline "
-"reboot`, aby ponownie uruchomić i uruchomić transakcję. Aby anulować "
+"reboot`, aby uruchomić komputer ponownie i wykonać transakcję. Aby anulować "
 "transakcję i usunąć pobrane pliki, użyj `dnf5 offline clean`."
 
 #: context.cpp:565
@@ -1549,7 +1614,7 @@ msgstr "Ostrzeżenie: oczekująca transakcja offline została unieważniona."
 #: context.cpp:616
 #, c++-format
 msgid "To reschedule, run: {}"
-msgstr "Aby zmienić harmonogram, uruchom: {}"
+msgstr "Aby zaplanować ponownie, uruchom: {}"
 
 #: context.cpp:1034
 #, c++-format
@@ -1559,7 +1624,7 @@ msgstr "Aktualizowanie {}"
 #: context.cpp:1037
 #, c++-format
 msgid "Downgrading {}"
-msgstr "Obniżanie wersji {}"
+msgstr "Instalowanie poprzedniej wersji {}"
 
 #: context.cpp:1040
 #, c++-format
@@ -1616,7 +1681,7 @@ msgstr "Uruchamianie scriptletu {}: {}"
 #: context.cpp:1186
 #, c++-format
 msgid "Finished {} scriptlet: {}"
-msgstr "Zakończono {} scriptlet: {}"
+msgstr "Zakończono scriptlet {}: {}"
 
 #: context.cpp:1193
 #, c++-format
@@ -1635,7 +1700,7 @@ msgstr "Weryfikowanie plików pakietu"
 #: library.cpp:33
 #, c++-format
 msgid "Cannot load shared library \"{}\": {}"
-msgstr "Nie można załadować biblioteki współdzielonej „{}”: {}"
+msgstr "Nie można wczytać biblioteki współdzielonej „{}”: {}"
 
 #: library.cpp:47
 #, c++-format
@@ -1646,8 +1711,7 @@ msgstr "Nie można uzyskać adresu symbolu „{}”: {}"
 #, c++-format
 msgid "Failed to expire repository cache in path \"{0}\": {1}"
 msgstr ""
-"Nie udało się anulować ważność pamięci podręcznej repozytorium w ścieżce "
-"„{0}”: {1}"
+"Nie udało się unieważnić pamięci podręcznej repozytorium w ścieżce „{0}”: {1}"
 
 #: main.cpp:174
 msgid "Utility for packages maintaining"
@@ -1689,7 +1753,7 @@ msgid ""
 "case it is expired."
 msgstr ""
 "Korzystaj wyłącznie z pamięci podręcznej systemu, nie aktualizuj jej i "
-"korzystaj z niej nawet jeśli wygasła."
+"korzystaj z niej, nawet jeśli wygasła."
 
 #: main.cpp:223
 msgid "Control whether color is used."
@@ -1701,12 +1765,12 @@ msgstr "Wymuś odświeżenie metadanych przed uruchomieniem polecenia."
 
 #: main.cpp:239
 msgid "create additional repository using id and path"
-msgstr "utwórz dodatkowe repozytorium używając identyfikatora i ścieżki"
+msgstr "utwórz dodatkowe repozytorium, używając identyfikatora i ścieżki"
 
 #: main.cpp:247
 #, c++-format
 msgid "repofrompath: Incorrect repoid and path specification \"{}\""
-msgstr "repofrompath: Nieprawidłowy repoid i specyfikacja ścieżki „{}”"
+msgstr "repofrompath: Nieprawidłowa specyfikacja repoid i ścieżki „{}”"
 
 #: main.cpp:259
 msgid "set arbitrary config and repo options"
@@ -1741,7 +1805,7 @@ msgid ""
 "{}: Badly formatted argument value: Last key character cannot be '.': {}"
 msgstr ""
 "{}: Nieprawidłowo sformatowana wartość argumentu: Ostatni znak klucza nie "
-"może być '.': {}"
+"może być „.”: {}"
 
 #: main.cpp:290
 #, c++-format
@@ -1775,56 +1839,57 @@ msgstr "nie ograniczaj transakcji do najlepszego kandydata"
 
 #: main.cpp:355
 msgid "allow automatic package replacements from different vendors"
-msgstr "umożliwia automatyczną wymianę pakietów od różnych dostawców"
+msgstr "zezwalaj na automatyczne zastępowanie pakietów od różnych dostawców"
 
 #: main.cpp:362
 msgid "do not allow automatic package replacements from different vendors"
-msgstr "nie zezwalaj na automatyczną wymianę pakietów od różnych dostawców"
+msgstr ""
+"nie zezwalaj na automatyczne zastępowanie pakietów od różnych dostawców"
 
 #: main.cpp:375
 msgid ""
 "Allow switching packages from any vendor to packages from VENDOR. Supports "
 "globs, can be specified multiple times."
 msgstr ""
-"Pozwalaj na wymianę paczek od każedego dostawcy. Obsługuje wzorce, można "
-"określić wielokrotnie."
+"Zezwalaj na przełączanie pakietów od dowolnego dostawcy na pakiety od "
+"dostawcy VENDOR. Obsługuje wzorce, można określić wielokrotnie."
 
 #: main.cpp:394
 msgid ""
 "Allow replacing packages from VENDOR to packages from any vendor. Supports "
 "globs, can be specified multiple times."
 msgstr ""
-"Pozwalaj na wymianę paczek od każdego dostawcy. Obsługuje wzorce, można "
-"określić wielokrotnie."
+"Zezwalaj na zastępowanie pakietów od dostawcy VENDOR pakietami od dowolnego "
+"dostawcy. Obsługuje wzorce, można określić wielokrotnie."
 
 #: main.cpp:413
 msgid ""
 "Allow vendor changes for packages matching PKG_NAME (bidirectional). List "
 "option. Supports globs, can be specified multiple times."
 msgstr ""
-"Pozwalaj na zmianę dostawcy dla paczek o nazwie PKG_NAME (w obu kierunkach). "
-"Opcja listy. Obsługuje wzorce, można określić wielokrotnie."
+"Zezwalaj na zmianę dostawcy dla pakietów pasujących do PKG_NAME (w obu "
+"kierunkach). Opcja listy. Obsługuje wzorce, można określić wielokrotnie."
 
 #: main.cpp:442
 msgid ""
 "Add a vendor change policy for this run. Can be specified multiple times."
 msgstr ""
-"Dodaj regułę zmiany dostawcy. Obsługuje wzorce, można określić wielokrotnie."
+"Dodaj zasady zmiany dostawcy dla tego uruchomienia. Można określić "
+"wielokrotnie."
 
 #: main.cpp:457
 #, c++-format
 msgid ""
 "Remove all vendor change policies. Can be combined with {} to replace them."
 msgstr ""
-"Usuń wszystkie reguły zmiany dostawcy. Może być mieszane z {} żeby je "
-"zastąpić."
+"Usuń wszystkie zasady zmiany dostawcy. Można połączyć z {}, aby je zastąpić."
 
 #: main.cpp:476
 msgid ""
 "Disable vendor change policies whose source matches the specified pattern. "
 "Supports globs, can be specified multiple times."
 msgstr ""
-"Wyłącz reguły zmiany dostawcy których źródło pasuje do określonego wzoru. "
+"Wyłącz zasady zmiany dostawcy, których źródło pasuje do określonego wzorca. "
 "Obsługuje wzorce, można określić wielokrotnie."
 
 #: main.cpp:493
@@ -1865,8 +1930,7 @@ msgstr ""
 
 #: main.cpp:586
 msgid "disable OpenPGP signature checking (if RPM policy allows)"
-msgstr ""
-"wyłącza sprawdzanie podpisów OpenPGP (jeśli zasady RPM na to pozwalają)"
+msgstr "wyłącz sprawdzanie podpisów OpenPGP (jeśli zasady RPM na to pozwalają)"
 
 #: main.cpp:603
 msgid "Disable all libdnf5 plugins"
@@ -1913,25 +1977,23 @@ msgstr ""
 
 #: main.cpp:676
 msgid "override the value of $releasever in config and repo files"
-msgstr "nadpisz wartość $releasever w plikach konfiguracyjnych i repozytorium"
+msgstr "zastąp wartość $releasever w plikach konfiguracji i repozytoriów"
 
 #: main.cpp:689
 msgid "override the value of $releasever_major in config and repo files"
-msgstr ""
-"nadpisz wartość $releasever_major w plikach konfiguracyjnych i repozytorium"
+msgstr "zastąp wartość $releasever_major w plikach konfiguracji i repozytoriów"
 
 #: main.cpp:702
 msgid "override the value of $releasever_minor in config and repo files"
-msgstr ""
-"nadpisz wartość $releasever_minor w plikach konfiguracyjnych i repozytorium"
+msgstr "zastąp wartość $releasever_minor w plikach konfiguracji i repozytoriów"
 
 #: main.cpp:715
 msgid ""
 "Show newly installed leaf packages and packages that became leaves after a "
 "transaction."
 msgstr ""
-"Pokaż nowo zainstalowane pakiety liściowe i pakiety, które stały się liśćmi "
-"po transakcji."
+"Wyświetl nowo zainstalowane pakiety liściowe i pakiety, które stały się "
+"liśćmi po transakcji."
 
 #: main.cpp:729
 msgid "Dump detailed solving results into files"
@@ -1954,11 +2016,11 @@ msgstr "Wyświetl wartości zmiennych na standardowe wyjście"
 
 #: main.cpp:784
 msgid "Print loaded vendor change policies to stdout"
-msgstr "Wydrukuj załadowane zasady zmian dostawcy na standardowe wyjście"
+msgstr "Wyświetl wczytane zasady zmiany dostawcy na standardowe wyjście"
 
 #: main.cpp:798
 msgid "Show DNF5 version and exit"
-msgstr "Pokaż wersję DNF5 i wyjdź"
+msgstr "Wyświetl wersję DNF5 i zakończ działanie"
 
 #: main.cpp:812
 msgid "Force the use of a different architecture."
@@ -1967,7 +2029,7 @@ msgstr "Wymuś użycie innej architektury."
 #: main.cpp:844
 msgid "Skip acquiring file locks, such as the lock on the system repository"
 msgstr ""
-"Pomiń nabywanie blokad plików, takich jak blokada repozytorium systemowego"
+"Pomiń uzyskiwanie blokad plików, takich jak blokada repozytorium systemowego"
 
 #: main.cpp:859
 msgid "Software Management Commands:"
@@ -1975,7 +2037,7 @@ msgstr "Polecenia zarządzania oprogramowaniem:"
 
 #: main.cpp:866
 msgid "Query Commands:"
-msgstr "Polecenia zapytania:"
+msgstr "Polecenia zapytań:"
 
 #: main.cpp:873
 msgid "Subcommands:"
@@ -2008,7 +2070,7 @@ msgid ""
 "Loaded {} plugins:"
 msgstr ""
 "\n"
-"Załadowano {} wtyczek:"
+"Wczytano wtyczki {}:"
 
 #: main.cpp:998 main.cpp:1014
 #, c++-format
@@ -2031,7 +2093,7 @@ msgid ""
 "Loaded libdnf5 plugins:"
 msgstr ""
 "\n"
-"Załadowano wtyczki libdnf5:"
+"Wczytano wtyczki libdnf5:"
 
 #: main.cpp:1057
 #, c++-format
@@ -2056,7 +2118,7 @@ msgid ""
 "After this operation, {:.0f} {:s} will be freed (install {:.0f} {:s}, remove "
 "{:.0f} {:s})."
 msgstr ""
-"Po tej operacji {:.0f} {:s} zostanie zwolniony (zainstaluje {:.0f} {:s}, "
+"Po tej operacji zostanie zwolnione {:.0f} {:s} (zainstaluje {:.0f} {:s}, "
 "usunie {:.0f} {:s})."
 
 #: main.cpp:1097
@@ -2084,7 +2146,7 @@ msgstr "======== Zasady zmiany dostawcy: ========"
 #: main.cpp:1171
 #, c++-format
 msgid "Policy #{}: source: {}"
-msgstr "Polityka nr {}: źródło: {}"
+msgstr "Zasada nr {}: źródło: {}"
 
 #: main.cpp:1177
 msgid ""
@@ -2106,12 +2168,12 @@ msgstr " {}"
 #: main.cpp:1277
 #, c++-format
 msgid "{} to skip unavailable packages"
-msgstr "{} aby pominąć niedostępne pakiety"
+msgstr "{}, aby pominąć niedostępne pakiety"
 
 #: main.cpp:1285
 #, c++-format
 msgid "{} to allow extra packages in the transaction"
-msgstr "{} aby zezwolić na dodatkowe pakiety w transakcji"
+msgstr "{}, aby zezwolić na dodatkowe pakiety w transakcji"
 
 #: main.cpp:1298
 #, c++-format
@@ -2120,49 +2182,51 @@ msgid ""
 "This can result in an empty transaction because among other things the "
 "option can ignore failing Remove actions."
 msgstr ""
-"{} aby zezwolić na niezgodności między zainstalowanymi i zapisanymi "
+"{}, aby zezwolić na niezgodności między zainstalowanymi i zapisanymi "
 "pakietami transakcji. Może to skutkować pustą transakcją, ponieważ między "
 "innymi opcja może ignorować nieudane akcje Usuń."
 
 #: main.cpp:1354
 #, c++-format
 msgid "{} to not limit the transaction to the best candidates"
-msgstr "{} aby nie ograniczać transakcji do najlepszych kandydatów"
+msgstr "{}, aby nie ograniczać transakcji do najlepszych kandydatów"
 
 #: main.cpp:1361
 #, c++-format
 msgid "{} to allow removing of installed packages to resolve problems"
-msgstr "{} aby nie ograniczać stosowania najlepszych kandydatów"
+msgstr ""
+"{}, aby zezwolić na usuwanie zainstalowanych pakietów w celu rozwiązania "
+"problemów"
 
 #: main.cpp:1370
 #, c++-format
 msgid "{} to load additional filelists metadata"
-msgstr "{} aby załadować dodatkowe metadane list plików"
+msgstr "{}, aby wczytać dodatkowe metadane list plików"
 
 #: main.cpp:1377
 #, c++-format
 msgid "{} to skip uninstallable packages"
-msgstr "{} aby pominąć pakiety, które można odinstalować"
+msgstr "{}, aby pominąć pakiety, których nie można zainstalować"
 
 #: main.cpp:1392
 #, c++-format
 msgid "{} to allow switching to packages from VENDOR"
-msgstr "{} aby umożliwić zmianę dostawcy pakietów"
+msgstr "{}, aby zezwolić na przełączanie na pakiety od dostawcy VENDOR"
 
 #: main.cpp:1394
 #, c++-format
 msgid "{} to allow replacing packages from VENDOR"
-msgstr "{} aby umożliwić zmianę dostawcy pakietów"
+msgstr "{}, aby zezwolić na zastępowanie pakietów od dostawcy VENDOR"
 
 #: main.cpp:1396
 #, c++-format
 msgid "{} to add specific vendor change rules"
-msgstr "{} żeby dodać określone reguły zmiany dostawcy"
+msgstr "{}, aby dodać określone reguły zmiany dostawcy"
 
 #: main.cpp:1397
 #, c++-format
 msgid "{} to allow all vendor changes"
-msgstr "{} aby zezwolić na wszystkie zmiany dostawcy"
+msgstr "{}, aby zezwolić na wszystkie zmiany dostawcy"
 
 #: main.cpp:1401
 msgid "You can try to add to command line:"
@@ -2174,7 +2238,7 @@ msgid ""
 "No matches were found for the following plugin name patterns while enabling "
 "libdnf plugins: {}"
 msgstr ""
-"Nie znaleziono żadnych dopasowań dla następujących wzorców nazw wtyczek "
+"Nie odnaleziono żadnych dopasowań dla następujących wzorców nazw wtyczek "
 "podczas włączania wtyczek libdnf: {}"
 
 #: main.cpp:1420
@@ -2183,7 +2247,7 @@ msgid ""
 "No matches were found for the following plugin name patterns while disabling "
 "libdnf plugins: {}"
 msgstr ""
-"Nie znaleziono żadnych wyników dla następujących wzorców nazw wtyczek "
+"Nie odnaleziono żadnych dopasowań dla następujących wzorców nazw wtyczek "
 "podczas wyłączania wtyczek libdnf: {}"
 
 #: main.cpp:1486
@@ -2234,8 +2298,8 @@ msgid ""
 "{}. Dropping all logs. To redirect the log file location use the \"logdir\" "
 "configuration option."
 msgstr ""
-"{}. Usunięcie wszystkich dzienników. Aby przekierować lokalizację pliku "
-"dziennika, użyj opcji konfiguracji „logdir”."
+"{}. Wszystkie wpisy dziennika są odrzucane. Aby przekierować lokalizację "
+"pliku dziennika, użyj opcji konfiguracji „logdir”."
 
 #: main.cpp:1759
 msgid ""
@@ -2258,9 +2322,9 @@ msgid ""
 "or immutable operating system. For more information, refer to your "
 "distribution's documentation."
 msgstr ""
-"Błąd: /usr jest skonfigurowany jako tylko do odczytu. Być może używasz "
-"systemu operacyjnego opartego na obrazie lub niezmiennego. Aby uzyskać "
-"więcej informacji, zapoznaj się z dokumentacją swojej dystrybucji."
+"Błąd: /usr jest skonfigurowany jako tylko do odczytu. Być może używany jest "
+"system operacyjny oparty na obrazie lub niezmienny. Więcej informacji można "
+"znaleźć w dokumentacji dystrybucji."
 
 #: main.cpp:1805
 msgid ""
@@ -2268,8 +2332,8 @@ msgid ""
 "transient to perform this operation in a transient overlay which will reset "
 "when the system reboots."
 msgstr ""
-"Błąd: transakcje trwałe nie są obsługiwane w systemach bootc. Wprowadź --"
-"transient, aby wykonać tę operację w tymczasowej nakładce, która zostanie "
+"Błąd: transakcje trwałe nie są obsługiwane w systemach bootc. Podaj parametr "
+"--transient, aby wykonać tę operację w tymczasowej nakładce, która zostanie "
 "zresetowana po ponownym uruchomieniu systemu."
 
 #: main.cpp:1815
@@ -2331,7 +2395,7 @@ msgid ""
 "Operation aborted. Pass --setopt=usr_drift_protected_paths= to disable this "
 "check and proceed anyway."
 msgstr ""
-"Operacja przerwana. Wprowadź --setopt=usr_drift_protected_paths=, aby "
+"Operacja przerwana. Podaj parametr --setopt=usr_drift_protected_paths=, aby "
 "wyłączyć to sprawdzanie i kontynuować mimo wszystko."
 
 #: main.cpp:1931
@@ -2415,7 +2479,7 @@ msgstr "DOSTAWCA,..."
 
 #: shared_options.cpp:248
 msgid "\"--from_vendor\" already defined with different value"
-msgstr "„--from_vendor” jest już zdefiniowany z inną wartością"
+msgstr "„--from_vendor” jest już zdefiniowane z inną wartością"
 
 #~ msgid "No matching packages to list"
 #~ msgstr "Brak pakietów pasujących do listy"

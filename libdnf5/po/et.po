@@ -4,14 +4,14 @@
 # Languages add-on <noreply-addon-languages@weblate.org>, 2026.
 # Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2026.
 # Priit Jõerüüt <jrtkbfdr@users.noreply.translate.fedoraproject.org>, 2026.
+# Evan Goode <egoode@redhat.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-03 09:55+0000\n"
-"Last-Translator: Priit Jõerüüt "
-"<jrtkbfdr@users.noreply.translate.fedoraproject.org>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-19 21:57+0000\n"
+"Last-Translator: Evan Goode <egoode@redhat.com>\n"
 "Language-Team: Estonian <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5/et/>\n"
 "Language: et\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: advisory/advisory.cpp:81
 #, c++-format
@@ -42,13 +42,13 @@ msgstr ""
 msgid "Invalid option value: enabled={}"
 msgstr ""
 
-#: base/goal.cpp:492
+#: base/goal.cpp:491
 #, c++-format
 msgid "Unsupported argument for REMOVE action: {}"
 msgstr ""
 
 #. TODO(lukash) throw a proper exception
-#: base/goal.cpp:1743
+#: base/goal.cpp:1742
 #, c++-format
 msgid "Incorrect configuration value for multilib_policy: {}"
 msgstr ""
@@ -143,7 +143,7 @@ msgstr ""
 
 #: base/goal_elements.cpp:402
 msgid "Reinstall action"
-msgstr ""
+msgstr "Uuestipaigalduse toiming"
 
 #: base/goal_elements.cpp:404
 msgid "Reason change action"
@@ -744,31 +744,31 @@ msgstr ""
 msgid "Invalid tsflag: {}"
 msgstr ""
 
-#: base/transaction.cpp:1611
+#: base/transaction.cpp:1617
 #, c++-format
 msgid "Public key \"{}\" is already present, not importing."
 msgstr "Avalik võti „{}“ on juba olemas, jätan importimise vahele."
 
-#: base/transaction.cpp:1634
+#: base/transaction.cpp:1640
 #, c++-format
 msgid "An error occurred importing key \"{}\": {}"
 msgstr "„{}“ võtme importimisel tekkis viga: {}"
 
-#: base/transaction.cpp:1668
+#: base/transaction.cpp:1674
 #, c++-format
 msgid "OpenPGP check for package \"{}\" ({}) from repo \"{}\" has failed: "
 msgstr ""
 
-#: base/transaction.cpp:1696
+#: base/transaction.cpp:1702
 msgid "Import of the key didn't help, wrong key?"
 msgstr ""
 
-#: base/transaction.cpp:1715
+#: base/transaction.cpp:1721
 msgctxt "It is a joining character for repositories IDs"
 msgid ", "
 msgstr ", "
 
-#: base/transaction.cpp:1718
+#: base/transaction.cpp:1724
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repository: {1}"
 msgid_plural ""
@@ -776,7 +776,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: base/transaction.cpp:1721
+#: base/transaction.cpp:1727
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repositories: {1}"
 msgid_plural ""
@@ -785,10 +785,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: base/vendor_change_manager.cpp:115
-#, fuzzy
-#| msgid "Cannot create directory \"{}\": {}"
 msgid "{func}(): Cannot create directory: {path}: {msg}"
-msgstr "„{}“ kausta loomine ei õnnestunud: {}"
+msgstr ""
+"„{func}()“ funktsiooni abil „{path}“ kausta loomine ei õnnestunud: {msg}"
 
 #: base/vendor_change_manager.cpp:164
 msgid "{func}(): Cannot remove file: {path}: {msg}"
@@ -1031,8 +1030,8 @@ msgstr ""
 #. DNF_ERROR_REMOVAL_OF_PROTECTED_PKG);
 #. }
 #. TODO(lukash) replace with a proper and descriptive exception
-#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:374
-#: rpm/solv/goal_private.cpp:796
+#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:389
+#: rpm/solv/goal_private.cpp:811
 msgid "no solution possible"
 msgstr ""
 
@@ -1163,7 +1162,7 @@ msgstr ""
 msgid "Repository \"{}\" has unsupported type \"{}\", skipping."
 msgstr ""
 
-#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:370
+#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:374
 #, c++-format
 msgid "Failed to download metadata ({}: \"{}\") for repository \"{}\": {}"
 msgstr ""
@@ -1268,14 +1267,14 @@ msgstr "OpenPGP võtmete loendi loomine ei õnnestunud: {}"
 msgid "Failed to import OpenPGP keys: {}"
 msgstr "OpenPGP võtmete importimine ei õnnestunud: {}"
 
-#: repo/repo_sack.cpp:159
+#: repo/repo_sack.cpp:160
 #, c++-format
 msgid ""
 "Failed to create repo \"{}\": Id is present more than once in the "
 "configuration"
 msgstr ""
 
-#: repo/repo_sack.cpp:637
+#: repo/repo_sack.cpp:641
 #, c++-format
 msgid "Cache-only enabled but no cache for repository \"{}\""
 msgstr ""
@@ -1341,6 +1340,10 @@ msgid ""
 "An error occurred when parsing the temporary files memory file at '{}': {}"
 msgstr ""
 
+#: rpm/arch.cpp:50
+msgid "Failed to execute uname()"
+msgstr ""
+
 #: rpm/checksum.cpp:98
 msgid "Unknown checksum type"
 msgstr "Tundmatu kontrollsumma tüüp"
@@ -1383,7 +1386,7 @@ msgstr "See pakett pole allkirjastatud."
 msgid "Problem occurred when opening the package."
 msgstr "Paketi avamisel tekkis viga."
 
-#: rpm/rpm_signature.cpp:64 system/state.cpp:792
+#: rpm/rpm_signature.cpp:64 system/state.cpp:793
 #, c++-format
 msgid "Failed to set rpm transaction rootDir \"{}\"."
 msgstr "rpm-i transaktsiooni väärtustamine „{}“ juurkausta ei õnnestunud."
@@ -1491,7 +1494,7 @@ msgstr "„{}“ paketi paigaldamine ei õnnestu"
 msgid "Error parsing versionlock file \"{}\": {}"
 msgstr ""
 
-#: rpm/versionlock_config.cpp:297 system/state.cpp:614
+#: rpm/versionlock_config.cpp:297 system/state.cpp:615
 #, c++-format
 msgid "{}"
 msgstr "{}"
@@ -1528,7 +1531,7 @@ msgstr ""
 #: solv/vendor_change_manager.cpp:509 solv/vendor_change_manager.cpp:734
 #, c++-format
 msgid "Unknown key '{}' in \"{}\" on line {}"
-msgstr "Tundmatu „{}“ võti „{}“ failis real {}: {}"
+msgstr "Tundmatu „{}“ võti „{}“ failis real {}"
 
 #: solv/vendor_change_manager.cpp:419
 #, c++-format
@@ -1653,17 +1656,17 @@ msgstr ""
 
 #: solv/vendor_change_manager.cpp:873
 msgid "Unexpected end of input"
-msgstr ""
+msgstr "Sisendi ootamatu lõpp"
 
 #: solv/vendor_change_manager.cpp:890
 #, c++-format
 msgid "Expected '{}' but found end of input"
-msgstr ""
+msgstr "Eelduseks oli „{}“, kuid selle asemel sisend lõppes"
 
 #: solv/vendor_change_manager.cpp:892
 #, c++-format
 msgid "Expected '{}' but found '{}'"
-msgstr ""
+msgstr "Eelduseks oli „{}“, kuid selle asemel oli „{}“"
 
 #: solv/vendor_change_manager.cpp:902
 #, c++-format
@@ -1720,7 +1723,7 @@ msgstr ""
 #: solv/vendor_change_manager.cpp:1256
 #, c++-format
 msgid "Unknown filter field name '{}'"
-msgstr ""
+msgstr "Tundmatu filtrivälja nimi „{}“"
 
 #: solv/vendor_change_manager.cpp:1266
 msgid "Expected filter field name"
@@ -1770,38 +1773,36 @@ msgstr ""
 msgid "{func}(): Policy index {idx} is out of range"
 msgstr ""
 
-#: system/state.cpp:291 system/state.cpp:300
+#: system/state.cpp:292 system/state.cpp:301
 #, c++-format
 msgid "Invalid TOML version \"{}\", \"MAJOR.MINOR\" expected"
 msgstr ""
 
-#: system/state.cpp:308
+#: system/state.cpp:309
 #, c++-format
 msgid "{} state for \"{}\" not found."
 msgstr ""
 
-#: system/state.cpp:312
+#: system/state.cpp:313
 #, c++-format
 msgid "Loading system state TOML file {} failed (see dnf5-system-state(7)): {}"
 msgstr ""
 
-#: system/state.cpp:649
+#: system/state.cpp:650
 #, c++-format
 msgid "Unsupported TOML version \"{}\", maximum supported version is \"{}\""
 msgstr ""
 
-#: system/state.cpp:798
+#: system/state.cpp:799
 #, c++-format
 msgid "Error {} opening rpm database"
 msgstr ""
 
-#: system/state.cpp:802
-#, fuzzy
-#| msgid "Failed to set up metadata download"
+#: system/state.cpp:803
 msgid "Failed to get rpm database"
-msgstr "Metateabe allalaadimise seadistamine ei õnnestunud"
+msgstr "rpm-andmebaasi allalaadimine/tuvastamine ei õnnestunud"
 
-#: system/state.cpp:808
+#: system/state.cpp:809
 msgid "Failed to initialize database index iterator"
 msgstr ""
 
@@ -1882,7 +1883,7 @@ msgstr "Kasutaja"
 
 #: transaction/transaction_item_reason.cpp:62
 msgid "Clean"
-msgstr ""
+msgstr "Puhasta"
 
 #: transaction/transaction_item_reason.cpp:64
 msgid "Weak Dependency"
@@ -2156,7 +2157,7 @@ msgstr "ajutise faili loomine ei õnnestunud"
 
 #: utils/fs/temp.cpp:142
 msgid "cannot close temporary file"
-msgstr ""
+msgstr "ajutise faili sulgemine ei õnnestunud"
 
 #: utils/iniparser.cpp:126
 #, c++-format
@@ -2390,12 +2391,8 @@ msgstr ""
 msgid "unexpected child process status after waitpid"
 msgstr ""
 
-#: utils/system.cpp:34
+#: utils/system.cpp:33
 msgid "failed to read rpm config files"
-msgstr ""
-
-#: utils/system.cpp:52
-msgid "Failed to execute uname()"
 msgstr ""
 
 #~ msgid "In progress"

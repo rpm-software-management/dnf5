@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-10-22 07:58+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-12 10:19+0000\n"
 "Last-Translator: Priit Jõerüüt "
 "<jrtkbfdr@users.noreply.translate.fedoraproject.org>\n"
 "Language-Team: Estonian <https://translate.fedoraproject.org/projects/dnf5/"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.11.1\n"
 
 #: addrepo.cpp:115
 #, c++-format
@@ -53,12 +53,12 @@ msgstr "Hoidla seadistuste kausta asukoht puudub"
 #: addrepo.cpp:282
 #, c++-format
 msgid "Failed to copy repository configuration file \"{}\": {}"
-msgstr ""
+msgstr "Tarkvarahoidla seadistusfaili „{}“ kopeerimine ei õnnestu: {}"
 
 #: addrepo.cpp:293
 #, c++-format
 msgid "Failed to download repository configuration file \"{}\": {}"
-msgstr ""
+msgstr "Tarkvarahoidla seadistusfaili „{}“ allalaadimine ei õnnestu: {}"
 
 #: addrepo.cpp:321
 #, c++-format
@@ -232,7 +232,7 @@ msgstr ""
 
 #: listvendorpolicies.cpp:156
 msgid "Source"
-msgstr ""
+msgstr "Allikas"
 
 #: listvendorpolicies.cpp:157
 msgid "Distribution (read-only)"
@@ -244,11 +244,11 @@ msgstr ""
 
 #: listvendorpolicies.cpp:157
 msgid "Type"
-msgstr ""
+msgstr "Tüüp"
 
 #: listvendorpolicies.cpp:160
 msgid "Masks"
-msgstr ""
+msgstr "Maskid"
 
 #: listvendorpolicies.cpp:165
 msgid "Masked by"
@@ -260,7 +260,7 @@ msgstr ""
 
 #: listvendorpolicies.cpp:178 listvendorpolicies.cpp:183
 msgid "Compact"
-msgstr ""
+msgstr "Kompaktne"
 
 #: removevendorpolicy.cpp:23
 msgid "Remove vendor change policy files"
@@ -294,7 +294,7 @@ msgstr "Võtab tarkvarahoidlad kasutusele"
 
 #: repos.hpp:50
 msgid "Disables repositories"
-msgstr ""
+msgstr "Eemaldab tarkvarahoidlad kasutuselt"
 
 #: setopt.cpp:61 unsetopt.cpp:73
 #, c++-format
