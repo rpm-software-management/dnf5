@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-01-27 04:58+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://translate.fedoraproject.org/projects/dnf5/"
@@ -19,18 +19,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.15.2\n"
 
-#: threads_manager.cpp:94
+#: threads_manager.cpp:100
 #, fuzzy, c++-format
 #| msgid "Failed to use locale \"{}\"."
 msgid "Invalid locale \"{}\"."
 msgstr "Gagal menggunakan locale \"{}\"."
 
-#: threads_manager.cpp:100
+#: threads_manager.cpp:106
 #, c++-format
 msgid "Failed to create locale \"{}\"."
 msgstr "Gagal membuat locale \"{}\"."
 
-#: threads_manager.cpp:105
+#: threads_manager.cpp:111
 #, c++-format
 msgid "Failed to use locale \"{}\"."
 msgstr "Gagal menggunakan locale \"{}\"."

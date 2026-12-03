@@ -1,0 +1,240 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# w s <gilfobert@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-15 03:49+0000\n"
+"Last-Translator: w s <gilfobert@gmail.com>\n"
+"Language-Team: Ukrainian <https://translate.fedoraproject.org/projects/dnf5/"
+"dnf5-plugin-copr/uk/>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#: copr.cpp:48
+msgid "Copr hub (the web-UI/API server) hostname"
+msgstr "Ім'я хоста Copr hub (сервера web-UI/API)"
+
+#: copr.cpp:88
+#, c++-format
+msgid ""
+"Copr project ID to {}.  Use either a format OWNER/PROJECT or HUB/OWNER/"
+"PROJECT (if HUB is not specified, the default one, or --hub <ARG>, is used.  "
+"OWNER is either a username, or a @groupname.  PROJECT can be a simple "
+"project name, or a \"project directory\" containing colons, e.g. "
+"'project:custom:123'.  HUB can be either the Copr frontend hostname (e.g. "
+"copr.fedorainfracloud.org ) or the shortcut (e.g. fedora).  Example: 'fedora/"
+"@footeam/coolproject'."
+msgstr ""
+"Ідентифікатор проєкту Copr для {}.  Використовуйте формат OWNER/PROJECT або "
+"HUB/OWNER/PROJECT (якщо HUB не вказано, використовується типовий або заданий "
+"у --hub <ARG>.  OWNER — це ім'я користувача або @назва-групи.  PROJECT може "
+"бути простою назвою проєкту або \"каталогом проєкту\" з двокрапками, "
+"наприклад 'project:custom:123'.  HUB може бути ім'ям хоста фронтенду Copr "
+"(наприклад, copr.fedorainfracloud.org ) або скороченням (наприклад, "
+"fedora).  Приклад: 'fedora/@footeam/coolproject'."
+
+#: copr.cpp:106
+#, c++-format
+msgid "Invalid PROJECT_SPEC format '{}'"
+msgstr "Некоректний формат PROJECT_SPEC '{}'"
+
+#: copr_constants.hpp:27
+msgid ""
+"Manage Copr repositories (add-ons provided by users/community/third-party)"
+msgstr ""
+"Керування репозиторіями Copr (додатки від користувачів/спільноти/третіх "
+"сторін)"
+
+#: copr_constants.hpp:29
+msgid ""
+"Enabling a Copr repository. Please note that this repository is not part\n"
+"of the main distribution, and quality may vary.\n"
+"\n"
+"The Fedora Project does not exercise any power over the contents of\n"
+"this repository beyond the rules outlined in the Copr FAQ at\n"
+"<https://docs.copr.fedorainfracloud.org/user_documentation.html#what-i-can-"
+"build-in-copr>,\n"
+"and packages are not held to any quality or security level.\n"
+"\n"
+"Please do not file bug reports about these packages in Fedora\n"
+"Bugzilla. In case of problems, contact the owner of this repository.\n"
+msgstr ""
+"Увімкнення репозиторію Copr. Зауважте, що цей репозиторій не є частиною\n"
+"основного дистрибутива, і якість може відрізнятися.\n"
+"\n"
+"Проєкт Fedora не має жодного впливу на вміст цього репозиторію,\n"
+"окрім правил, викладених у Copr FAQ за адресою\n"
+"<https://docs.copr.fedorainfracloud.org/user_documentation.html#what-i-can-"
+"build-in-copr>,\n"
+"і до пакунків не застосовуються жодні вимоги щодо якості чи безпеки.\n"
+"\n"
+"Будь ласка, не подавайте звіти про помилки щодо цих пакунків у Fedora\n"
+"Bugzilla. У разі проблем звертайтеся до власника цього репозиторію.\n"
+
+#: copr_constants.hpp:41
+#, c++-format
+msgid ""
+"Maintainer of the enabled Copr repository decided to make\n"
+"it dependent on other repositories. Such repositories are\n"
+"usually necessary for successful installation of RPMs from\n"
+"the main Copr repository (they provide runtime dependencies).\n"
+"\n"
+"Be aware that the note about quality and bug-reporting\n"
+"above applies here too, Fedora Project doesn't control the\n"
+"content. Please review the list:\n"
+"\n"
+"{}\n"
+"These repositories are being enabled together with the main\n"
+"repository.\n"
+msgstr ""
+"Супровідник увімкненого репозиторію Copr вирішив зробити\n"
+"його залежним від інших репозиторіїв. Такі репозиторії\n"
+"зазвичай потрібні для успішного встановлення RPM з\n"
+"основного репозиторію Copr (вони надають залежності часу виконання).\n"
+"\n"
+"Зверніть увагу, що застереження щодо якості та звітування про помилки\n"
+"вище стосується й цього випадку; проєкт Fedora не контролює\n"
+"вміст. Перегляньте список:\n"
+"\n"
+"{}\n"
+"Ці репозиторії увімкнуться разом з основним\n"
+"репозиторієм.\n"
+
+#: copr_debug.cpp:30
+msgid "print useful info about the system, useful for debugging"
+msgstr "вивести корисну інформацію про систему для зневадження"
+
+#: copr_disable.cpp:35
+#, c++-format
+msgid ""
+"disable specified Copr repository (if exists), keep {}/*.repo file - just "
+"mark enabled=0"
+msgstr ""
+"вимкнути вказаний репозиторій Copr (якщо існує), залишити файл {}/*.repo — "
+"лише позначити enabled=0"
+
+#: copr_enable.cpp:38
+#, c++-format
+msgid ""
+"download the repository info from a Copr server and install it as a {}/"
+"*.repo file"
+msgstr ""
+"завантажити інформацію про репозиторій із сервера Copr і встановити її як "
+"файл {}/*.repo"
+
+#: copr_enable.cpp:46
+msgid ""
+"Chroot specified in the NAME-RELEASE-ARCH format, e.g. 'fedora-rawhide-"
+"ppc64le'.  When not specified, the 'dnf copr' command attempts to detect it."
+msgstr ""
+"Chroot у форматі NAME-RELEASE-ARCH, наприклад 'fedora-rawhide-ppc64le'. Якщо "
+"не вказано, команда 'dnf copr' намагається визначити його."
+
+#: copr_list.cpp:53
+msgid "list Copr repositories"
+msgstr "список репозиторіїв Copr"
+
+#: copr_list.cpp:86
+msgid ""
+"No repositories were loaded from the installroot. To use the configuration "
+"and repositories of the host system, pass --use-host-config."
+msgstr ""
+"З installroot не завантажено жодного репозиторію. Щоб використати "
+"конфігурацію й репозиторії хост-системи, передайте --use-host-config."
+
+#: copr_remove.cpp:35
+#, c++-format
+msgid ""
+"remove specified Copr repository from the system (removes the {}/*.repo file)"
+msgstr "вилучити вказаний репозиторій Copr із системи (вилучає файл {}/*.repo)"
+
+#: copr_repo.cpp:91
+#, c++-format
+msgid "Directory '{}' not found in '{}' Copr project."
+msgstr "Каталог '{}' не знайдено в проєкті Copr '{}'."
+
+#: copr_repo.cpp:97
+msgid "You can use one of these available directories:"
+msgstr "Можна використати один із цих доступних каталогів:"
+
+#: copr_repo.cpp:113
+msgid "Chroot not found in the given Copr project"
+msgstr "Chroot не знайдено у вказаному проєкті Copr"
+
+#: copr_repo.cpp:115
+msgid "Unable to detect chroot, specify it explicitly."
+msgstr "Не вдалося визначити chroot; вкажіть його явно."
+
+#: copr_repo.cpp:121
+msgid "We tried to find these repos without a success:"
+msgstr "Не вдалося знайти такі репозиторії:"
+
+#: copr_repo.cpp:126
+msgid "You can choose one of the available chroots explicitly:"
+msgstr "Можна явно вибрати один із доступних chroot:"
+
+#: copr_repo.cpp:200
+msgid "Can't parse Copr repo spec: "
+msgstr "Не вдалося розібрати специфікацію репозиторію Copr: "
+
+#: copr_repo.cpp:344
+#, c++-format
+msgid "Can't remove the {} repo file"
+msgstr "Не вдалося вилучити файл репозиторію {}"
+
+#: copr_repo.cpp:347
+#, c++-format
+msgid "Repo file {} successfully removed"
+msgstr "Файл репозиторію {} успішно вилучено"
+
+#: copr_repo.cpp:393
+#, c++-format
+msgid "Can't find item {} in {}"
+msgstr "Не вдалося знайти елемент {} у {}"
+
+#: copr_repo.cpp:449
+#, c++-format
+msgid "Removing old config file '{}'"
+msgstr "Вилучення старого файлу конфігурації '{}'"
+
+#: copr_repo.cpp:452
+msgid "Can't remove"
+msgstr "Не вдалося вилучити"
+
+#: copr_repo.cpp:526
+#, c++-format
+msgid ""
+"Copr repofile '{}' has an old format, fix by re-enabling it $ {} copr enable "
+"{}"
+msgstr ""
+"Файл репозиторію Copr '{}' має старий формат, виправте це повторним "
+"увімкненням: $ {} copr enable {}"
+
+#: copr_repo.cpp:560
+#, c++-format
+msgid "Repo id '{}' in '{}' is suspicious"
+msgstr "Ідентифікатор репозиторію '{}' у '{}' виглядає підозріло"
+
+#: copr_repo.cpp:567
+#, c++-format
+msgid "Repo id '{}' doesn't belong to '{}' repofile"
+msgstr "Ідентифікатор репозиторію '{}' не належить файлу репозиторію '{}'"
+
+#: copr_repo.cpp:618
+#, c++-format
+msgid "Copr repository '{}' in '{}' disabled."
+msgstr "Репозиторій Copr '{}' у '{}' вимкнено."
+
+#: copr_repo.cpp:632 copr_repo.cpp:657
+#, c++-format
+msgid "Repository '{}' not found on this system"
+msgstr "Репозиторій '{}' не знайдено в цій системі"

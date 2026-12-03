@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-11-03 09:51+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github@weblate.org>\n"
 "Language-Team: Khmer (Central) <https://translate.fedoraproject.org/projects/"
@@ -20,11 +20,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.11\n"
 
-#: cmdline_aliases.cpp:84 context.cpp:222 main.cpp:1617
+#: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
+#: main.cpp:1617
 msgid ", "
 msgstr ", "
 
-#: cmdline_aliases.cpp:145
+#: cmdline_aliases.cpp:129
 #, c++-format
 msgid ""
 "Attached named argument \"{}\" not found: {}: Requested in file \"{}\" on "
@@ -33,7 +34,7 @@ msgstr ""
 "រកមិនឃើញឈ្មោះ argument ដែលបានភ្ជាប់ \"{}\": {}: បានស្នើរនៅក្នុងឯកសារ \"{}\" នៅជួរ "
 "{}: {}"
 
-#: cmdline_aliases.cpp:159
+#: cmdline_aliases.cpp:143
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of attached named argument for alias \"{}\" in file "
@@ -42,55 +43,55 @@ msgstr ""
 "មិនស្គាល់ attribute \"{}\" នៃឈ្មោះ argument ដែលបានភ្ជាប់សម្រាប់ alias \"{}\" នៅក្នុង "
 "file \"{}\" នៅជួរ {}:{}"
 
-#: cmdline_aliases.cpp:171
+#: cmdline_aliases.cpp:155
 #, c++-format
 msgid "Missing attribute \"id_path\" for alias \"{}\" in file \"{}\""
 msgstr "គ្មាន attribute \"id_path\" សម្រាប់ alias \"{}\" នៅក្នុង file \"{}\""
 
-#: cmdline_aliases.cpp:208
+#: cmdline_aliases.cpp:192
 #, c++-format
 msgid "Unsupported version \"{}\" in file \"{}\". Supported versions: {}"
 msgstr "មិនគាំទ្រកំណែ \"{}\" នៅក្នុង file \"{}\"។ គាំទ្រកំណែ: {}"
 
-#: cmdline_aliases.cpp:218
+#: cmdline_aliases.cpp:202
 #, c++-format
 msgid "Bad value type of attribute \"version\" in file \"{}\" on line {}: {}"
 msgstr ""
 "ប្រភេទតម្លៃមិនត្រឹមត្រូវនៃ attribute \"version\" នៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:224
+#: cmdline_aliases.cpp:208
 #, c++-format
 msgid "Missing attribute \"version\" in file \"{}\""
 msgstr "គ្មាន attribute \"version\" នៅក្នុង file \"{}\""
 
-#: cmdline_aliases.cpp:236
+#: cmdline_aliases.cpp:220
 #, c++-format
 msgid "Unknown key \"{}\" in file \"{}\" on line {}: {}"
 msgstr "មិនស្គាល់ key \"{}\" នៅក្នុង file \"{}\" នៅលើជួរ {}:{}"
 
-#: cmdline_aliases.cpp:253
+#: cmdline_aliases.cpp:237
 #, c++-format
 msgid "Empty or bad element id path in file \"{}\" on line {}: {}"
 msgstr "id path ទទេរ​ឬធាតុមិនត្រឹមត្រូវនៅក្នុង file \"{}\" នៅលើជួរ​ {}:{}"
 
-#: cmdline_aliases.cpp:272
+#: cmdline_aliases.cpp:256
 #, c++-format
 msgid ""
 "Parent command \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr ""
 "Parent command​ \"{}\" រកមិនឃើញ: {}: បានដាក់ស្នើរនៅក្នុង file \"{}\" នោលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:301
+#: cmdline_aliases.cpp:285
 #, c++-format
 msgid "Unknown type \"{}\" of element \"{}\" in file \"{}\" on line {}: {}"
 msgstr "មិនស្គាល់ប្រភេទ \"{}\" នៃធាតុ \"{}\" នៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:312
+#: cmdline_aliases.cpp:296
 #, c++-format
 msgid "Missing attribute \"type\" for element \"{}\" in file \"{}\""
 msgstr "គ្មាន attribute \"type\" សម្រាប់ធាតុ \"{}\" នៅក្នុង file \"{}\""
 
-#: cmdline_aliases.cpp:331
+#: cmdline_aliases.cpp:315
 #, c++-format
 msgid ""
 "Named argument \"{}\" already registered. Requested in file \"{}\" on line "
@@ -98,23 +99,23 @@ msgid ""
 msgstr ""
 "ឈ្មោះ argument \"{}\" បានចុះឈ្មោះរួចហើយ។ ដាក់ស្នើរនៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:347
+#: cmdline_aliases.cpp:331
 #, c++-format
 msgid ""
 "Command \"{}\" already registered. Requested in file \"{}\" on line {}: {}"
 msgstr "Command \"{}\" បានចុះឈ្មោះរួចហើយ។ ដាក់ស្នើរនៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:375
+#: cmdline_aliases.cpp:359
 #, c++-format
 msgid "Unknown attribute \"{}\" of group \"{}\" in file \"{}\" on line {}: {}"
 msgstr "មិនស្គាល់ attribute \"{}\" នៃក្រុម \"{}\" នៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:387
+#: cmdline_aliases.cpp:371
 #, c++-format
 msgid "Missing attribute \"header\" for element \"{}\" in file \"{}\""
 msgstr "គ្មាន attribute \"header\" សម្រាប់ធាតុ \"{}\" នៅក្នុង file \"{}\""
 
-#: cmdline_aliases.cpp:428 cmdline_aliases.cpp:538
+#: cmdline_aliases.cpp:412 cmdline_aliases.cpp:522
 #, c++-format
 msgid ""
 "The \"short_name\" attribute of named argument \"{}\" must be one character "
@@ -123,17 +124,17 @@ msgstr ""
 "\"short_name\" attribute នៃឈ្មោះ argument \"{}\" ត្រូវតែមានប្រវែងមួយតួអក្សរនៅក្នុង "
 "file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:446
+#: cmdline_aliases.cpp:430
 #, c++-format
 msgid "Source \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "ប្រភព \"{}\" រកមិនឃើញ: {}: បានដាក់ស្នើរនៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:462 cmdline_aliases.cpp:563 cmdline_aliases.cpp:676
+#: cmdline_aliases.cpp:446 cmdline_aliases.cpp:547 cmdline_aliases.cpp:660
 #, c++-format
 msgid "Group \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "ក្រុម \"{}\"​ រកមិនឃើញ: {}: បានដាក់ស្នើរនៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:476 cmdline_aliases.cpp:579
+#: cmdline_aliases.cpp:460 cmdline_aliases.cpp:563
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of named argument \"{}\" in file \"{}\" on line {}: "
@@ -142,12 +143,12 @@ msgstr ""
 "មិនស្គាល់​ attribute \"{}\"​ នៃឈ្មោះ argument \"{}\" នៅក្នុង file \"{}\" នៅលើជួរ {}: "
 "{}"
 
-#: cmdline_aliases.cpp:489
+#: cmdline_aliases.cpp:473
 #, c++-format
 msgid "Missing attribute \"source\" for named argument \"{}\" in file \"{}\""
 msgstr "គ្មាន attribute \"source\" សម្រាប់ឈ្មោះ argument​ ​\"{}\" នៅក្នុង file \"{}\""
 
-#: cmdline_aliases.cpp:498 cmdline_aliases.cpp:592
+#: cmdline_aliases.cpp:482 cmdline_aliases.cpp:576
 #, c++-format
 msgid ""
 "At least one of the attributes \"long_name\" and \"short_name\" must be set "
@@ -156,7 +157,7 @@ msgstr ""
 "យ៉ាងហោចណាស់មួយនៃ attributes \"long_name\" និង \"short_name\" ត្រូវដាក់សម្រាប់ឈ្មោះ "
 "argument \"{}\" នៅក្នុង file \"{}\""
 
-#: cmdline_aliases.cpp:657
+#: cmdline_aliases.cpp:641
 #, c++-format
 msgid ""
 "Attached command \"{}\" not found: {}: Requested in file \"{}\" on line {}: "
@@ -165,7 +166,7 @@ msgstr ""
 "រកមិនឃើញ command \"{}\" ដែលបានភ្ជាប់: {}: បានដាក់ស្នើរនៅក្នុង file \"{}\" នៅលើជួរ {}:"
 "{}"
 
-#: cmdline_aliases.cpp:691
+#: cmdline_aliases.cpp:675
 #, c++-format
 msgid ""
 "Used config file version \"1.0\" for attribute \"{}\" of command \"{}\" in "
@@ -174,7 +175,7 @@ msgstr ""
 "config file កំណែ \"1.0\" ត្រូវបានប្រើប្រាស់សម្រាប់ attribute \"{}\" នៃ command \"{}"
 "\" នៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:713
+#: cmdline_aliases.cpp:697
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of required value for alias \"{}\" in file \"{}\" "
@@ -183,7 +184,7 @@ msgstr ""
 "មិនស្គាល់ attribute \"{}\" នៃតម្លៃទាមទារសម្រាប់ alias \"{}\" នៅក្នុង file \"{}\" "
 "នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:726
+#: cmdline_aliases.cpp:710
 #, c++-format
 msgid ""
 "Missing attribute \"value_help\" of required value for alias \"{}\" in file "
@@ -191,26 +192,26 @@ msgid ""
 msgstr ""
 "គ្មាន attribute \"value_help\" នៃតម្លៃទាមទាររបស់ alias \"{}\" នៅក្នុង file \"{}\""
 
-#: cmdline_aliases.cpp:740
+#: cmdline_aliases.cpp:724
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of command \"{}\" in file \"{}\" on line {}: {}"
 msgstr ""
 "មិនស្គាល់ attribute \"{}\" នៃ command \"{}\" នៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:756
+#: cmdline_aliases.cpp:740
 #, c++-format
 msgid ""
 "Missing attribute \"attached_command\" for command \"{}\" in file \"{}\""
 msgstr ""
 "គ្មាន attribute \"attached_command\" សម្រាប់ command \"{}\" នៅក្នុង file \"{}\""
 
-#: cmdline_aliases.cpp:791
+#: cmdline_aliases.cpp:775
 #, c++-format
 msgid "Bad value type in file \"{}\" on line {}: {}"
 msgstr "ប្រភេទតម្លៃមិនត្រឹមត្រូវនៅក្នុង file \"{}\" នៅលើជួរ {}: {}"
 
-#: cmdline_aliases.cpp:804
+#: cmdline_aliases.cpp:788
 #, c++-format
 msgid "Syntax error in file \"{}\" on line {}:"
 msgstr "កំហុស syntax នៅក្នុង file \"{}\" នៅលើជួរ​​ {}:"
@@ -419,6 +420,32 @@ msgstr "ពិនិត្យរកមើលបញ្ហានៅក្នុង
 msgid "Check discovered {} problem(s) in {} package(s)"
 msgstr "ពិនិត្យបញ្ហាដែលបានរកឃើញ {} នៅក្នុង {} package(s)"
 
+#: commands/clean/clean.cpp:52
+msgid "Delete all cached data from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:53
+#, fuzzy
+#| msgid "List packages recently added into the repositories."
+msgid "Delete packages from the repositories cache"
+msgstr "បង្ហាញ packages ថ្មីៗដែលបានដាក់ចូលទៅក្នុង repositories។"
+
+#: commands/clean/clean.cpp:55
+msgid "Delete the metadata and dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:57
+msgid "Delete dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:58
+msgid "Mark the repositories cache as expired"
+msgstr ""
+
+#: commands/clean/clean.cpp:76
+msgid "Remove or expire cached data"
+msgstr ""
+
 #: commands/clean/clean.cpp:91
 #, c++-format
 msgid "List of cache types to clean up. Supported types: {0}"
@@ -429,20 +456,50 @@ msgstr "បង្ហាញតារាងប្រភេទ cache ដើម្�
 msgid "Unknown cache type \"{0}\". Supported types: {1}"
 msgstr "មិនស្គាល់ប្រភេទ cache \"{0}\"។ គាំទ្រប្រភេទ: {1}"
 
-#: commands/clean/clean.cpp:166
+#. Note for translators: This is a shell completion for "dnf5 clean" command.
+#: commands/clean/clean.cpp:123
+#, c++-format
+msgid "{:15} ({})"
+msgstr ""
+
+#: commands/clean/clean.cpp:167
 #, c++-format
 msgid "Failed to cleanup repository cache in path \"{0}\": {1}"
 msgstr "បរាជ័យក្នុងការសម្អាត repository cache នៅក្នុង path \"{0}\": {1}"
 
-#: commands/clean/clean.cpp:176
+#: commands/clean/clean.cpp:177
 #, c++-format
 msgid "Cache directory \"{}\" does not exist. Nothing to clean."
 msgstr "Cache directory \"{}\" មិនមាន។ គ្មានអ្វីត្រូវសម្អាត។"
 
-#: commands/clean/clean.cpp:181
+#: commands/clean/clean.cpp:182
 #, c++-format
 msgid "Cannot iterate cache directory \"{}\": {}"
 msgstr "មិនអាច iterate cache directory \"{}\": {}"
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:189
+#, c++-format
+msgid "{} file"
+msgid_plural "{} files"
+msgstr[0] ""
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:193
+#, c++-format
+msgid "{} directory"
+msgid_plural "{} directories"
+msgstr[0] ""
+
+#. Note for translators: The first two arguments are "{} files" and
+#. "{} directories" translated above. The third and forth arguments are
+#. a number and a unit of information amount (e.g. "0 B").
+#. The fifth argument is a counter of the errors.
+#: commands/clean/clean.cpp:200
+#, c++-format
+msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
+msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
+msgstr[0] ""
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -511,26 +568,32 @@ msgstr "ការដំឡើង environments និង groups ម្ដងទ�
 msgid "Downgrade software"
 msgstr "ធ្វើការបញ្ជុះកំណែកម្មវិធី"
 
-#: commands/download/download.cpp:123
+#: commands/download/download.cpp:132
 msgid "When running with --url, prints URLs from all available mirrors"
 msgstr "នៅពេល running ជាមួយ --url,​ បង្ហាញ URLs ពី mirrors ទាំងអស់ដែលមាន"
 
-#: commands/download/download.cpp:139
+#: commands/download/download.cpp:148
 #, c++-format
 msgid "Invalid urlprotocol option: {}"
 msgstr "ជម្រើស urlprotocol មិនត្រឹមត្រូវ: {}"
 
-#: commands/download/download.cpp:166 main.cpp:831
+#: commands/download/download.cpp:175 main.cpp:831
 #, c++-format
 msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr "ស្ថាបត្យកម្មមិនត្រូវបានគាំទ្រ \"{0}\"។ សូមជ្រើសរើសមួយក្នុងចំណោម {1}"
 
+#: commands/download/download.cpp:214
+#, fuzzy
+#| msgid "Option \"--alldeps\" should be used with \"--resolve\""
+msgid "Option \"--together\" should be used with \"--resolve\""
+msgstr "ជម្រើស \"--alldeps\" គួរតែត្រូវបានប្រើប្រាស់ជាមួយ \"--resolve\""
+
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
-#: commands/download/download.cpp:207
+#: commands/download/download.cpp:221
 msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgstr "ជម្រើស \"--alldeps\" គួរតែត្រូវបានប្រើប្រាស់ជាមួយ \"--resolve\""
 
-#: commands/download/download.cpp:261
+#: commands/download/download.cpp:275
 #, c++-format
 msgid ""
 "No package \"{}\" available; You might want to use --skip-unavailable option."

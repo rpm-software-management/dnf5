@@ -12,9 +12,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-03 09:49+0000\n"
-"Last-Translator: Skyter Lin <linskyter@gmail.com>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-23 06:31+0000\n"
+"Last-Translator: hsu zangmen <chzang55@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://translate.fedoraproject.org/"
 "projects/dnf5/dnf5/zh_TW/>\n"
 "Language: zh_TW\n"
@@ -22,96 +22,97 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.2\n"
 
-#: cmdline_aliases.cpp:84 context.cpp:222 main.cpp:1617
+#: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
+#: main.cpp:1617
 msgid ", "
 msgstr ", "
 
-#: cmdline_aliases.cpp:145
+#: cmdline_aliases.cpp:129
 #, c++-format
 msgid ""
 "Attached named argument \"{}\" not found: {}: Requested in file \"{}\" on "
 "line {}: {}"
 msgstr "附加的具名引數「{}」找不到：{}：於檔案「{}」第 {} 列請求：{}"
 
-#: cmdline_aliases.cpp:159
+#: cmdline_aliases.cpp:143
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of attached named argument for alias \"{}\" in file "
 "\"{}\" on line {}: {}"
 msgstr "檔案「{}」第 {} 列：別名「{}」的附加具名引數有未知特性「{}」：{}"
 
-#: cmdline_aliases.cpp:171
+#: cmdline_aliases.cpp:155
 #, c++-format
 msgid "Missing attribute \"id_path\" for alias \"{}\" in file \"{}\""
 msgstr "檔案「{}」中缺少別名「{}」的特性「id_path」"
 
-#: cmdline_aliases.cpp:208
+#: cmdline_aliases.cpp:192
 #, c++-format
 msgid "Unsupported version \"{}\" in file \"{}\". Supported versions: {}"
 msgstr "檔案「{}」中的版本「{}」不支援。支援的版本有：{}"
 
-#: cmdline_aliases.cpp:218
+#: cmdline_aliases.cpp:202
 #, c++-format
 msgid "Bad value type of attribute \"version\" in file \"{}\" on line {}: {}"
 msgstr "檔案「{}」第 {} 列：特性「version」的值類型錯誤：{}"
 
-#: cmdline_aliases.cpp:224
+#: cmdline_aliases.cpp:208
 #, c++-format
 msgid "Missing attribute \"version\" in file \"{}\""
 msgstr "檔案「{}」中缺少特性「version」"
 
-#: cmdline_aliases.cpp:236
+#: cmdline_aliases.cpp:220
 #, c++-format
 msgid "Unknown key \"{}\" in file \"{}\" on line {}: {}"
 msgstr "未知「{}」鍵，位於檔案「{}」的列 {}: {}"
 
-#: cmdline_aliases.cpp:253
+#: cmdline_aliases.cpp:237
 #, c++-format
 msgid "Empty or bad element id path in file \"{}\" on line {}: {}"
 msgstr "空值或有不良元素 id 路徑位於檔案「{}」的列 {}: {}"
 
-#: cmdline_aliases.cpp:272
+#: cmdline_aliases.cpp:256
 #, c++-format
 msgid ""
 "Parent command \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "找不到親代命令「{}」：{}：於檔案「{}」第 {} 列請求：{}"
 
-#: cmdline_aliases.cpp:301
+#: cmdline_aliases.cpp:285
 #, c++-format
 msgid "Unknown type \"{}\" of element \"{}\" in file \"{}\" on line {}: {}"
 msgstr "不明類型「{}」的元素「{}」，位於「{}」檔案的列 {}: {}"
 
-#: cmdline_aliases.cpp:312
+#: cmdline_aliases.cpp:296
 #, c++-format
 msgid "Missing attribute \"type\" for element \"{}\" in file \"{}\""
 msgstr "遺失「type」特性，所在元素「{}」位於檔案「{}」"
 
-#: cmdline_aliases.cpp:331
+#: cmdline_aliases.cpp:315
 #, c++-format
 msgid ""
 "Named argument \"{}\" already registered. Requested in file \"{}\" on line "
 "{}: {}"
 msgstr "具名引數「{}」已註冊。於檔案「{}」第 {} 列請求：{}"
 
-#: cmdline_aliases.cpp:347
+#: cmdline_aliases.cpp:331
 #, c++-format
 msgid ""
 "Command \"{}\" already registered. Requested in file \"{}\" on line {}: {}"
 msgstr "命令「{}」已註冊。於檔案「{}」第 {} 列請求：{}"
 
-#: cmdline_aliases.cpp:375
+#: cmdline_aliases.cpp:359
 #, c++-format
 msgid "Unknown attribute \"{}\" of group \"{}\" in file \"{}\" on line {}: {}"
 msgstr "檔案「{}」第 {} 列：群組「{}」有未知特性「{}」：{}"
 
-#: cmdline_aliases.cpp:387
+#: cmdline_aliases.cpp:371
 #, c++-format
 msgid "Missing attribute \"header\" for element \"{}\" in file \"{}\""
 msgstr "遺失「header」特性，所在「{}」元素位於「{}」檔案"
 
-#: cmdline_aliases.cpp:428 cmdline_aliases.cpp:538
+#: cmdline_aliases.cpp:412 cmdline_aliases.cpp:522
 #, c++-format
 msgid ""
 "The \"short_name\" attribute of named argument \"{}\" must be one character "
@@ -119,29 +120,29 @@ msgid ""
 msgstr ""
 "檔案「{}」第 {} 列：具名引數「{}」的「short_name」特性必須為一個字元長：{}"
 
-#: cmdline_aliases.cpp:446
+#: cmdline_aliases.cpp:430
 #, c++-format
 msgid "Source \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "找不到來源「{}」：{}：於檔案「{}」第 {} 列請求：{}"
 
-#: cmdline_aliases.cpp:462 cmdline_aliases.cpp:563 cmdline_aliases.cpp:676
+#: cmdline_aliases.cpp:446 cmdline_aliases.cpp:547 cmdline_aliases.cpp:660
 #, c++-format
 msgid "Group \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "找不到群組「{}」：{}：於檔案「{}」第 {} 列請求：{}"
 
-#: cmdline_aliases.cpp:476 cmdline_aliases.cpp:579
+#: cmdline_aliases.cpp:460 cmdline_aliases.cpp:563
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of named argument \"{}\" in file \"{}\" on line {}: "
 "{}"
 msgstr "檔案「{}」第 {} 列：具名引數「{}」有未知特性「{}」：{}"
 
-#: cmdline_aliases.cpp:489
+#: cmdline_aliases.cpp:473
 #, c++-format
 msgid "Missing attribute \"source\" for named argument \"{}\" in file \"{}\""
 msgstr "檔案「{}」中缺少具名引數「{}」的特性「source」"
 
-#: cmdline_aliases.cpp:498 cmdline_aliases.cpp:592
+#: cmdline_aliases.cpp:482 cmdline_aliases.cpp:576
 #, c++-format
 msgid ""
 "At least one of the attributes \"long_name\" and \"short_name\" must be set "
@@ -150,52 +151,52 @@ msgstr ""
 "檔案「{}」中，具名引數「{}」必須設定「long_name」或「short_name」特性至少其中"
 "之一"
 
-#: cmdline_aliases.cpp:657
+#: cmdline_aliases.cpp:641
 #, c++-format
 msgid ""
 "Attached command \"{}\" not found: {}: Requested in file \"{}\" on line {}: "
 "{}"
 msgstr "找不到附加命令「{}」：{}：於檔案「{}」第 {} 列請求：{}"
 
-#: cmdline_aliases.cpp:691
+#: cmdline_aliases.cpp:675
 #, c++-format
 msgid ""
 "Used config file version \"1.0\" for attribute \"{}\" of command \"{}\" in "
 "file \"{}\" on line {}: {}"
 msgstr "檔案「{}」第 {} 列：命令「{}」的特性「{}」使用了設定檔版本「1.0」：{}"
 
-#: cmdline_aliases.cpp:713
+#: cmdline_aliases.cpp:697
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of required value for alias \"{}\" in file \"{}\" "
 "on line {}: {}"
 msgstr "檔案「{}」第 {} 列：別名「{}」的必要值有未知特性「{}」：{}"
 
-#: cmdline_aliases.cpp:726
+#: cmdline_aliases.cpp:710
 #, c++-format
 msgid ""
 "Missing attribute \"value_help\" of required value for alias \"{}\" in file "
 "\"{}\""
 msgstr "檔案「{}」中缺少別名「{}」的必要值的特性「value_help」"
 
-#: cmdline_aliases.cpp:740
+#: cmdline_aliases.cpp:724
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of command \"{}\" in file \"{}\" on line {}: {}"
 msgstr "檔案「{}」第 {} 列：命令「{}」有未知特性「{}」：{}"
 
-#: cmdline_aliases.cpp:756
+#: cmdline_aliases.cpp:740
 #, c++-format
 msgid ""
 "Missing attribute \"attached_command\" for command \"{}\" in file \"{}\""
 msgstr "檔案「{}」中缺少命令「{}」的特性「attached_command」"
 
-#: cmdline_aliases.cpp:791
+#: cmdline_aliases.cpp:775
 #, c++-format
 msgid "Bad value type in file \"{}\" on line {}: {}"
 msgstr "檔案「{}」第 {} 列：值類型錯誤：{}"
 
-#: cmdline_aliases.cpp:804
+#: cmdline_aliases.cpp:788
 #, c++-format
 msgid "Syntax error in file \"{}\" on line {}:"
 msgstr "檔案「{}」第 {} 列：語法錯誤："
@@ -396,6 +397,32 @@ msgstr "檢查 packagedb 中是否有問題"
 msgid "Check discovered {} problem(s) in {} package(s)"
 msgstr "檢查在 {} 軟體包中發現的 {} 問題"
 
+#: commands/clean/clean.cpp:52
+msgid "Delete all cached data from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:53
+#, fuzzy
+#| msgid "List packages recently added into the repositories."
+msgid "Delete packages from the repositories cache"
+msgstr "列出軟體庫最近加入的軟體包。"
+
+#: commands/clean/clean.cpp:55
+msgid "Delete the metadata and dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:57
+msgid "Delete dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:58
+msgid "Mark the repositories cache as expired"
+msgstr ""
+
+#: commands/clean/clean.cpp:76
+msgid "Remove or expire cached data"
+msgstr ""
+
 #: commands/clean/clean.cpp:91
 #, c++-format
 msgid "List of cache types to clean up. Supported types: {0}"
@@ -406,20 +433,50 @@ msgstr "要清理的快取清單。支援的類型：{0}"
 msgid "Unknown cache type \"{0}\". Supported types: {1}"
 msgstr "未知快取類型「{0}」。支援的類型：{1}"
 
-#: commands/clean/clean.cpp:166
+#. Note for translators: This is a shell completion for "dnf5 clean" command.
+#: commands/clean/clean.cpp:123
+#, c++-format
+msgid "{:15} ({})"
+msgstr ""
+
+#: commands/clean/clean.cpp:167
 #, c++-format
 msgid "Failed to cleanup repository cache in path \"{0}\": {1}"
 msgstr "無法清理路徑「{0}」中的軟體庫快取：{1}"
 
-#: commands/clean/clean.cpp:176
+#: commands/clean/clean.cpp:177
 #, c++-format
 msgid "Cache directory \"{}\" does not exist. Nothing to clean."
 msgstr "快取目錄「{}」不存在。不需要清理。"
 
-#: commands/clean/clean.cpp:181
+#: commands/clean/clean.cpp:182
 #, c++-format
 msgid "Cannot iterate cache directory \"{}\": {}"
 msgstr "無法迭代快取目錄「{}」：{}"
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:189
+#, c++-format
+msgid "{} file"
+msgid_plural "{} files"
+msgstr[0] ""
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:193
+#, c++-format
+msgid "{} directory"
+msgid_plural "{} directories"
+msgstr[0] ""
+
+#. Note for translators: The first two arguments are "{} files" and
+#. "{} directories" translated above. The third and forth arguments are
+#. a number and a unit of information amount (e.g. "0 B").
+#. The fifth argument is a counter of the errors.
+#: commands/clean/clean.cpp:200
+#, c++-format
+msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
+msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
+msgstr[0] ""
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -485,26 +542,32 @@ msgstr "不支援重新安裝環境和群組。"
 msgid "Downgrade software"
 msgstr "降級軟體"
 
-#: commands/download/download.cpp:123
+#: commands/download/download.cpp:132
 msgid "When running with --url, prints URLs from all available mirrors"
 msgstr "當搭配 --url 執行時，會印出所有可用鏡像的 URL"
 
-#: commands/download/download.cpp:139
+#: commands/download/download.cpp:148
 #, c++-format
 msgid "Invalid urlprotocol option: {}"
 msgstr "無效的 urlprotocol 選項：{}"
 
-#: commands/download/download.cpp:166 main.cpp:831
+#: commands/download/download.cpp:175 main.cpp:831
 #, c++-format
 msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr "不支援架構「{0}」。請從 {1} 中選擇一個"
 
+#: commands/download/download.cpp:214
+#, fuzzy
+#| msgid "Option \"--alldeps\" should be used with \"--resolve\""
+msgid "Option \"--together\" should be used with \"--resolve\""
+msgstr "選項「—alldeps」應與「—resolve」搭配使用"
+
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
-#: commands/download/download.cpp:207
+#: commands/download/download.cpp:221
 msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgstr "選項「—alldeps」應與「—resolve」搭配使用"
 
-#: commands/download/download.cpp:261
+#: commands/download/download.cpp:275
 #, c++-format
 msgid ""
 "No package \"{}\" available; You might want to use --skip-unavailable option."
@@ -1263,7 +1326,7 @@ msgstr "匯入 OpenPGP 金鑰 0x{}:\n"
 #: context.cpp:147 context.cpp:172
 #, c++-format
 msgid " UserID     : \"{}\"\n"
-msgstr " 使用者 ID：「{}」\n"
+msgstr " UserID     : \"{}\"\n"
 
 #: context.cpp:150
 #, c++-format
@@ -1281,17 +1344,17 @@ msgstr "該金鑰已成功匯入。"
 #: context.cpp:168
 #, c++-format
 msgid "The following OpenPGP key (0x{}) is about to be removed:"
-msgstr "下列 OpenPGP 金鑰 (0x{}) 即將被移除："
+msgstr "以下 OpenPGP 金鑰 (0x{}) 即將被移除："
 
 #: context.cpp:170
 #, c++-format
 msgid " Reason     : {}\n"
-msgstr " 原因     ：{}\n"
+msgstr " 原因     : {}\n"
 
 #: context.cpp:174
 #, c++-format
 msgid " Fingerprint: {}\n"
-msgstr " 指紋     ：{}\n"
+msgstr " 指紋：{}\n"
 
 #: context.cpp:176
 msgid "As a result, installing packages signed with this key will fail."
@@ -1308,12 +1371,12 @@ msgstr "這可能使已安裝的軟體包無法驗證。"
 
 #: context.cpp:181
 msgid "The system will now proceed with removing the key."
-msgstr "系統現在會繼續移除金鑰。"
+msgstr "系統現在將開始移除該金鑰。"
 
 #: context.cpp:187
 #, c++-format
 msgid "Key 0x{} was successfully removed."
-msgstr "金鑰 0x{} 已成功移除。"
+msgstr "已成功移除金鑰 0x{}。"
 
 #: context.cpp:216
 #, c++-format

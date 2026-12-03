@@ -1,11 +1,11 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2024.
+# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2024, 2026.
 # Dennis Koerner <dennis@bumblebeeman.dev>, 2024.
 # Henning <boredsquirrel@users.noreply.translate.fedoraproject.org>, 2024.
 # Fabio D <fabio1977@arcor.de>, 2024.
-# Ettore Atalan <atalanttore@googlemail.com>, 2024, 2025.
+# Ettore Atalan <atalanttore@googlemail.com>, 2024, 2025, 2026.
 # J C <valsu@vivaldi.net>, 2025.
 # Sijmen Schoon <fedora@vijf.life>, 2025.
 # Moritz Baumann <codemonkey@landkeks.de>, 2026.
@@ -14,9 +14,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-03 09:37+0000\n"
-"Last-Translator: Mario Blättermann <mario.blaettermann@gmail.com>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-30 12:19+0000\n"
+"Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-"
+"memory@weblate.org>\n"
 "Language-Team: German <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5/de/>\n"
 "Language: de\n"
@@ -24,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: advisory/advisory.cpp:81
 #, c++-format
@@ -51,13 +52,13 @@ msgstr ""
 msgid "Invalid option value: enabled={}"
 msgstr "Ungültiger Optionswert: enabled={}"
 
-#: base/goal.cpp:492
+#: base/goal.cpp:491
 #, c++-format
 msgid "Unsupported argument for REMOVE action: {}"
 msgstr "Nicht unterstütztes Argument für die REMOVE-Aktion: {}"
 
 #. TODO(lukash) throw a proper exception
-#: base/goal.cpp:1743
+#: base/goal.cpp:1742
 #, c++-format
 msgid "Incorrect configuration value for multilib_policy: {}"
 msgstr "Fehlerhafter Konfigurationswert für multilib_policy: {}"
@@ -829,33 +830,33 @@ msgstr "Laden der System-Paketquelle aus der Wurzel „{}“ fehlgeschlagen: {}"
 msgid "Invalid tsflag: {}"
 msgstr "Ungültiges tsflag: {}"
 
-#: base/transaction.cpp:1611
+#: base/transaction.cpp:1617
 #, c++-format
 msgid "Public key \"{}\" is already present, not importing."
 msgstr ""
 "Öffentlicher Schlüssel „{}“ ist bereits vorhanden. Er wird nicht importiert."
 
-#: base/transaction.cpp:1634
+#: base/transaction.cpp:1640
 #, c++-format
 msgid "An error occurred importing key \"{}\": {}"
 msgstr "Beim Importieren des Schlüssels „{}“ ist ein Fehler aufgetreten: {}"
 
-#: base/transaction.cpp:1668
+#: base/transaction.cpp:1674
 #, c++-format
 msgid "OpenPGP check for package \"{}\" ({}) from repo \"{}\" has failed: "
 msgstr ""
 "OpenPGP-Prüfung für Paket „{}“ ({}) aus Paketquelle „{}“ ist fehlgeschlagen: "
 
-#: base/transaction.cpp:1696
+#: base/transaction.cpp:1702
 msgid "Import of the key didn't help, wrong key?"
 msgstr "Das Importieren des Schlüssels hat nicht geholfen? Falscher Schlüssel?"
 
-#: base/transaction.cpp:1715
+#: base/transaction.cpp:1721
 msgctxt "It is a joining character for repositories IDs"
 msgid ", "
 msgstr ", "
 
-#: base/transaction.cpp:1718
+#: base/transaction.cpp:1724
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repository: {1}"
 msgid_plural ""
@@ -867,7 +868,7 @@ msgstr[1] ""
 "Warnung: Übersprungene OpenPGP-Prüfungen für {0} Pakete aus der Paketquelle: "
 "{1}"
 
-#: base/transaction.cpp:1721
+#: base/transaction.cpp:1727
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repositories: {1}"
 msgid_plural ""
@@ -1143,8 +1144,8 @@ msgstr "Mehrere Streams können nicht aktiviert werden für Modul „{}“"
 #. DNF_ERROR_REMOVAL_OF_PROTECTED_PKG);
 #. }
 #. TODO(lukash) replace with a proper and descriptive exception
-#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:374
-#: rpm/solv/goal_private.cpp:796
+#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:389
+#: rpm/solv/goal_private.cpp:811
 msgid "no solution possible"
 msgstr "keine Lösung möglich"
 
@@ -1290,7 +1291,7 @@ msgstr ""
 "Paketquelle „{}“ hat einen nicht unterstützten Typ „{}“. Sie wird "
 "übersprungen."
 
-#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:370
+#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:374
 #, c++-format
 msgid "Failed to download metadata ({}: \"{}\") for repository \"{}\": {}"
 msgstr ""
@@ -1408,7 +1409,7 @@ msgstr "Auflisten der OpenPGP-Schlüssel ist fehlgeschlagen: {}"
 msgid "Failed to import OpenPGP keys: {}"
 msgstr "Importieren der OpenPGP-Schlüssel ist fehlgeschlagen: {}"
 
-#: repo/repo_sack.cpp:159
+#: repo/repo_sack.cpp:160
 #, c++-format
 msgid ""
 "Failed to create repo \"{}\": Id is present more than once in the "
@@ -1417,7 +1418,7 @@ msgstr ""
 "Erstellen der Paketquelle „{}“ fehlgeschlagen: ID ist mehr als einmal in der "
 "Konfiguration enthalten"
 
-#: repo/repo_sack.cpp:637
+#: repo/repo_sack.cpp:641
 #, c++-format
 msgid "Cache-only enabled but no cache for repository \"{}\""
 msgstr "Cache-only ist aktiviert, aber kein Cache für Paketquelle „{}“"
@@ -1495,6 +1496,10 @@ msgstr ""
 "Ein Fehler ist beim Auswerten der temporären Dateien im Speicher aufgetreten "
 "bei „{}“: {}"
 
+#: rpm/arch.cpp:50
+msgid "Failed to execute uname()"
+msgstr "Ausführen von uname() fehlgeschlagen"
+
 #: rpm/checksum.cpp:98
 msgid "Unknown checksum type"
 msgstr ""
@@ -1537,7 +1542,7 @@ msgstr "Das Paket ist nicht signiert."
 msgid "Problem occurred when opening the package."
 msgstr "Beim Öffnen des Pakets ist ein Fehler aufgetreten."
 
-#: rpm/rpm_signature.cpp:64 system/state.cpp:792
+#: rpm/rpm_signature.cpp:64 system/state.cpp:793
 #, c++-format
 msgid "Failed to set rpm transaction rootDir \"{}\"."
 msgstr "Setzen des rootDir „{}“ für die rpm-Transaktion fehlgeschlagen."
@@ -1652,7 +1657,7 @@ msgid "Error parsing versionlock file \"{}\": {}"
 msgstr ""
 "Fehler beim Einlesen der serialisierten JSON-Transaktionswiederholung: {}"
 
-#: rpm/versionlock_config.cpp:297 system/state.cpp:614
+#: rpm/versionlock_config.cpp:297 system/state.cpp:615
 #, c++-format
 msgid "{}"
 msgstr "{}"
@@ -1926,10 +1931,9 @@ msgid "Filter '{}' only supports string comparators: =, ^, $, *, =*, =~"
 msgstr ""
 
 #: solv/vendor_change_manager.cpp:1330
-#, fuzzy, c++-format
-#| msgid "Invalid package type: {}"
+#, c++-format
 msgid "Invalid regex '{}': {}"
-msgstr "Ungültiger Pakettyp: {}"
+msgstr "Ungültiger regulärer Ausdruck ‚{}‘: {}"
 
 #: solv/vendor_change_manager.cpp:1341
 msgid "Package filters do not support 'eq' direction. Use 'in' or 'out'"
@@ -1940,43 +1944,43 @@ msgstr ""
 msgid "{func}(): Policy index {idx} is out of range"
 msgstr ""
 
-#: system/state.cpp:291 system/state.cpp:300
+#: system/state.cpp:292 system/state.cpp:301
 #, c++-format
 msgid "Invalid TOML version \"{}\", \"MAJOR.MINOR\" expected"
 msgstr "Ungültige TOML-Version „{}“, „HAUPTVERSION.NEBENVERSION“ erwartet"
 
-#: system/state.cpp:308
+#: system/state.cpp:309
 #, c++-format
 msgid "{} state for \"{}\" not found."
 msgstr "Zustand {} für „{}“ nicht gefunden."
 
-#: system/state.cpp:312
+#: system/state.cpp:313
 #, c++-format
 msgid "Loading system state TOML file {} failed (see dnf5-system-state(7)): {}"
 msgstr ""
 "Laden der Systemstatus-TOML-Datei {} fehlgeschlagen (siehe dnf5-system-"
 "state(7)): {}"
 
-#: system/state.cpp:649
+#: system/state.cpp:650
 #, c++-format
 msgid "Unsupported TOML version \"{}\", maximum supported version is \"{}\""
 msgstr ""
 "Nicht unterstützte TOML-Version „{}“, die höchstmöglich unterstützte Version "
 "ist „{}“"
 
-#: system/state.cpp:798
+#: system/state.cpp:799
 #, fuzzy, c++-format
 #| msgid "Error %i opening rpm database"
 msgid "Error {} opening rpm database"
 msgstr "Fehler %i beim Öffnen der rpm-Datenbank"
 
-#: system/state.cpp:802
+#: system/state.cpp:803
 #, fuzzy
 #| msgid "Failed to restore database \"{}\""
 msgid "Failed to get rpm database"
 msgstr "Fehler beim Wiederherstellen der Datenbank „{}“"
 
-#: system/state.cpp:808
+#: system/state.cpp:809
 #, fuzzy
 #| msgid "Cannot init rpm database iterator"
 msgid "Failed to initialize database index iterator"
@@ -2012,15 +2016,15 @@ msgstr "inkompatible Version der Zustandsdaten"
 
 #: transaction/transaction.cpp:87
 msgid "Started"
-msgstr ""
+msgstr "Gestartet"
 
 #: transaction/transaction.cpp:89
 msgid "Ok"
-msgstr ""
+msgstr "OK"
 
 #: transaction/transaction.cpp:91
 msgid "Error"
-msgstr ""
+msgstr "Fehler"
 
 #: transaction/transaction.cpp:110
 #, c++-format
@@ -2038,11 +2042,11 @@ msgstr "Ungültige Aktion des Transaktionselements: {}"
 
 #: transaction/transaction_item_action.cpp:74
 msgid "Replaced"
-msgstr ""
+msgstr "Ersetzt"
 
 #: transaction/transaction_item_action.cpp:84
 msgid "Switch"
-msgstr ""
+msgstr "Umschalten"
 
 #: transaction/transaction_item_reason.cpp:30
 #, c++-format
@@ -2051,15 +2055,15 @@ msgstr "Ungültiger Grund des Transaktionselements: {}"
 
 #: transaction/transaction_item_reason.cpp:56
 msgid "None"
-msgstr ""
+msgstr "Kein"
 
 #: transaction/transaction_item_reason.cpp:58
 msgid "Dependency"
-msgstr ""
+msgstr "Abhängigkeit"
 
 #: transaction/transaction_item_reason.cpp:60
 msgid "User"
-msgstr ""
+msgstr "Benutzer"
 
 #: transaction/transaction_item_reason.cpp:62
 msgid "Clean"
@@ -2067,15 +2071,15 @@ msgstr ""
 
 #: transaction/transaction_item_reason.cpp:64
 msgid "Weak Dependency"
-msgstr ""
+msgstr "Weiche Abhängigkeit"
 
 #: transaction/transaction_item_reason.cpp:66
 msgid "Group"
-msgstr ""
+msgstr "Gruppe"
 
 #: transaction/transaction_item_reason.cpp:68
 msgid "External User"
-msgstr ""
+msgstr "Externer Benutzer"
 
 #: transaction/transaction_item_state.cpp:28
 #, c++-format
@@ -2433,7 +2437,7 @@ msgstr "Abrufen der Sperre „{}“ fehlgeschlagen"
 
 #: utils/locker.cpp:111
 msgid "File is already open."
-msgstr ""
+msgstr "Datei ist bereits geöffnet."
 
 #: utils/locker.cpp:124
 #, c++-format
@@ -2441,10 +2445,9 @@ msgid "Failed to open lock file \"{}\""
 msgstr "Öffnen der Sperrdatei „{}“ fehlgeschlagen"
 
 #: utils/locker.cpp:130 utils/locker.cpp:167
-#, fuzzy, c++-format
-#| msgid "The package is not signed."
+#, c++-format
 msgid "The lock file \"{}\" is not opened"
-msgstr "Das Paket ist nicht signiert."
+msgstr "Die Sperrdatei „{}“ ist nicht geöffnet"
 
 #: utils/locker.cpp:135
 #, fuzzy, c++-format
@@ -2477,10 +2480,9 @@ msgid "Failed to read from lock file \"{}\""
 msgstr "Öffnen der Sperrdatei „{}“ fehlgeschlagen"
 
 #: utils/locker.cpp:194
-#, fuzzy, c++-format
-#| msgid "The package is not signed."
+#, c++-format
 msgid "The lock file \"{}\" is not locked"
-msgstr "Das Paket ist nicht signiert."
+msgstr "Die Sperrdatei „{}“ ist nicht gesperrt"
 
 #: utils/locker.cpp:207
 #, c++-format
@@ -2625,13 +2627,9 @@ msgstr ""
 msgid "unexpected child process status after waitpid"
 msgstr ""
 
-#: utils/system.cpp:34
+#: utils/system.cpp:33
 msgid "failed to read rpm config files"
 msgstr "Lesen der rpm-Konfigurationsdateien fehlgeschlagen"
-
-#: utils/system.cpp:52
-msgid "Failed to execute uname()"
-msgstr "Ausführen von uname() fehlgeschlagen"
 
 #~ msgid "failed to save xml document for comps"
 #~ msgstr "Speichern eines XML-Dokuments für comps fehlgeschlagen"

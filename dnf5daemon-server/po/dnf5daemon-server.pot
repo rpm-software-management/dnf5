@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,17 +17,17 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: threads_manager.cpp:94
+#: threads_manager.cpp:100
 #, c++-format
 msgid "Invalid locale \"{}\"."
 msgstr ""
 
-#: threads_manager.cpp:100
+#: threads_manager.cpp:106
 #, c++-format
 msgid "Failed to create locale \"{}\"."
 msgstr ""
 
-#: threads_manager.cpp:105
+#: threads_manager.cpp:111
 #, c++-format
 msgid "Failed to use locale \"{}\"."
 msgstr ""

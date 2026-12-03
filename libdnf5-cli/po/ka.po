@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-09-04 11:18+0000\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <https://translate.fedoraproject.org/projects/dnf5/"
@@ -125,27 +125,27 @@ msgstr "ბრძანება id-ით \"{}\" პოზიციურ ა�
 msgid "Command id \"{}\" does not contain group with id \"{}\""
 msgstr "ბრძანება id-ით \"{}\" ჯგუფს id-ით \"{}\" არ შეიცავს"
 
-#: argument_parser.cpp:1204 argument_parser.cpp:1425
+#: argument_parser.cpp:1204 argument_parser.cpp:1440
 #, c++-format
 msgid "Unknown argument \"{}\" for command \"{}\""
 msgstr "უცნობი არგუმენტი \"{}\" ბრძანებისთვის \"{}\""
 
-#: argument_parser.cpp:1219 argument_parser.cpp:1440
+#: argument_parser.cpp:1219 argument_parser.cpp:1455
 #, c++-format
 msgid "Missing positional argument \"{}\" for command \"{}\""
 msgstr "აკლია პოზიციური არგუმენტი \"{}\" ბრძანებისთვის \"{}\""
 
-#: argument_parser.cpp:1301
+#: argument_parser.cpp:1305
 #, c++-format
 msgid "Missing value for command alias \"{}\""
 msgstr "აკლია მნიშვნელობა ბრძანების ფსევდონიმისთვის \"{}\""
 
-#: argument_parser.cpp:1647
+#: argument_parser.cpp:1662
 #, c++-format
 msgid "Named argument with path id \"{}\" not found"
 msgstr "მითითებული არგუმენტი ბილიკის id-ით \"{}\" არ არსებობს"
 
-#: argument_parser.cpp:1657
+#: argument_parser.cpp:1672
 #, c++-format
 msgid "Positional argument with path id \"{}\" not found"
 msgstr "პოზიციური არგუმენტი ბილიკის id-ით \"{}\" არ არსებობს"

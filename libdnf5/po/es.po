@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-11-03 09:50+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github@weblate.org>\n"
 "Language-Team: Spanish <https://translate.fedoraproject.org/projects/dnf5/"
@@ -44,13 +44,13 @@ msgstr "Error durante transacción repite intérprete JSON : {}"
 msgid "Invalid option value: enabled={}"
 msgstr "Valor de opción no válida: enabled={}"
 
-#: base/goal.cpp:492
+#: base/goal.cpp:491
 #, c++-format
 msgid "Unsupported argument for REMOVE action: {}"
 msgstr "Argumento no soportado para acción REMOVE: {}"
 
 #. TODO(lukash) throw a proper exception
-#: base/goal.cpp:1743
+#: base/goal.cpp:1742
 #, c++-format
 msgid "Incorrect configuration value for multilib_policy: {}"
 msgstr "Valor de configuración incorrecto para multilib_policy: {}"
@@ -804,32 +804,32 @@ msgstr "Ha fallado al cargar el sistema repo desde raíz «{}»: {}"
 msgid "Invalid tsflag: {}"
 msgstr "Indicador ts no válida: {}"
 
-#: base/transaction.cpp:1611
+#: base/transaction.cpp:1617
 #, c++-format
 msgid "Public key \"{}\" is already present, not importing."
 msgstr "Clave pública «{}» ya está presente, no se importa."
 
-#: base/transaction.cpp:1634
+#: base/transaction.cpp:1640
 #, c++-format
 msgid "An error occurred importing key \"{}\": {}"
 msgstr "Ha sucedido un error de importación de clave «{}»: {}"
 
-#: base/transaction.cpp:1668
+#: base/transaction.cpp:1674
 #, c++-format
 msgid "OpenPGP check for package \"{}\" ({}) from repo \"{}\" has failed: "
 msgstr ""
 "Comprobante OpenPGP para el paquete «{}» ({}) desde repo «{}» ha fallado: "
 
-#: base/transaction.cpp:1696
+#: base/transaction.cpp:1702
 msgid "Import of the key didn't help, wrong key?"
 msgstr "Importación de la clave no ayuda, ¿clave incorrecta?"
 
-#: base/transaction.cpp:1715
+#: base/transaction.cpp:1721
 msgctxt "It is a joining character for repositories IDs"
 msgid ", "
 msgstr ", "
 
-#: base/transaction.cpp:1718
+#: base/transaction.cpp:1724
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repository: {1}"
 msgid_plural ""
@@ -839,7 +839,7 @@ msgstr[0] ""
 msgstr[1] ""
 "Aviso: comprobante OpenPGP omitido para {0} paquetes desde repositorio: {1}"
 
-#: base/transaction.cpp:1721
+#: base/transaction.cpp:1727
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repositories: {1}"
 msgid_plural ""
@@ -1114,8 +1114,8 @@ msgstr "No se puede activar múltiples flujos para el módulo '{}'"
 #. DNF_ERROR_REMOVAL_OF_PROTECTED_PKG);
 #. }
 #. TODO(lukash) replace with a proper and descriptive exception
-#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:374
-#: rpm/solv/goal_private.cpp:796
+#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:389
+#: rpm/solv/goal_private.cpp:811
 msgid "no solution possible"
 msgstr "ninguna solución posible"
 
@@ -1256,7 +1256,7 @@ msgstr ""
 msgid "Repository \"{}\" has unsupported type \"{}\", skipping."
 msgstr "El repositorio \"{}\" tiene tipo \"{}\" no admitido, se descarta."
 
-#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:370
+#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:374
 #, c++-format
 msgid "Failed to download metadata ({}: \"{}\") for repository \"{}\": {}"
 msgstr ""
@@ -1371,7 +1371,7 @@ msgstr "Incorrecto al listado claves OpenPGP: {}"
 msgid "Failed to import OpenPGP keys: {}"
 msgstr "Incorrecto al importar claves OpenPGP: {}"
 
-#: repo/repo_sack.cpp:159
+#: repo/repo_sack.cpp:160
 #, c++-format
 msgid ""
 "Failed to create repo \"{}\": Id is present more than once in the "
@@ -1380,7 +1380,7 @@ msgstr ""
 "Incorrecto al crear repo “{}”: Id está presente más de una vez en la "
 "configuración"
 
-#: repo/repo_sack.cpp:637
+#: repo/repo_sack.cpp:641
 #, c++-format
 msgid "Cache-only enabled but no cache for repository \"{}\""
 msgstr "Solo caché activado pero ningún cache para repositorio «{}»"
@@ -1450,6 +1450,10 @@ msgstr ""
 "Ha sucedido un error cuando interpretaba los archivos temporarios del "
 "archivo de memoria en '{}': {}"
 
+#: rpm/arch.cpp:50
+msgid "Failed to execute uname()"
+msgstr "Incorrecto al ejecutar uname()"
+
 #: rpm/checksum.cpp:98
 msgid "Unknown checksum type"
 msgstr ""
@@ -1492,7 +1496,7 @@ msgstr "El paquete no está firmado."
 msgid "Problem occurred when opening the package."
 msgstr "Ha sucedido un problema cuando abría el paquete."
 
-#: rpm/rpm_signature.cpp:64 system/state.cpp:792
+#: rpm/rpm_signature.cpp:64 system/state.cpp:793
 #, c++-format
 msgid "Failed to set rpm transaction rootDir \"{}\"."
 msgstr "Incorrecto al establecer transacción rpm con rootDir «{}»."
@@ -1604,7 +1608,7 @@ msgstr "No se puede instalar el paquete «{}»"
 msgid "Error parsing versionlock file \"{}\": {}"
 msgstr "Error durante transacción repite intérprete JSON : {}"
 
-#: rpm/versionlock_config.cpp:297 system/state.cpp:614
+#: rpm/versionlock_config.cpp:297 system/state.cpp:615
 #, c++-format
 msgid "{}"
 msgstr "{}"
@@ -1890,41 +1894,41 @@ msgstr ""
 msgid "{func}(): Policy index {idx} is out of range"
 msgstr ""
 
-#: system/state.cpp:291 system/state.cpp:300
+#: system/state.cpp:292 system/state.cpp:301
 #, c++-format
 msgid "Invalid TOML version \"{}\", \"MAJOR.MINOR\" expected"
 msgstr "No es válida la versión TOML «{}», \"MAYOR.MENOR\" esperado"
 
-#: system/state.cpp:308
+#: system/state.cpp:309
 #, c++-format
 msgid "{} state for \"{}\" not found."
 msgstr "Estado {} para «{}» no encontrado."
 
-#: system/state.cpp:312
+#: system/state.cpp:313
 #, c++-format
 msgid "Loading system state TOML file {} failed (see dnf5-system-state(7)): {}"
 msgstr ""
 "Cargando estado TOML del sistema en el archivo {} incorrecot (consulte dnf5-"
 "system-state(7)): {}"
 
-#: system/state.cpp:649
+#: system/state.cpp:650
 #, c++-format
 msgid "Unsupported TOML version \"{}\", maximum supported version is \"{}\""
 msgstr "Versión de TOML «{}» no mantenido, versión máxima mantenida es «{}»"
 
-#: system/state.cpp:798
+#: system/state.cpp:799
 #, fuzzy, c++-format
 #| msgid "Error %i opening rpm database"
 msgid "Error {} opening rpm database"
 msgstr "Error %i al abrir base de datos rpm"
 
-#: system/state.cpp:802
+#: system/state.cpp:803
 #, fuzzy
 #| msgid "Failed to restore database \"{}\""
 msgid "Failed to get rpm database"
 msgstr "Incorrecto al restaurar base de datos “{}”"
 
-#: system/state.cpp:808
+#: system/state.cpp:809
 #, fuzzy
 #| msgid "Cannot init rpm database iterator"
 msgid "Failed to initialize database index iterator"
@@ -2564,13 +2568,9 @@ msgstr ""
 msgid "unexpected child process status after waitpid"
 msgstr ""
 
-#: utils/system.cpp:34
+#: utils/system.cpp:33
 msgid "failed to read rpm config files"
 msgstr "incorrecto al leer archivos de config de rpm"
-
-#: utils/system.cpp:52
-msgid "Failed to execute uname()"
-msgstr "Incorrecto al ejecutar uname()"
 
 #~ msgid "failed to save xml document for comps"
 #~ msgstr "ha fallado al guardar documento xml para comps"

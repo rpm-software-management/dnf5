@@ -1,0 +1,218 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# w s <gilfobert@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-15 03:15+0000\n"
+"Last-Translator: w s <gilfobert@gmail.com>\n"
+"Language-Team: Ukrainian <https://translate.fedoraproject.org/projects/dnf5/"
+"dnf5daemon-client/uk/>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#: commands/advisory/advisory.cpp:35
+msgid "Manage advisories"
+msgstr "Керування рекомендаціями"
+
+#: commands/advisory/advisory_info.hpp:34
+msgid "Print details about advisories"
+msgstr "Показати подробиці про рекомендації"
+
+#: commands/advisory/advisory_list.hpp:34
+msgid "List advisories"
+msgstr "Список рекомендацій"
+
+#: commands/advisory/arguments.hpp:32
+msgid "Show advisories containing any version of installed packages."
+msgstr ""
+"Показати рекомендації, що містять будь-яку версію встановлених пакунків."
+
+#: commands/advisory/arguments.hpp:43
+msgid ""
+"Show advisories containing newer versions of installed packages. This is the "
+"default behavior."
+msgstr ""
+"Показати рекомендації, що містять новіші версії встановлених пакунків. Це "
+"типова поведінка."
+
+#: commands/advisory/arguments.hpp:55
+msgid ""
+"Show advisories containing equal and older versions of installed packages."
+msgstr ""
+"Показати рекомендації, що містять такі самі та старіші версії встановлених "
+"пакунків."
+
+#: commands/advisory/arguments.hpp:67
+msgid ""
+"Show advisories containing newer versions of installed packages for which a "
+"newer version is available."
+msgstr ""
+"Показати рекомендації, що містять новіші версії встановлених пакунків, для "
+"яких доступна ще новіша версія."
+
+#: commands/advisory/arguments.hpp:80
+msgid ""
+"Show only advisories containing packages with specified names. List option, "
+"supports globs."
+msgstr ""
+"Показати лише рекомендації, що містять пакунки із заданими назвами. Параметр "
+"списку, підтримує globs."
+
+#: commands/advisory/arguments.hpp:81
+msgid "PACKAGE_NAME,..."
+msgstr "PACKAGE_NAME,..."
+
+#: commands/advisory/arguments.hpp:88
+msgid "List of patterns matched against advisory names."
+msgstr "Список шаблонів, що зіставляються з назвами рекомендацій."
+
+#: commands/advisory/arguments.hpp:95
+msgid "Show only advisories referencing a bugzilla."
+msgstr "Показати лише рекомендації, що посилаються на bugzilla."
+
+#: commands/advisory/arguments.hpp:102
+msgid "Show only advisories referencing a CVE."
+msgstr "Показати лише рекомендації, що посилаються на CVE."
+
+#: commands/advisory/arguments.hpp:113
+msgid ""
+"Include content contained in advisories with specified name. List option."
+msgstr "Включити вміст рекомендацій із заданою назвою. Параметр списку."
+
+#: commands/advisory/arguments.hpp:114
+msgid "ADVISORY_NAME,..."
+msgstr "ADVISORY_NAME,..."
+
+#: commands/advisory/arguments.hpp:121
+msgid "Include content contained in security advisories."
+msgstr "Включити вміст рекомендацій з безпеки."
+
+#: commands/advisory/arguments.hpp:128
+msgid "Include content contained in bugfix advisories."
+msgstr "Включити вміст рекомендацій із виправленнями помилок."
+
+#: commands/advisory/arguments.hpp:135
+msgid "Include content contained in enhancement advisories."
+msgstr "Включити вміст рекомендацій із покращеннями."
+
+#: commands/advisory/arguments.hpp:142
+msgid "Include content contained in newpackage advisories."
+msgstr "Включити вміст рекомендацій про нові пакунки."
+
+#. Note for translators: "critical" etc. quoted words are
+#. literals that should not be translated.
+#: commands/advisory/arguments.hpp:155
+msgid ""
+"Include content contained in advisories with specified severity. List "
+"option. Can be \"critical\", \"important\", \"moderate\", \"low\", \"none\"."
+msgstr ""
+"Включити вміст рекомендацій із заданим рівнем критичності. Параметр списку. "
+"Можливі значення: \"critical\", \"important\", \"moderate\", \"low\", "
+"\"none\"."
+
+#: commands/advisory/arguments.hpp:157
+msgid "ADVISORY_SEVERITY,..."
+msgstr "ADVISORY_SEVERITY,..."
+
+#: commands/advisory/arguments.hpp:169
+msgid ""
+"Include content contained in advisories that fix a Bugzilla ID, Eg. 123123. "
+"List option."
+msgstr ""
+"Включити вміст рекомендацій, що виправляють Bugzilla ID, напр. 123123. "
+"Параметр списку."
+
+#: commands/advisory/arguments.hpp:170
+msgid "BUGZILLA_ID,..."
+msgstr "BUGZILLA_ID,..."
+
+#: commands/advisory/arguments.hpp:180
+msgid ""
+"Include content contained in advisories that fix a CVE (Common "
+"Vulnerabilities and Exposures) ID, Eg. CVE-2201-0123. List option."
+msgstr ""
+"Включити вміст рекомендацій, що виправляють CVE (Common Vulnerabilities and "
+"Exposures) ID, напр. CVE-2201-0123. Параметр списку."
+
+#: commands/advisory/arguments.hpp:182
+msgid "CVE_ID,..."
+msgstr "CVE_ID,..."
+
+#: commands/clean/clean.cpp:88
+#, c++-format
+msgid "Error cleaning the cache: {}"
+msgstr "Помилка очищення кешу: {}"
+
+#: commands/distro-sync/distro-sync.cpp:48
+msgid ""
+"Upgrade or downgrade installed software to the latest available versions"
+msgstr ""
+"Оновити або знизити версію встановленого програмного забезпечення до "
+"найновіших доступних версій"
+
+#: commands/group/group.cpp:41
+msgid "Manage comps groups"
+msgstr "Керування групами comps"
+
+#: commands/group/group_list.hpp:37
+msgid "Show only available groups."
+msgstr "Показати лише доступні групи."
+
+#: commands/group/group_list.hpp:43
+msgid "Show only installed groups."
+msgstr "Показати лише встановлені групи."
+
+#: commands/group/group_list.hpp:49
+msgid "Show also hidden groups."
+msgstr "Показати також приховані групи."
+
+#: commands/group/group_list.hpp:59
+msgid ""
+"Show only groups containing packages with specified names. List option, "
+"supports globs."
+msgstr ""
+"Показати лише групи, що містять пакунки із заданими назвами. Параметр "
+"списку, підтримує globs."
+
+#: commands/repo/repo.cpp:37
+msgid "Manage repositories"
+msgstr "Керування репозиторіями"
+
+#: commands/repoquery/repoquery.cpp:95
+msgid "search for packages matching various criteria"
+msgstr "пошук пакунків за різними критеріями"
+
+#: commands/repoquery/repoquery.cpp:159
+#, c++-format
+msgid "Error parsing JSON object \"{}\": {}"
+msgstr "Помилка розбору об'єкта JSON \"{}\": {}"
+
+#: exception.cpp:28
+msgid ""
+"This command has to be run with superuser privileges (under the root user on "
+"most systems)."
+msgstr ""
+"Цю команду потрібно виконувати з правами суперкористувача (у більшості "
+"систем — від імені користувача root)."
+
+#: main.cpp:172
+#, c++-format
+msgid ""
+"{}: Badly formatted argument value: Last key character cannot be '.': {}"
+msgstr ""
+"{}: неправильно відформатоване значення аргументу: останній символ ключа не "
+"може бути '.': {}"
+
+#: main.cpp:272 main.cpp:322
+msgid ". Add \"--help\" for more information about the arguments."
+msgstr ""
+". Додайте \"--help\", щоб отримати докладнішу інформацію про аргументи."

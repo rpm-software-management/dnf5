@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-10 19:57+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-12 17:55+0000\n"
 "Last-Translator: 김인수 <simmon@nplob.com>\n"
 "Language-Team: Korean <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-reposync/ko/>\n"
@@ -21,13 +21,13 @@ msgstr ""
 
 #: reposync.cpp:67
 msgid "Synchronize a remote DNF repository to a local directory."
-msgstr ""
+msgstr "원격 DNF 저장소를 로컬 디렉토리로 동기화합니다."
 
 #: reposync.cpp:122
 #, c++-format
 msgid ""
 "Invalid value \"{}\" for \"--latest-limit\", a positive integer is required"
-msgstr ""
+msgstr "\"--latest-limit\"에 대한 잘못된 값 \"{}\" , 양의 정수가 필요합니다"
 
 #: reposync.cpp:191
 msgid "Can't use --norepopath with multiple repositories enabled"
@@ -58,12 +58,12 @@ msgstr "하나 이상의 꾸러미를 내려받는 데 실패함"
 #: reposync.cpp:335
 #, c++-format
 msgid "Failed to create directory '{0}' iterator: {1}"
-msgstr ""
+msgstr "디렉토리를 생성하는 데 실패함 '{0}' 반복자: {1}"
 
 #: reposync.cpp:348
 #, c++-format
 msgid "Failed to delete file {0}: {1}"
-msgstr ""
+msgstr "파일을 삭제하는 데 실패함 {0}: {1}"
 
 #: reposync.cpp:351
 #, c++-format
@@ -73,7 +73,7 @@ msgstr "[삭제됨] {}"
 #: reposync.cpp:367
 #, c++-format
 msgid "Removing '{}' with failing OpenPGP check: {}"
-msgstr ""
+msgstr "OpenPGP 확인:{} 을 실패하여 '{}' 제거 중"
 
 #: reposync.cpp:430
 msgid "Failed to get mirror for metadata."

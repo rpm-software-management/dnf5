@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-10 20:14+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-12 10:19+0000\n"
 "Last-Translator: Priit Jõerüüt "
 "<jrtkbfdr@users.noreply.translate.fedoraproject.org>\n"
 "Language-Team: Estonian <https://translate.fedoraproject.org/projects/dnf5/"
@@ -23,11 +23,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.1\n"
 
-#: cmdline_aliases.cpp:84 context.cpp:222 main.cpp:1617
+#: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
+#: main.cpp:1617
 msgid ", "
 msgstr ", "
 
-#: cmdline_aliases.cpp:145
+#: cmdline_aliases.cpp:129
 #, c++-format
 msgid ""
 "Attached named argument \"{}\" not found: {}: Requested in file \"{}\" on "
@@ -36,7 +37,7 @@ msgstr ""
 "Lisatud nimetatud argumenti „{}“ ei leidunud {}: nõutud „{}“ failis real {}: "
 "{}"
 
-#: cmdline_aliases.cpp:159
+#: cmdline_aliases.cpp:143
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of attached named argument for alias \"{}\" in file "
@@ -45,157 +46,157 @@ msgstr ""
 "Lisatud nimetatud argumendi tundmatu „{}“ atribuut „{}“ aliase jaoks „{}“ "
 "failis real {}: {}"
 
-#: cmdline_aliases.cpp:171
+#: cmdline_aliases.cpp:155
 #, c++-format
 msgid "Missing attribute \"id_path\" for alias \"{}\" in file \"{}\""
 msgstr "Puuduv atribuut „id_path“ „{}“ aliase jaoks „{}“ failis"
 
-#: cmdline_aliases.cpp:208
+#: cmdline_aliases.cpp:192
 #, c++-format
 msgid "Unsupported version \"{}\" in file \"{}\". Supported versions: {}"
 msgstr "Mittetoetatud versioon „{}“ „{}„“ failis. Toetatud versioonid on: „{}“"
 
-#: cmdline_aliases.cpp:218
+#: cmdline_aliases.cpp:202
 #, c++-format
 msgid "Bad value type of attribute \"version\" in file \"{}\" on line {}: {}"
 msgstr "Vigane atribuuti väärtuse tüüp „version“ „{}“ failis real {}: {}"
 
-#: cmdline_aliases.cpp:224
+#: cmdline_aliases.cpp:208
 #, c++-format
 msgid "Missing attribute \"version\" in file \"{}\""
 msgstr "„{}“ failis puudub „version“ atribuut"
 
-#: cmdline_aliases.cpp:236
+#: cmdline_aliases.cpp:220
 #, c++-format
 msgid "Unknown key \"{}\" in file \"{}\" on line {}: {}"
 msgstr "Tundmatu „{}“ võti „{}“ failis real {}: {}"
 
-#: cmdline_aliases.cpp:253
+#: cmdline_aliases.cpp:237
 #, c++-format
 msgid "Empty or bad element id path in file \"{}\" on line {}: {}"
 msgstr "Tühi või vale elemendi asukoha tunnus „{}“ failis real {}: {}"
 
-#: cmdline_aliases.cpp:272
+#: cmdline_aliases.cpp:256
 #, c++-format
 msgid ""
 "Parent command \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "„{}“ ülemkäsku ei leidunud: {}: Päritud „{}“ failis real {}: {}"
 
-#: cmdline_aliases.cpp:301
+#: cmdline_aliases.cpp:285
 #, c++-format
 msgid "Unknown type \"{}\" of element \"{}\" in file \"{}\" on line {}: {}"
 msgstr ""
 
-#: cmdline_aliases.cpp:312
+#: cmdline_aliases.cpp:296
 #, c++-format
 msgid "Missing attribute \"type\" for element \"{}\" in file \"{}\""
 msgstr "Puuduv atribuut „type“ „{}“ elemendi jaoks failis „{}“"
 
-#: cmdline_aliases.cpp:331
+#: cmdline_aliases.cpp:315
 #, c++-format
 msgid ""
 "Named argument \"{}\" already registered. Requested in file \"{}\" on line "
 "{}: {}"
 msgstr ""
 
-#: cmdline_aliases.cpp:347
+#: cmdline_aliases.cpp:331
 #, c++-format
 msgid ""
 "Command \"{}\" already registered. Requested in file \"{}\" on line {}: {}"
 msgstr ""
 
-#: cmdline_aliases.cpp:375
+#: cmdline_aliases.cpp:359
 #, c++-format
 msgid "Unknown attribute \"{}\" of group \"{}\" in file \"{}\" on line {}: {}"
 msgstr ""
 
-#: cmdline_aliases.cpp:387
+#: cmdline_aliases.cpp:371
 #, c++-format
 msgid "Missing attribute \"header\" for element \"{}\" in file \"{}\""
 msgstr "Puuduv atribuut „header“ „{}“ elemendi jaoks failis „{}“"
 
-#: cmdline_aliases.cpp:428 cmdline_aliases.cpp:538
+#: cmdline_aliases.cpp:412 cmdline_aliases.cpp:522
 #, c++-format
 msgid ""
 "The \"short_name\" attribute of named argument \"{}\" must be one character "
 "long in file \"{}\" on line {}: {}"
 msgstr ""
 
-#: cmdline_aliases.cpp:446
+#: cmdline_aliases.cpp:430
 #, c++-format
 msgid "Source \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "„{}“ allikat ei leidunud: {}: Päritud „{}“ failis real {}: {}"
 
-#: cmdline_aliases.cpp:462 cmdline_aliases.cpp:563 cmdline_aliases.cpp:676
+#: cmdline_aliases.cpp:446 cmdline_aliases.cpp:547 cmdline_aliases.cpp:660
 #, c++-format
 msgid "Group \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "„{}“ gruppi ei leidunud: {}: Päritud „{}“ failis real {}: {}"
 
-#: cmdline_aliases.cpp:476 cmdline_aliases.cpp:579
+#: cmdline_aliases.cpp:460 cmdline_aliases.cpp:563
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of named argument \"{}\" in file \"{}\" on line {}: "
 "{}"
 msgstr ""
 
-#: cmdline_aliases.cpp:489
+#: cmdline_aliases.cpp:473
 #, c++-format
 msgid "Missing attribute \"source\" for named argument \"{}\" in file \"{}\""
 msgstr ""
 
-#: cmdline_aliases.cpp:498 cmdline_aliases.cpp:592
+#: cmdline_aliases.cpp:482 cmdline_aliases.cpp:576
 #, c++-format
 msgid ""
 "At least one of the attributes \"long_name\" and \"short_name\" must be set "
 "for named argument \"{}\" in file \"{}\""
 msgstr ""
 
-#: cmdline_aliases.cpp:657
+#: cmdline_aliases.cpp:641
 #, c++-format
 msgid ""
 "Attached command \"{}\" not found: {}: Requested in file \"{}\" on line {}: "
 "{}"
-msgstr ""
+msgstr "Lisatud „{}“ käsku ei leidu: {}. Päring oli „{}“ failis real {}: {}"
 
-#: cmdline_aliases.cpp:691
+#: cmdline_aliases.cpp:675
 #, c++-format
 msgid ""
 "Used config file version \"1.0\" for attribute \"{}\" of command \"{}\" in "
 "file \"{}\" on line {}: {}"
 msgstr ""
 
-#: cmdline_aliases.cpp:713
+#: cmdline_aliases.cpp:697
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of required value for alias \"{}\" in file \"{}\" "
 "on line {}: {}"
 msgstr ""
 
-#: cmdline_aliases.cpp:726
+#: cmdline_aliases.cpp:710
 #, c++-format
 msgid ""
 "Missing attribute \"value_help\" of required value for alias \"{}\" in file "
 "\"{}\""
 msgstr ""
 
-#: cmdline_aliases.cpp:740
+#: cmdline_aliases.cpp:724
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of command \"{}\" in file \"{}\" on line {}: {}"
 msgstr ""
 
-#: cmdline_aliases.cpp:756
+#: cmdline_aliases.cpp:740
 #, c++-format
 msgid ""
 "Missing attribute \"attached_command\" for command \"{}\" in file \"{}\""
 msgstr ""
 
-#: cmdline_aliases.cpp:791
+#: cmdline_aliases.cpp:775
 #, c++-format
 msgid "Bad value type in file \"{}\" on line {}: {}"
 msgstr "Vigane väärtuse tüüp „{}“ faili real {}: {}"
 
-#: cmdline_aliases.cpp:804
+#: cmdline_aliases.cpp:788
 #, c++-format
 msgid "Syntax error in file \"{}\" on line {}:"
 msgstr "Süntaksiviga „{}“ faili real {}:"
@@ -402,6 +403,30 @@ msgstr ""
 msgid "Check discovered {} problem(s) in {} package(s)"
 msgstr ""
 
+#: commands/clean/clean.cpp:52
+msgid "Delete all cached data from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:53
+msgid "Delete packages from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:55
+msgid "Delete the metadata and dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:57
+msgid "Delete dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:58
+msgid "Mark the repositories cache as expired"
+msgstr ""
+
+#: commands/clean/clean.cpp:76
+msgid "Remove or expire cached data"
+msgstr ""
+
 #: commands/clean/clean.cpp:91
 #, c++-format
 msgid "List of cache types to clean up. Supported types: {0}"
@@ -412,20 +437,53 @@ msgstr ""
 msgid "Unknown cache type \"{0}\". Supported types: {1}"
 msgstr ""
 
-#: commands/clean/clean.cpp:166
+#. Note for translators: This is a shell completion for "dnf5 clean" command.
+#: commands/clean/clean.cpp:123
+#, c++-format
+msgid "{:15} ({})"
+msgstr ""
+
+#: commands/clean/clean.cpp:167
 #, c++-format
 msgid "Failed to cleanup repository cache in path \"{0}\": {1}"
 msgstr ""
 
-#: commands/clean/clean.cpp:176
+#: commands/clean/clean.cpp:177
 #, c++-format
 msgid "Cache directory \"{}\" does not exist. Nothing to clean."
 msgstr "Puhverkausta „{}“ pole olemas. Pole midagi kustutatavat."
 
-#: commands/clean/clean.cpp:181
+#: commands/clean/clean.cpp:182
 #, c++-format
 msgid "Cannot iterate cache directory \"{}\": {}"
 msgstr ""
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:189
+#, c++-format
+msgid "{} file"
+msgid_plural "{} files"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:193
+#, c++-format
+msgid "{} directory"
+msgid_plural "{} directories"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Note for translators: The first two arguments are "{} files" and
+#. "{} directories" translated above. The third and forth arguments are
+#. a number and a unit of information amount (e.g. "0 B").
+#. The fifth argument is a counter of the errors.
+#: commands/clean/clean.cpp:200
+#, c++-format
+msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
+msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
+msgstr[0] ""
+msgstr[1] ""
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -491,26 +549,30 @@ msgstr ""
 msgid "Downgrade software"
 msgstr "Paigalda tarkvara varasemad versioonid"
 
-#: commands/download/download.cpp:123
+#: commands/download/download.cpp:132
 msgid "When running with --url, prints URLs from all available mirrors"
 msgstr ""
 
-#: commands/download/download.cpp:139
+#: commands/download/download.cpp:148
 #, c++-format
 msgid "Invalid urlprotocol option: {}"
 msgstr ""
 
-#: commands/download/download.cpp:166 main.cpp:831
+#: commands/download/download.cpp:175 main.cpp:831
 #, c++-format
 msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr ""
 
+#: commands/download/download.cpp:214
+msgid "Option \"--together\" should be used with \"--resolve\""
+msgstr ""
+
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
-#: commands/download/download.cpp:207
+#: commands/download/download.cpp:221
 msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgstr ""
 
-#: commands/download/download.cpp:261
+#: commands/download/download.cpp:275
 #, c++-format
 msgid ""
 "No package \"{}\" available; You might want to use --skip-unavailable option."
@@ -786,15 +848,17 @@ msgstr "Halda mooduleid"
 
 #: commands/module/module_list.cpp:88
 msgid "No matches found: no module streams are enabled."
-msgstr ""
+msgstr "Ühtegi vastet ei leidu: ühtegi mooduli voogedastust pole kasutusel."
 
 #: commands/module/module_list.cpp:90
 msgid "No matches found: no module streams are disabled."
 msgstr ""
+"Ühtegi vastet ei leidu: ühtegi mooduli voogedastust pole kasutuselt "
+"eemaldatud."
 
 #: commands/module/module_list.cpp:92
 msgid "No matches found: no module streams exist."
-msgstr ""
+msgstr "Ühtegi vastet ei leidu: ühtegi mooduli voogedastust pole olemas."
 
 #: commands/no_matches.cpp:14
 #, c++-format

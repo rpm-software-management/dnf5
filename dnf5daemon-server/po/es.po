@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2025-05-11 05:07+0000\n"
 "Last-Translator: gossypium "
 "<gossypium@users.noreply.translate.fedoraproject.org>\n"
@@ -19,18 +19,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.11.3\n"
 
-#: threads_manager.cpp:94
+#: threads_manager.cpp:100
 #, fuzzy, c++-format
 #| msgid "Failed to use locale \"{}\"."
 msgid "Invalid locale \"{}\"."
 msgstr "Ha ocurrido un error al utilizar la localización «{}»."
 
-#: threads_manager.cpp:100
+#: threads_manager.cpp:106
 #, c++-format
 msgid "Failed to create locale \"{}\"."
 msgstr "Ha ocurrido un error al crear la localización «{}»."
 
-#: threads_manager.cpp:105
+#: threads_manager.cpp:111
 #, c++-format
 msgid "Failed to use locale \"{}\"."
 msgstr "Ha ocurrido un error al utilizar la localización «{}»."

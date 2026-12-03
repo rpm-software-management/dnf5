@@ -7,14 +7,14 @@
 # Joungmin Lee <leejm516@gmail.com>, 2024.
 # Dohyeon Jeon <hotoras03@gmail.com>, 2026.
 # Hyeonmin Oh <hyunmin860@gmail.com>, 2026.
+# Evan Goode <egoode@redhat.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-10 19:57+0000\n"
-"Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-"
-"memory@weblate.org>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-25 14:18+0000\n"
+"Last-Translator: 김인수 <simmon@nplob.com>\n"
 "Language-Team: Korean <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5/ko/>\n"
 "Language: ko\n"
@@ -22,13 +22,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
-#: cmdline_aliases.cpp:84 context.cpp:222 main.cpp:1617
+#: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
+#: main.cpp:1617
 msgid ", "
 msgstr ", "
 
-#: cmdline_aliases.cpp:145
+#: cmdline_aliases.cpp:129
 #, c++-format
 msgid ""
 "Attached named argument \"{}\" not found: {}: Requested in file \"{}\" on "
@@ -37,63 +38,63 @@ msgstr ""
 "첨부되어 명명된 인수 \"{}\"를 찾을 수 없습니다: {}: 행에서 파일 \"{}\"로 요청"
 "됨 {}:{}"
 
-#: cmdline_aliases.cpp:159
+#: cmdline_aliases.cpp:143
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of attached named argument for alias \"{}\" in file "
 "\"{}\" on line {}: {}"
 msgstr ""
-"행의 파일 \"{}\"에서 별칭 \"{}\"에 부착되어 명명된 인수의 알 수 없는 속성 "
+"{} 행의 파일 \"{}\"에서 별칭 \"{}\"에 부착되어 명명된 인수의 알 수 없는 속성 "
 "\"{}\": {}"
 
-#: cmdline_aliases.cpp:171
+#: cmdline_aliases.cpp:155
 #, c++-format
 msgid "Missing attribute \"id_path\" for alias \"{}\" in file \"{}\""
 msgstr "파일 \"{}\"에서 별칭 \"{}\"를 위한 누락된 속성 \"id_path\""
 
-#: cmdline_aliases.cpp:208
+#: cmdline_aliases.cpp:192
 #, c++-format
 msgid "Unsupported version \"{}\" in file \"{}\". Supported versions: {}"
 msgstr "파일 \"{}\"에서 미지원 버전 \"{}\". 지원된 버전: {}"
 
-#: cmdline_aliases.cpp:218
+#: cmdline_aliases.cpp:202
 #, c++-format
 msgid "Bad value type of attribute \"version\" in file \"{}\" on line {}: {}"
 msgstr "행의 파일 \"{}\"에서 속성 \"버전\"의 잘못된 값 유형 {}: {}"
 
-#: cmdline_aliases.cpp:224
+#: cmdline_aliases.cpp:208
 #, c++-format
 msgid "Missing attribute \"version\" in file \"{}\""
 msgstr "파일 \"{}에서 누락된 속성 \"버전\""
 
-#: cmdline_aliases.cpp:236
+#: cmdline_aliases.cpp:220
 #, c++-format
 msgid "Unknown key \"{}\" in file \"{}\" on line {}: {}"
 msgstr "행의 파일\"{}\"에서 알 수 없는 키 \"{}\" {}: {}"
 
-#: cmdline_aliases.cpp:253
+#: cmdline_aliases.cpp:237
 #, c++-format
 msgid "Empty or bad element id path in file \"{}\" on line {}: {}"
 msgstr "행의 파일 \"{}\"에서 비어 있거나 잘못된 요소 id 경로 {}: {}"
 
-#: cmdline_aliases.cpp:272
+#: cmdline_aliases.cpp:256
 #, c++-format
 msgid ""
 "Parent command \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr ""
 "상위 명령 \"{}\"를 찾을 수 없음: {}: 행의 파일 \"{}\"에서 요청됨 {}\" {}"
 
-#: cmdline_aliases.cpp:301
+#: cmdline_aliases.cpp:285
 #, c++-format
 msgid "Unknown type \"{}\" of element \"{}\" in file \"{}\" on line {}: {}"
-msgstr "행의 파일 \"{}\"에서 요소 \"{}\"의 알 수 없는 유형 {}: {}"
+msgstr "{} 행의 파일 \"{}\"에서 요소 \"{}\"의 알 수 없는 유형 {}: {}"
 
-#: cmdline_aliases.cpp:312
+#: cmdline_aliases.cpp:296
 #, c++-format
 msgid "Missing attribute \"type\" for element \"{}\" in file \"{}\""
 msgstr "파일 \"{}\"에서 요소 \"{}\"를 위한 누락된 속성 \"유형\""
 
-#: cmdline_aliases.cpp:331
+#: cmdline_aliases.cpp:315
 #, c++-format
 msgid ""
 "Named argument \"{}\" already registered. Requested in file \"{}\" on line "
@@ -101,23 +102,23 @@ msgid ""
 msgstr ""
 "명명된 인수 \"{}\"는 이미 등록되었습니다. 행의 파일 \"{}\"에서 요청됨 {}: {}"
 
-#: cmdline_aliases.cpp:347
+#: cmdline_aliases.cpp:331
 #, c++-format
 msgid ""
 "Command \"{}\" already registered. Requested in file \"{}\" on line {}: {}"
 msgstr "명령 \"{}\"는 이미 등록되었습니다. 행의 파일 \"{}\"에서 요청됨 {}: {}"
 
-#: cmdline_aliases.cpp:375
+#: cmdline_aliases.cpp:359
 #, c++-format
 msgid "Unknown attribute \"{}\" of group \"{}\" in file \"{}\" on line {}: {}"
 msgstr "행의 파일 \"{}\"에서 그룹 \"{}\"의 알 수 없는 속성 \"{}\" {}: {}"
 
-#: cmdline_aliases.cpp:387
+#: cmdline_aliases.cpp:371
 #, c++-format
 msgid "Missing attribute \"header\" for element \"{}\" in file \"{}\""
 msgstr "파일 \"{}\"에서 요소 \"{}\"를 위해 누락된 속성 \"헤더\""
 
-#: cmdline_aliases.cpp:428 cmdline_aliases.cpp:538
+#: cmdline_aliases.cpp:412 cmdline_aliases.cpp:522
 #, c++-format
 msgid ""
 "The \"short_name\" attribute of named argument \"{}\" must be one character "
@@ -126,17 +127,17 @@ msgstr ""
 "명명된 인수 \"{}\"의 \"short_name\" 속성은 행의 파일 \"{}\"에서 한 문자 길이"
 "여야 합니다 {}: {}"
 
-#: cmdline_aliases.cpp:446
+#: cmdline_aliases.cpp:430
 #, c++-format
 msgid "Source \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "원천 \"{}\"를 찾을 수 없습니다: {}: 행의 파일 \"{}\"에서 요청됨 {}: {}"
 
-#: cmdline_aliases.cpp:462 cmdline_aliases.cpp:563 cmdline_aliases.cpp:676
+#: cmdline_aliases.cpp:446 cmdline_aliases.cpp:547 cmdline_aliases.cpp:660
 #, c++-format
 msgid "Group \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr "그룹 \"{}\"를 찾을 수 없습니다: {}: 행의 파일 \"{}\"에서 요청됨 {}: {}"
 
-#: cmdline_aliases.cpp:476 cmdline_aliases.cpp:579
+#: cmdline_aliases.cpp:460 cmdline_aliases.cpp:563
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of named argument \"{}\" in file \"{}\" on line {}: "
@@ -144,12 +145,12 @@ msgid ""
 msgstr ""
 "행의 파일 \"{}\"에서 명명된 인수 \"{}\"의 알 수 없는 속성 \"{}\" {}: {}"
 
-#: cmdline_aliases.cpp:489
+#: cmdline_aliases.cpp:473
 #, c++-format
 msgid "Missing attribute \"source\" for named argument \"{}\" in file \"{}\""
 msgstr "파일 \"{}\"에서 명명된 인수 \"{}\"를 위해 누락된 속성 \"source\""
 
-#: cmdline_aliases.cpp:498 cmdline_aliases.cpp:592
+#: cmdline_aliases.cpp:482 cmdline_aliases.cpp:576
 #, c++-format
 msgid ""
 "At least one of the attributes \"long_name\" and \"short_name\" must be set "
@@ -158,7 +159,7 @@ msgstr ""
 "최소한 \"long_name\" 및 \"short_name\" 중에 하나 이상은 파일 \"{}\"에서 명명"
 "된 인수 \"{}\"를 위해 설정해야 합니다"
 
-#: cmdline_aliases.cpp:657
+#: cmdline_aliases.cpp:641
 #, c++-format
 msgid ""
 "Attached command \"{}\" not found: {}: Requested in file \"{}\" on line {}: "
@@ -166,7 +167,7 @@ msgid ""
 msgstr ""
 "부착된 명령 \"{}\"를 찾을 수 없습니다: {}: 행의 파일 \"{}\"에서 요청됨 {}: {}"
 
-#: cmdline_aliases.cpp:691
+#: cmdline_aliases.cpp:675
 #, c++-format
 msgid ""
 "Used config file version \"1.0\" for attribute \"{}\" of command \"{}\" in "
@@ -175,7 +176,7 @@ msgstr ""
 "행의 파일 \"{}\"에서 명령 \"{}\"의 속성 \"{}\"를 위해 사용된 환경 파일 버전 "
 "\"1.0\" {}: {}"
 
-#: cmdline_aliases.cpp:713
+#: cmdline_aliases.cpp:697
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of required value for alias \"{}\" in file \"{}\" "
@@ -184,7 +185,7 @@ msgstr ""
 "행의 파일 \"{}\"에서 별칭 \"{}\"를 위한 요청된 값의 알 수 없는 속성 \"{}\" "
 "{}: {}"
 
-#: cmdline_aliases.cpp:726
+#: cmdline_aliases.cpp:710
 #, c++-format
 msgid ""
 "Missing attribute \"value_help\" of required value for alias \"{}\" in file "
@@ -192,24 +193,24 @@ msgid ""
 msgstr ""
 "파일 \"{}\"에서 별칭 \"{}\"를 위해 필요한 값의 누락된 속성 \"value_help\""
 
-#: cmdline_aliases.cpp:740
+#: cmdline_aliases.cpp:724
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of command \"{}\" in file \"{}\" on line {}: {}"
 msgstr "행의 파일 \"{}\"에서 명령 \"{}\"의 알 수 없는 속성 \"{}\" {}: {}"
 
-#: cmdline_aliases.cpp:756
+#: cmdline_aliases.cpp:740
 #, c++-format
 msgid ""
 "Missing attribute \"attached_command\" for command \"{}\" in file \"{}\""
 msgstr "파일 \"{}\" 명령 \"{}\"를 위해 누락된 속성 \"attached_command\""
 
-#: cmdline_aliases.cpp:791
+#: cmdline_aliases.cpp:775
 #, c++-format
 msgid "Bad value type in file \"{}\" on line {}: {}"
 msgstr "행의 파일 \"{}\"에서 잘못된 값 유형 {}: {}"
 
-#: cmdline_aliases.cpp:804
+#: cmdline_aliases.cpp:788
 #, c++-format
 msgid "Syntax error in file \"{}\" on line {}:"
 msgstr "행 {}의 파일 \"{}\"에서 구문 오류:"
@@ -416,6 +417,30 @@ msgstr "꾸러미 데이터베이스의 문제를 점검합니다"
 msgid "Check discovered {} problem(s) in {} package(s)"
 msgstr "{} 꾸러미에서 발견된 {} 문제를 점검합니다"
 
+#: commands/clean/clean.cpp:52
+msgid "Delete all cached data from the repositories cache"
+msgstr "저장소 캐쉬에서 모든 캐쉬된 자료를 삭제합니다"
+
+#: commands/clean/clean.cpp:53
+msgid "Delete packages from the repositories cache"
+msgstr "저장소 캐쉬에서 꾸러미를 삭제합니다"
+
+#: commands/clean/clean.cpp:55
+msgid "Delete the metadata and dbcache from the repositories cache"
+msgstr "저장소 캐쉬에서 메타자료 및 디비캐쉬를 삭제합니다"
+
+#: commands/clean/clean.cpp:57
+msgid "Delete dbcache from the repositories cache"
+msgstr "저장소 캐쉬에서 디비캐쉬를 삭제합니다"
+
+#: commands/clean/clean.cpp:58
+msgid "Mark the repositories cache as expired"
+msgstr "저장소 캐쉬를 만료된 것으로 표시합니다"
+
+#: commands/clean/clean.cpp:76
+msgid "Remove or expire cached data"
+msgstr "캐시된 자료를 제거하거나 만료합니다"
+
 #: commands/clean/clean.cpp:91
 #, c++-format
 msgid "List of cache types to clean up. Supported types: {0}"
@@ -426,20 +451,50 @@ msgstr "정리하려는 캐쉬 유형의 목록. 지원된 유형: {0}"
 msgid "Unknown cache type \"{0}\". Supported types: {1}"
 msgstr "알 수 없는 캐쉬 유형 \"{0}\". 지원된 유형: {1}"
 
-#: commands/clean/clean.cpp:166
+#. Note for translators: This is a shell completion for "dnf5 clean" command.
+#: commands/clean/clean.cpp:123
+#, c++-format
+msgid "{:15} ({})"
+msgstr "{:15} ({})"
+
+#: commands/clean/clean.cpp:167
 #, c++-format
 msgid "Failed to cleanup repository cache in path \"{0}\": {1}"
 msgstr "경로에서 저장소 캐쉬를 정리하는 데 실패함 \"{0}\": {1}"
 
-#: commands/clean/clean.cpp:176
+#: commands/clean/clean.cpp:177
 #, c++-format
 msgid "Cache directory \"{}\" does not exist. Nothing to clean."
 msgstr "캐쉬 디렉토리 \"{}\"가 존재하지 않습니다. 정리 할 게 없습니다."
 
-#: commands/clean/clean.cpp:181
+#: commands/clean/clean.cpp:182
 #, c++-format
 msgid "Cannot iterate cache directory \"{}\": {}"
 msgstr "캐쉬 디렉토리를 반복 할 수 없습니다 \"{}\": {}"
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:189
+#, c++-format
+msgid "{} file"
+msgid_plural "{} files"
+msgstr[0] "{} 파일"
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:193
+#, c++-format
+msgid "{} directory"
+msgid_plural "{} directories"
+msgstr[0] "{} 디렉토리"
+
+#. Note for translators: The first two arguments are "{} files" and
+#. "{} directories" translated above. The third and forth arguments are
+#. a number and a unit of information amount (e.g. "0 B").
+#. The fifth argument is a counter of the errors.
+#: commands/clean/clean.cpp:200
+#, c++-format
+msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
+msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
+msgstr[0] "제거됨 {}, {} (합계 {:.0f} {:s}). {} 오류가 발생했습니다."
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -505,27 +560,31 @@ msgstr "환경 및 그룹의 재설치는 지원되지 않습니다."
 msgid "Downgrade software"
 msgstr "소프트웨어 하향설치"
 
-#: commands/download/download.cpp:123
+#: commands/download/download.cpp:132
 msgid "When running with --url, prints URLs from all available mirrors"
 msgstr ""
 "--url 과 함께 사용하여 실행하면, 모든 사용 가능한 미러에서 URL을 출력합니다"
 
-#: commands/download/download.cpp:139
+#: commands/download/download.cpp:148
 #, c++-format
 msgid "Invalid urlprotocol option: {}"
 msgstr "잘못된 urlprotocol 옵션: {}"
 
-#: commands/download/download.cpp:166 main.cpp:831
+#: commands/download/download.cpp:175 main.cpp:831
 #, c++-format
 msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr "미지원 구조 \"{0}\". {1}에서 하나를 골라주세요"
 
+#: commands/download/download.cpp:214
+msgid "Option \"--together\" should be used with \"--resolve\""
+msgstr "옵션 \"--together\" 부분은 \"--resolve\"와 함께 사용 될 수 있습니다"
+
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
-#: commands/download/download.cpp:207
+#: commands/download/download.cpp:221
 msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgstr "옵션 \"--alldeps\"은 \"--resolve\"와 함께 사용 될 수 있습니다"
 
-#: commands/download/download.cpp:261
+#: commands/download/download.cpp:275
 #, c++-format
 msgid ""
 "No package \"{}\" available; You might want to use --skip-unavailable option."

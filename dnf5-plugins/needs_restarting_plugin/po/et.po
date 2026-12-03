@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-09-10 18:18+0000\n"
 "Last-Translator: Priit Jõerüüt "
 "<jrtkbfdr@users.noreply.translate.fedoraproject.org>\n"
@@ -20,12 +20,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.9.1\n"
 
-#: needs_restarting.cpp:384
+#: needs_restarting.cpp:385
 #, c++-format
 msgid "Couldn't connect to D-Bus: {}"
 msgstr "Ühendamine D-Busiga ei õnnestu: {}"
 
-#: needs_restarting.cpp:495
+#: needs_restarting.cpp:496
 msgid ""
 "Warning: The following services should not be restarted but require a reboot:"
 msgstr ""

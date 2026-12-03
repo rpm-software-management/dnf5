@@ -5,13 +5,14 @@
 # Jim Spentzos <jimspentzos2000@gmail.com>, 2026.
 # Efstathios Iosifidis <eiosifidis@yandex.com>, 2026.
 # Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2026.
+# Lefteris T <lefteris592@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
-"PO-Revision-Date: 2026-11-03 09:54+0000\n"
-"Last-Translator: Efstathios Iosifidis <eiosifidis@yandex.com>\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"PO-Revision-Date: 2026-11-17 11:08+0000\n"
+"Last-Translator: Lefteris T <lefteris592@gmail.com>\n"
 "Language-Team: Greek <https://translate.fedoraproject.org/projects/dnf5/dnf5/"
 "el/>\n"
 "Language: el\n"
@@ -19,13 +20,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.11.2\n"
 
-#: cmdline_aliases.cpp:84 context.cpp:222 main.cpp:1617
+#: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
+#: main.cpp:1617
 msgid ", "
 msgstr ", "
 
-#: cmdline_aliases.cpp:145
+#: cmdline_aliases.cpp:129
 #, c++-format
 msgid ""
 "Attached named argument \"{}\" not found: {}: Requested in file \"{}\" on "
@@ -34,7 +36,7 @@ msgstr ""
 "Το συνημμένο ονομαστικό όρισμα \"{}\" δεν βρέθηκε: {}: Ζητήθηκε στο αρχείο "
 "\"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:159
+#: cmdline_aliases.cpp:143
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of attached named argument for alias \"{}\" in file "
@@ -43,43 +45,43 @@ msgstr ""
 "Άγνωστο γνώρισμα \"{}\" του συνημμένου ονομαστικού ορίσματος για το "
 "ψευδώνυμο \"{}\" στο αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:171
+#: cmdline_aliases.cpp:155
 #, c++-format
 msgid "Missing attribute \"id_path\" for alias \"{}\" in file \"{}\""
 msgstr ""
 "Λείπει το γνώρισμα \"id_path\" για το ψευδώνυμο \"{}\" στο αρχείο \"{}\""
 
-#: cmdline_aliases.cpp:208
+#: cmdline_aliases.cpp:192
 #, c++-format
 msgid "Unsupported version \"{}\" in file \"{}\". Supported versions: {}"
 msgstr ""
 "Μη υποστηριζόμενη έκδοση \"{}\" στο αρχείο \"{}\". Υποστηριζόμενες εκδόσεις: "
 "{}"
 
-#: cmdline_aliases.cpp:218
+#: cmdline_aliases.cpp:202
 #, c++-format
 msgid "Bad value type of attribute \"version\" in file \"{}\" on line {}: {}"
 msgstr ""
 "Εσφαλμένος τύπος τιμής του γνωρίσματος \"version\" στο αρχείο \"{}\" στη "
 "γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:224
+#: cmdline_aliases.cpp:208
 #, c++-format
 msgid "Missing attribute \"version\" in file \"{}\""
 msgstr "Λείπει το γνώρισμα \"version\" στο αρχείο \"{}\""
 
-#: cmdline_aliases.cpp:236
+#: cmdline_aliases.cpp:220
 #, c++-format
 msgid "Unknown key \"{}\" in file \"{}\" on line {}: {}"
 msgstr "Άγνωστο κλειδί \"{}\" στο αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:253
+#: cmdline_aliases.cpp:237
 #, c++-format
 msgid "Empty or bad element id path in file \"{}\" on line {}: {}"
 msgstr ""
 "Κενή ή εσφαλμένη διαδρομή id στοιχείου στο αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:272
+#: cmdline_aliases.cpp:256
 #, c++-format
 msgid ""
 "Parent command \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
@@ -87,19 +89,19 @@ msgstr ""
 "Η γονική εντολή \"{}\" δεν βρέθηκε: {}: Ζητήθηκε στο αρχείο \"{}\" στη "
 "γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:301
+#: cmdline_aliases.cpp:285
 #, c++-format
 msgid "Unknown type \"{}\" of element \"{}\" in file \"{}\" on line {}: {}"
 msgstr ""
 "Άγνωστος τύπος \"{}\" του στοιχείου \"{}\" στο αρχείο \"{}\" στη γραμμή {}: "
 "{}"
 
-#: cmdline_aliases.cpp:312
+#: cmdline_aliases.cpp:296
 #, c++-format
 msgid "Missing attribute \"type\" for element \"{}\" in file \"{}\""
 msgstr "Λείπει το γνώρισμα \"type\" για το στοιχείο \"{}\" στο αρχείο \"{}\""
 
-#: cmdline_aliases.cpp:331
+#: cmdline_aliases.cpp:315
 #, c++-format
 msgid ""
 "Named argument \"{}\" already registered. Requested in file \"{}\" on line "
@@ -108,7 +110,7 @@ msgstr ""
 "Το ονομαστικό όρισμα \"{}\" είναι ήδη καταχωρισμένο. Ζητήθηκε στο αρχείο \"{}"
 "\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:347
+#: cmdline_aliases.cpp:331
 #, c++-format
 msgid ""
 "Command \"{}\" already registered. Requested in file \"{}\" on line {}: {}"
@@ -116,18 +118,18 @@ msgstr ""
 "Η εντολή \"{}\" είναι ήδη καταχωρισμένη. Ζητήθηκε στο αρχείο \"{}\" στη "
 "γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:375
+#: cmdline_aliases.cpp:359
 #, c++-format
 msgid "Unknown attribute \"{}\" of group \"{}\" in file \"{}\" on line {}: {}"
 msgstr ""
 "Άγνωστο γνώρισμα \"{}\" της ομάδας \"{}\" στο αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:387
+#: cmdline_aliases.cpp:371
 #, c++-format
 msgid "Missing attribute \"header\" for element \"{}\" in file \"{}\""
 msgstr "Λείπει το γνώρισμα \"header\" για το στοιχείο \"{}\" στο αρχείο \"{}\""
 
-#: cmdline_aliases.cpp:428 cmdline_aliases.cpp:538
+#: cmdline_aliases.cpp:412 cmdline_aliases.cpp:522
 #, c++-format
 msgid ""
 "The \"short_name\" attribute of named argument \"{}\" must be one character "
@@ -136,19 +138,19 @@ msgstr ""
 "Το γνώρισμα \"short_name\" του ονομαστικού ορίσματος \"{}\" πρέπει να "
 "αποτελείται από έναν χαρακτήρα στο αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:446
+#: cmdline_aliases.cpp:430
 #, c++-format
 msgid "Source \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr ""
 "Η πηγή \"{}\" δεν βρέθηκε: {}: Ζητήθηκε στο αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:462 cmdline_aliases.cpp:563 cmdline_aliases.cpp:676
+#: cmdline_aliases.cpp:446 cmdline_aliases.cpp:547 cmdline_aliases.cpp:660
 #, c++-format
 msgid "Group \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
 msgstr ""
 "Η ομάδα \"{}\" δεν βρέθηκε: {}: Ζητήθηκε στο αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:476 cmdline_aliases.cpp:579
+#: cmdline_aliases.cpp:460 cmdline_aliases.cpp:563
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of named argument \"{}\" in file \"{}\" on line {}: "
@@ -157,14 +159,14 @@ msgstr ""
 "Άγνωστο γνώρισμα \"{}\" του ονομαστικού ορίσματος \"{}\" στο αρχείο \"{}\" "
 "στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:489
+#: cmdline_aliases.cpp:473
 #, c++-format
 msgid "Missing attribute \"source\" for named argument \"{}\" in file \"{}\""
 msgstr ""
 "Λείπει το γνώρισμα \"source\" για το ονομαστικό όρισμα \"{}\" στο αρχείο \"{}"
 "\""
 
-#: cmdline_aliases.cpp:498 cmdline_aliases.cpp:592
+#: cmdline_aliases.cpp:482 cmdline_aliases.cpp:576
 #, c++-format
 msgid ""
 "At least one of the attributes \"long_name\" and \"short_name\" must be set "
@@ -173,7 +175,7 @@ msgstr ""
 "Τουλάχιστον ένα από τα γνωρίσματα \"long_name\" και \"short_name\" πρέπει να "
 "οριστεί για το ονομαστικό όρισμα \"{}\" στο αρχείο \"{}\""
 
-#: cmdline_aliases.cpp:657
+#: cmdline_aliases.cpp:641
 #, c++-format
 msgid ""
 "Attached command \"{}\" not found: {}: Requested in file \"{}\" on line {}: "
@@ -182,7 +184,7 @@ msgstr ""
 "Η συνημμένη εντολή \"{}\" δεν βρέθηκε: {}: Ζητήθηκε στο αρχείο \"{}\" στη "
 "γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:691
+#: cmdline_aliases.cpp:675
 #, c++-format
 msgid ""
 "Used config file version \"1.0\" for attribute \"{}\" of command \"{}\" in "
@@ -191,7 +193,7 @@ msgstr ""
 "Χρησιμοποιήθηκε η έκδοση αρχείου ρυθμίσεων \"1.0\" για το γνώρισμα \"{}\" "
 "της εντολής \"{}\" στο αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:713
+#: cmdline_aliases.cpp:697
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of required value for alias \"{}\" in file \"{}\" "
@@ -200,7 +202,7 @@ msgstr ""
 "Άγνωστο γνώρισμα \"{}\" της απαιτούμενης τιμής για το ψευδώνυμο \"{}\" στο "
 "αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:726
+#: cmdline_aliases.cpp:710
 #, c++-format
 msgid ""
 "Missing attribute \"value_help\" of required value for alias \"{}\" in file "
@@ -209,7 +211,7 @@ msgstr ""
 "Λείπει το γνώρισμα \"value_help\" της απαιτούμενης τιμής για το ψευδώνυμο "
 "\"{}\" στο αρχείο \"{}\""
 
-#: cmdline_aliases.cpp:740
+#: cmdline_aliases.cpp:724
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of command \"{}\" in file \"{}\" on line {}: {}"
@@ -217,7 +219,7 @@ msgstr ""
 "Άγνωστο γνώρισμα \"{}\" της εντολής \"{}\" στο αρχείο \"{}\" στη γραμμή {}: "
 "{}"
 
-#: cmdline_aliases.cpp:756
+#: cmdline_aliases.cpp:740
 #, c++-format
 msgid ""
 "Missing attribute \"attached_command\" for command \"{}\" in file \"{}\""
@@ -225,12 +227,12 @@ msgstr ""
 "Λείπει το γνώρισμα \"attached_command\" για την εντολή \"{}\" στο αρχείο \"{}"
 "\""
 
-#: cmdline_aliases.cpp:791
+#: cmdline_aliases.cpp:775
 #, c++-format
 msgid "Bad value type in file \"{}\" on line {}: {}"
 msgstr "Εσφαλμένος τύπος τιμής στο αρχείο \"{}\" στη γραμμή {}: {}"
 
-#: cmdline_aliases.cpp:804
+#: cmdline_aliases.cpp:788
 #, c++-format
 msgid "Syntax error in file \"{}\" on line {}:"
 msgstr "Συντακτικό σφάλμα στο αρχείο \"{}\" στη γραμμή {}:"
@@ -454,6 +456,32 @@ msgstr "Έλεγχος για προβλήματα στη βάση δεδομέ�
 msgid "Check discovered {} problem(s) in {} package(s)"
 msgstr "Ο έλεγχος ανακάλυψε {} πρόβλημα(τα) σε {} πακέτο(α)"
 
+#: commands/clean/clean.cpp:52
+msgid "Delete all cached data from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:53
+#, fuzzy
+#| msgid "List packages recently added into the repositories."
+msgid "Delete packages from the repositories cache"
+msgstr "Προβολή πακέτων που προστέθηκαν πρόσφατα στα αποθετήρια."
+
+#: commands/clean/clean.cpp:55
+msgid "Delete the metadata and dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:57
+msgid "Delete dbcache from the repositories cache"
+msgstr ""
+
+#: commands/clean/clean.cpp:58
+msgid "Mark the repositories cache as expired"
+msgstr ""
+
+#: commands/clean/clean.cpp:76
+msgid "Remove or expire cached data"
+msgstr ""
+
 #: commands/clean/clean.cpp:91
 #, c++-format
 msgid "List of cache types to clean up. Supported types: {0}"
@@ -466,23 +494,56 @@ msgstr ""
 msgid "Unknown cache type \"{0}\". Supported types: {1}"
 msgstr "Άγνωστος τύπος προσωρινής μνήμης \"{0}\". Υποστηριζόμενοι τύποι: {1}"
 
-#: commands/clean/clean.cpp:166
+#. Note for translators: This is a shell completion for "dnf5 clean" command.
+#: commands/clean/clean.cpp:123
+#, c++-format
+msgid "{:15} ({})"
+msgstr ""
+
+#: commands/clean/clean.cpp:167
 #, c++-format
 msgid "Failed to cleanup repository cache in path \"{0}\": {1}"
 msgstr ""
 "Αποτυχία καθαρισμού προσωρινής μνήμης αποθετηρίου στη διαδρομή \"{0}\": {1}"
 
-#: commands/clean/clean.cpp:176
+#: commands/clean/clean.cpp:177
 #, c++-format
 msgid "Cache directory \"{}\" does not exist. Nothing to clean."
 msgstr ""
 "Ο κατάλογος προσωρινής μνήμης \"{}\" δεν υπάρχει. Τίποτα προς καθαρισμό."
 
-#: commands/clean/clean.cpp:181
+#: commands/clean/clean.cpp:182
 #, c++-format
 msgid "Cannot iterate cache directory \"{}\": {}"
 msgstr ""
 "Αδυναμία επανάληψης (iterate) στον κατάλογο προσωρινής μνήμης \"{}\": {}"
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:189
+#, c++-format
+msgid "{} file"
+msgid_plural "{} files"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Note for translators: The argument is a counter.
+#: commands/clean/clean.cpp:193
+#, c++-format
+msgid "{} directory"
+msgid_plural "{} directories"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Note for translators: The first two arguments are "{} files" and
+#. "{} directories" translated above. The third and forth arguments are
+#. a number and a unit of information amount (e.g. "0 B").
+#. The fifth argument is a counter of the errors.
+#: commands/clean/clean.cpp:200
+#, c++-format
+msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
+msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
+msgstr[0] ""
+msgstr[1] ""
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -553,30 +614,37 @@ msgstr "Η επανεγκατάσταση περιβαλλόντων και ομ
 msgid "Downgrade software"
 msgstr "Υποβάθμιση λογισμικού"
 
-#: commands/download/download.cpp:123
+#: commands/download/download.cpp:132
 msgid "When running with --url, prints URLs from all available mirrors"
 msgstr ""
 "Κατά την εκτέλεση με --url, εκτυπώνει τα URL από όλα τα διαθέσιμα είδωλα "
 "(mirrors)"
 
-#: commands/download/download.cpp:139
+#: commands/download/download.cpp:148
 #, c++-format
 msgid "Invalid urlprotocol option: {}"
 msgstr "Μη έγκυρη επιλογή urlprotocol: {}"
 
-#: commands/download/download.cpp:166 main.cpp:831
+#: commands/download/download.cpp:175 main.cpp:831
 #, c++-format
 msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr ""
 "Μη υποστηριζόμενη αρχιτεκτονική \"{0}\". Παρακαλώ επιλέξτε μία από τις {1}"
 
+#: commands/download/download.cpp:214
+#, fuzzy
+#| msgid "Option \"--alldeps\" should be used with \"--resolve\""
+msgid "Option \"--together\" should be used with \"--resolve\""
+msgstr ""
+"Η επιλογή \"--alldeps\" θα πρέπει να χρησιμοποιείται με την \"--resolve\""
+
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
-#: commands/download/download.cpp:207
+#: commands/download/download.cpp:221
 msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgstr ""
 "Η επιλογή \"--alldeps\" θα πρέπει να χρησιμοποιείται με την \"--resolve\""
 
-#: commands/download/download.cpp:261
+#: commands/download/download.cpp:275
 #, c++-format
 msgid ""
 "No package \"{}\" available; You might want to use --skip-unavailable option."
@@ -1431,7 +1499,7 @@ msgstr "Εισαγωγή κλειδιού OpenPGP 0x{}:\n"
 #: context.cpp:147 context.cpp:172
 #, c++-format
 msgid " UserID     : \"{}\"\n"
-msgstr " Αναγνωριστικό χρήστη     : «{}»\n"
+msgstr " UserID     : \"{}\"\n"
 
 #: context.cpp:150
 #, c++-format
@@ -1454,7 +1522,7 @@ msgstr "Το ακόλουθο κλειδί OpenPGP (0x{}) πρόκειται ν�
 #: context.cpp:170
 #, c++-format
 msgid " Reason     : {}\n"
-msgstr " Λόγος     : {}\n"
+msgstr " Αιτία     : {}\n"
 
 #: context.cpp:174
 #, c++-format
@@ -1481,7 +1549,7 @@ msgstr ""
 
 #: context.cpp:181
 msgid "The system will now proceed with removing the key."
-msgstr "Το σύστημα θα προχωρήσει τώρα στην αφαίρεση του κλειδιού."
+msgstr "Το σύστημα θα προβεί, τώρα, σε αφαίρεση του κλειδιού."
 
 #: context.cpp:187
 #, c++-format

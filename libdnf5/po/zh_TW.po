@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 09:05+0000\n"
+"POT-Creation-Date: 2026-11-30 09:49+0000\n"
 "PO-Revision-Date: 2026-11-03 09:49+0000\n"
 "Last-Translator: Skyter Lin <linskyter@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://translate.fedoraproject.org/"
@@ -45,13 +45,13 @@ msgstr "剖析處理事項資訊時發生錯誤：{}"
 msgid "Invalid option value: enabled={}"
 msgstr "無效的選項值：enabled={}"
 
-#: base/goal.cpp:492
+#: base/goal.cpp:491
 #, c++-format
 msgid "Unsupported argument for REMOVE action: {}"
 msgstr "REMOVE 動作已不支援的引數：{}"
 
 #. TODO(lukash) throw a proper exception
-#: base/goal.cpp:1743
+#: base/goal.cpp:1742
 #, c++-format
 msgid "Incorrect configuration value for multilib_policy: {}"
 msgstr "multilib_policy 的組態設定值不正確：{}"
@@ -753,38 +753,38 @@ msgstr "無法從根目錄「{}」載入系統軟體庫：{}"
 msgid "Invalid tsflag: {}"
 msgstr "無效的 tsflag：{}"
 
-#: base/transaction.cpp:1611
+#: base/transaction.cpp:1617
 #, c++-format
 msgid "Public key \"{}\" is already present, not importing."
 msgstr "公開金鑰「{}」已存在，不再匯入。"
 
-#: base/transaction.cpp:1634
+#: base/transaction.cpp:1640
 #, c++-format
 msgid "An error occurred importing key \"{}\": {}"
 msgstr "匯入金鑰「{}」時發生錯誤：{}"
 
-#: base/transaction.cpp:1668
+#: base/transaction.cpp:1674
 #, c++-format
 msgid "OpenPGP check for package \"{}\" ({}) from repo \"{}\" has failed: "
 msgstr "OpenPGP 檢查失敗：軟體包「{}」（{}）來自軟體庫「{}」： "
 
-#: base/transaction.cpp:1696
+#: base/transaction.cpp:1702
 msgid "Import of the key didn't help, wrong key?"
 msgstr "匯入金鑰無效，可能是金鑰錯誤？"
 
-#: base/transaction.cpp:1715
+#: base/transaction.cpp:1721
 msgctxt "It is a joining character for repositories IDs"
 msgid ", "
 msgstr "， "
 
-#: base/transaction.cpp:1718
+#: base/transaction.cpp:1724
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repository: {1}"
 msgid_plural ""
 "Warning: skipped OpenPGP checks for {0} packages from repository: {1}"
 msgstr[0] "警告：已略過軟體庫 {1} 的 {0} 個軟體包的 OpenPGP 檢查"
 
-#: base/transaction.cpp:1721
+#: base/transaction.cpp:1727
 #, c++-format
 msgid "Warning: skipped OpenPGP checks for {0} package from repositories: {1}"
 msgid_plural ""
@@ -1034,8 +1034,8 @@ msgstr "無法為模組 '{}' 啟用多個流道"
 #. DNF_ERROR_REMOVAL_OF_PROTECTED_PKG);
 #. }
 #. TODO(lukash) replace with a proper and descriptive exception
-#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:374
-#: rpm/solv/goal_private.cpp:796
+#: module/module_goal_private.cpp:83 rpm/solv/goal_private.cpp:389
+#: rpm/solv/goal_private.cpp:811
 msgid "no solution possible"
 msgstr "沒有可行的解決方案"
 
@@ -1168,7 +1168,7 @@ msgstr "軟體庫「{}」未設定來源（baseurl、mirrorlist 或 metalink）�
 msgid "Repository \"{}\" has unsupported type \"{}\", skipping."
 msgstr "軟體庫「{}」有不支援的「{}」類型，跳過。"
 
-#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:370
+#: repo/repo.cpp:222 repo/repo.cpp:242 repo/repo_sack.cpp:374
 #, c++-format
 msgid "Failed to download metadata ({}: \"{}\") for repository \"{}\": {}"
 msgstr "下載軟體庫「{}」的中繼資料失敗（{}：「{}」）：{}"
@@ -1271,14 +1271,14 @@ msgstr "無法列出 OpenPGP 金鑰：{}"
 msgid "Failed to import OpenPGP keys: {}"
 msgstr "無法匯入 OpenPGP 金鑰：{}"
 
-#: repo/repo_sack.cpp:159
+#: repo/repo_sack.cpp:160
 #, c++-format
 msgid ""
 "Failed to create repo \"{}\": Id is present more than once in the "
 "configuration"
 msgstr "無法建立軟體庫「{}」：Id 在設定中出現多次"
 
-#: repo/repo_sack.cpp:637
+#: repo/repo_sack.cpp:641
 #, c++-format
 msgid "Cache-only enabled but no cache for repository \"{}\""
 msgstr "已啟用僅快取模式，但軟體庫「{}」沒有快取"
@@ -1345,6 +1345,10 @@ msgid ""
 "An error occurred when parsing the temporary files memory file at '{}': {}"
 msgstr "剖析暫存檔記憶檔案「{}」時發生錯誤：{}"
 
+#: rpm/arch.cpp:50
+msgid "Failed to execute uname()"
+msgstr "無法執行 uname()"
+
 #: rpm/checksum.cpp:98
 msgid "Unknown checksum type"
 msgstr "未知的檢查碼類型"
@@ -1387,7 +1391,7 @@ msgstr "此軟體包未簽章。"
 msgid "Problem occurred when opening the package."
 msgstr "開啟軟體包時發生錯誤。"
 
-#: rpm/rpm_signature.cpp:64 system/state.cpp:792
+#: rpm/rpm_signature.cpp:64 system/state.cpp:793
 #, c++-format
 msgid "Failed to set rpm transaction rootDir \"{}\"."
 msgstr "無法設定 rpm 處理事項根目錄「{}」。"
@@ -1495,7 +1499,7 @@ msgstr "無法安裝軟體包「{}」"
 msgid "Error parsing versionlock file \"{}\": {}"
 msgstr "剖析處理事項資訊時發生錯誤：{}"
 
-#: rpm/versionlock_config.cpp:297 system/state.cpp:614
+#: rpm/versionlock_config.cpp:297 system/state.cpp:615
 #, c++-format
 msgid "{}"
 msgstr "{}"
@@ -1790,39 +1794,39 @@ msgstr "軟體包篩選器不支援「eq」方向。請使用「in」或「out�
 msgid "{func}(): Policy index {idx} is out of range"
 msgstr "{func}()：原則索引 {idx} 超出範圍"
 
-#: system/state.cpp:291 system/state.cpp:300
+#: system/state.cpp:292 system/state.cpp:301
 #, c++-format
 msgid "Invalid TOML version \"{}\", \"MAJOR.MINOR\" expected"
 msgstr "無效的 TOML 版本「{}」，預期為「MAJOR.MINOR」"
 
-#: system/state.cpp:308
+#: system/state.cpp:309
 #, c++-format
 msgid "{} state for \"{}\" not found."
 msgstr "找不到「{}」的「{}」狀態。"
 
-#: system/state.cpp:312
+#: system/state.cpp:313
 #, c++-format
 msgid "Loading system state TOML file {} failed (see dnf5-system-state(7)): {}"
 msgstr "載入系統狀態 TOML 檔案「{}」失敗（請參閱 dnf5-system-state(7)）：{}"
 
-#: system/state.cpp:649
+#: system/state.cpp:650
 #, c++-format
 msgid "Unsupported TOML version \"{}\", maximum supported version is \"{}\""
 msgstr "不支援的 TOML 版本「{}」，最高支援版本為「{}」"
 
-#: system/state.cpp:798
+#: system/state.cpp:799
 #, fuzzy, c++-format
 #| msgid "Error %i opening rpm database"
 msgid "Error {} opening rpm database"
 msgstr "開啟 rpm 資料庫錯誤 %i"
 
-#: system/state.cpp:802
+#: system/state.cpp:803
 #, fuzzy
 #| msgid "Failed to restore database \"{}\""
 msgid "Failed to get rpm database"
 msgstr "無法還原資料庫「{}」"
 
-#: system/state.cpp:808
+#: system/state.cpp:809
 #, fuzzy
 #| msgid "Cannot init rpm database iterator"
 msgid "Failed to initialize database index iterator"
@@ -2423,13 +2427,9 @@ msgstr "子行程 I/O 期間 poll 失敗"
 msgid "unexpected child process status after waitpid"
 msgstr "waitpid 後取得非預期的子行程狀態"
 
-#: utils/system.cpp:34
+#: utils/system.cpp:33
 msgid "failed to read rpm config files"
 msgstr "讀取 rpm 設定檔失敗"
-
-#: utils/system.cpp:52
-msgid "Failed to execute uname()"
-msgstr "無法執行 uname()"
 
 #~ msgid "failed to save xml document for comps"
 #~ msgstr "儲存 comps xml 文件失敗"
