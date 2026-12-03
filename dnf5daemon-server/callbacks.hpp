@@ -28,6 +28,7 @@
 #include <libdnf5/sdbus_compat.hpp>
 #include <sdbus-c++/sdbus-c++.h>
 
+#include <atomic>
 #include <chrono>
 #include <string>
 
@@ -46,7 +47,7 @@ public:
     virtual ~DbusCallback() = default;
 
 protected:
-    static std::chrono::time_point<std::chrono::steady_clock> prev_print_time;
+    static std::atomic<std::chrono::steady_clock::time_point> prev_print_time;
     Session & session;
     sdbus::IObject * dbus_object;
 
@@ -54,10 +55,10 @@ protected:
         const SDBUS_INTERFACE_NAME_TYPE & interface, const SDBUS_SIGNAL_NAME_TYPE & signal_name);
     static bool is_time_to_print() {
         auto now = std::chrono::steady_clock::now();
-        auto delta = now - prev_print_time;
+        auto delta = now - prev_print_time.load(std::memory_order_relaxed);
         auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(delta).count();
         if (ms > 400) {
-            prev_print_time = now;
+            prev_print_time.store(now, std::memory_order_relaxed);
             return true;
         }
         return false;
