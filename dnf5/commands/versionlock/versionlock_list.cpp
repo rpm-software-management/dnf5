@@ -19,6 +19,8 @@
 
 #include "versionlock_list.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+
 #include <iostream>
 
 namespace dnf5 {
@@ -27,7 +29,7 @@ using namespace libdnf5::cli;
 
 void VersionlockListCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("List the current versionlock configuration");
+    cmd.set_description(_("List the current versionlock configuration"));
 }
 
 void VersionlockListCommand::run() {

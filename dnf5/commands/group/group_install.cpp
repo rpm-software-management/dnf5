@@ -23,6 +23,7 @@
 #include <libdnf5/comps/group/group.hpp>
 #include <libdnf5/comps/group/query.hpp>
 #include <libdnf5/conf/const.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <iostream>
 
@@ -32,7 +33,7 @@ using namespace libdnf5::cli;
 
 void GroupInstallCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Install comp environments or groups, including their packages");
+    cmd.set_description(_("Install comp environments or groups, including their packages"));
 
     with_optional = std::make_unique<GroupWithOptionalOption>(*this);
     no_packages = std::make_unique<GroupNoPackagesOption>(*this);

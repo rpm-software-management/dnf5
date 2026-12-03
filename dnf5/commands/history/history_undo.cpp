@@ -23,6 +23,7 @@
 #include "commands/history/transaction_id.hpp"
 #include "dnf5/shared_options.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 namespace dnf5 {
@@ -30,7 +31,7 @@ namespace dnf5 {
 using namespace libdnf5::cli;
 
 void HistoryUndoCommand::set_argument_parser() {
-    get_argument_parser_command()->set_description("Revert all actions from the specified transaction");
+    get_argument_parser_command()->set_description(_("Revert all actions from the specified transaction"));
     transaction_specs = std::make_unique<TransactionSpecArguments>(*this, 1);
     auto & ctx = get_context();
     transaction_specs->get_arg()->set_complete_hook_func(create_history_id_autocomplete(ctx));

@@ -425,3 +425,96 @@ msgstr ""
 #, c++-format
 msgid "Cannot remove variable file \"{}\": {}"
 msgstr ""
+
+#: addrepo.cpp:99
+msgid ""
+"Add repositories from the specified configuration file or define a new "
+"repository using user options"
+msgstr ""
+
+#: addrepo.cpp:101
+msgid ""
+"Add repositories from the specified configuration file or define a new "
+"repository using user options."
+msgstr ""
+
+#: addrepo.cpp:105
+msgid "Download repository configuration file, test it and put it in reposdir"
+msgstr ""
+
+#: addrepo.cpp:128
+msgid "Set id for newly created repository"
+msgstr ""
+
+#: addrepo.cpp:139
+msgid "Set option in newly created repository"
+msgstr ""
+
+#: addrepo.cpp:179
+msgid ""
+"Allow adding or replacing a repository in the existing configuration file"
+msgstr ""
+
+#: addrepo.cpp:189 addvendorpolicy.cpp:107
+msgid "Allow creation of missing directories"
+msgstr ""
+
+#: addrepo.cpp:199
+msgid "Allow overwriting of existing repository configuration file"
+msgstr ""
+
+#: addrepo.cpp:210
+msgid ""
+"Set the name of the configuration file of the added repository. The "
+"\".repo\" extension is added if it is missing."
+msgstr ""
+
+#: config-manager.cpp:48
+msgid ""
+"Manage main and repositories configuration, variables and add new "
+"repositories."
+msgstr ""
+
+#: config-manager.cpp:53
+msgid "Commands:"
+msgstr ""
+
+#: repos.cpp:24
+msgid "List of repos to be adjusted."
+msgstr ""
+
+#: repos.cpp:36 setopt.cpp:123 setvar.cpp:82
+msgid "Allow to create missing directories"
+msgstr ""
+
+#: setopt.cpp:40
+msgid "Set configuration and repositories options"
+msgstr ""
+
+#: setopt.cpp:44
+msgid "List of options with values. Format: \"[REPO_ID.]option=value\""
+msgstr ""
+
+#: setvar.cpp:38
+msgid "Set variables"
+msgstr ""
+
+#: setvar.cpp:42
+msgid "List of variables with values. Format: \"variable=value\""
+msgstr ""
+
+#: unsetopt.cpp:60
+msgid "Unset/remove configuration and repositories options"
+msgstr ""
+
+#: unsetopt.cpp:64
+msgid "List of options to unset"
+msgstr ""
+
+#: unsetvar.cpp:38
+msgid "Unset/remove variables"
+msgstr ""
+
+#: unsetvar.cpp:42
+msgid "List of variables to unset"
+msgstr ""

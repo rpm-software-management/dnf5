@@ -683,7 +683,7 @@ void OfflineExecuteCommand::run() {
 void OfflineCleanCommand::set_argument_parser() {
     OfflineSubcommand::set_argument_parser();
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Remove any stored offline transaction and delete cached package files.");
+    cmd.set_description(_("Remove any stored offline transaction and delete cached package files."));
 }
 
 void OfflineCleanCommand::run() {

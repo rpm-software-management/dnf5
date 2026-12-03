@@ -21,6 +21,7 @@
 #include <libdnf5-cli/output/status.hpp>
 #include <libdnf5/comps/group/query.hpp>
 #include <libdnf5/conf/const.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 namespace dnf5 {
 
@@ -33,7 +34,7 @@ void StatusCommand::set_parent_command() {
 
 void StatusCommand::set_argument_parser() {
     get_argument_parser_command()->set_description(
-        "Display summary statistics about installed and available packages, groups and repositories");
+        _("Display summary statistics about installed and available packages, groups and repositories"));
 }
 
 void StatusCommand::configure() {

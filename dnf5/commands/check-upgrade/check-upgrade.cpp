@@ -24,6 +24,7 @@
 #include <libdnf5-cli/output/package_list_sections.hpp>
 #include <libdnf5/conf/const.hpp>
 #include <libdnf5/rpm/package_query.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 #include <iostream>
@@ -62,14 +63,14 @@ void CheckUpgradeCommand::set_argument_parser() {
         parser.add_init_value(std::unique_ptr<libdnf5::OptionBool>(new libdnf5::OptionBool(false))));
     auto changelogs_opt = parser.add_new_named_arg("changelogs");
     changelogs_opt->set_long_name("changelogs");
-    changelogs_opt->set_description("Show changelogs before update.");
+    changelogs_opt->set_description(_("Show changelogs before update."));
     changelogs_opt->set_const_value("true");
     changelogs_opt->link_value(changelogs);
     cmd.register_named_arg(changelogs_opt);
 
     auto keys =
         parser.add_new_positional_arg("package-spec-N>", ArgumentParser::PositionalArg::UNLIMITED, nullptr, nullptr);
-    keys->set_description("List of package-spec-N to check for upgrades");
+    keys->set_description(_("List of package-spec-N to check for upgrades"));
     keys->set_parse_hook_func(
         [this]([[maybe_unused]] ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {

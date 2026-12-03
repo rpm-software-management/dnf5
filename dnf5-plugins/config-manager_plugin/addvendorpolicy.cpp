@@ -8,6 +8,7 @@
 #include <fmt/format.h>
 #include <libdnf5/base/vendor_change_manager.hpp>
 #include <libdnf5/repo/file_downloader.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/fs/temp.hpp>
 
 namespace dnf5 {
@@ -103,7 +104,7 @@ void ConfigManagerAddVendorPolicyCommand::set_argument_parser() {
 
     auto create_missing_dirs_opt = parser.add_new_named_arg("create-missing-dir");
     create_missing_dirs_opt->set_long_name("create-missing-dir");
-    create_missing_dirs_opt->set_description("Allow creation of missing directories");
+    create_missing_dirs_opt->set_description(_("Allow creation of missing directories"));
     create_missing_dirs_opt->set_has_value(false);
     create_missing_dirs_opt->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char *) {
         create_missing_dirs = true;

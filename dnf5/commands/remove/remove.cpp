@@ -24,6 +24,7 @@
 #include <libdnf5/conf/option_number.hpp>
 #include <libdnf5/rpm/package_query.hpp>
 #include <libdnf5/rpm/package_sack.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark.h>
 #include <libdnf5/utils/format.hpp>
 
@@ -51,7 +52,7 @@ void RemoveCommand::set_argument_parser() {
 
     auto noautoremove = parser.add_new_named_arg("no-autoremove");
     noautoremove->set_long_name("no-autoremove");
-    noautoremove->set_description("Disable removal of dependencies that are no longer used");
+    noautoremove->set_description(_("Disable removal of dependencies that are no longer used"));
     noautoremove->set_const_value("false");
     noautoremove->link_value(&ctx.get_base().get_config().get_clean_requirements_on_remove_option());
     cmd.register_named_arg(noautoremove);
@@ -60,7 +61,7 @@ void RemoveCommand::set_argument_parser() {
         parser.add_init_value(std::unique_ptr<libdnf5::OptionBool>(new libdnf5::OptionBool(false))));
     auto oldinstallonly_opt = parser.add_new_named_arg("oldinstallonly");
     oldinstallonly_opt->set_long_name("oldinstallonly");
-    oldinstallonly_opt->set_description("Remove old installonly packages");
+    oldinstallonly_opt->set_description(_("Remove old installonly packages"));
     oldinstallonly_opt->set_const_value("true");
     oldinstallonly_opt->link_value(oldinstallonly);
     cmd.register_named_arg(oldinstallonly_opt);
@@ -69,7 +70,7 @@ void RemoveCommand::set_argument_parser() {
         parser.add_init_value(std::unique_ptr<libdnf5::OptionBool>(new libdnf5::OptionBool(false))));
     auto duplicates_opt = parser.add_new_named_arg("duplicates");
     duplicates_opt->set_long_name("duplicates");
-    duplicates_opt->set_description("Remove older versions of duplicate packages and reinstall the newest version");
+    duplicates_opt->set_description(_("Remove older versions of duplicate packages and reinstall the newest version"));
     duplicates_opt->set_const_value("true");
     duplicates_opt->link_value(duplicates);
     cmd.register_named_arg(duplicates_opt);
@@ -83,14 +84,14 @@ void RemoveCommand::set_argument_parser() {
     limit_opt->set_has_value(true);
     limit_opt->set_arg_value_help("LIMIT");
     limit_opt->set_description(
-        "Limit the number of installonly package versions to keep (must be >=1, used with --oldinstallonly)");
+        _("Limit the number of installonly package versions to keep (must be >=1, used with --oldinstallonly)"));
     limit_opt->link_value(oldinstallonly_limit);
     cmd.register_named_arg(limit_opt);
 
     limit_opt->add_conflict_argument(*duplicates_opt);
 
     auto keys = parser.add_new_positional_arg("specs", ArgumentParser::PositionalArg::UNLIMITED, nullptr, nullptr);
-    keys->set_description("List of <package-spec-NF>|@<group-spec>|@<environment-spec> to remove");
+    keys->set_description(_("List of <package-spec-NF>|@<group-spec>|@<environment-spec> to remove"));
     keys->set_parse_hook_func(
         [this]([[maybe_unused]] ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {

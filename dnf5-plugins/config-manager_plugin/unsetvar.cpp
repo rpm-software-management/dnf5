@@ -21,6 +21,7 @@
 
 #include "shared.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 #include <filesystem>
@@ -34,11 +35,11 @@ void ConfigManagerUnsetVarCommand::set_argument_parser() {
     auto & parser = ctx.get_argument_parser();
 
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Unset/remove variables");
+    cmd.set_description(_("Unset/remove variables"));
 
     auto vars =
         parser.add_new_positional_arg("variables", cli::ArgumentParser::PositionalArg::AT_LEAST_ONE, nullptr, nullptr);
-    vars->set_description("List of variables to unset");
+    vars->set_description(_("List of variables to unset"));
     vars->set_parse_hook_func(
         [this]([[maybe_unused]] cli::ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {

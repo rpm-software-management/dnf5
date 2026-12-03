@@ -48,7 +48,7 @@ void DistroSyncCommand::set_argument_parser() {
     cmd.set_description(_("Upgrade or downgrade installed software to the latest available versions"));
 
     auto specs_arg = pkg_specs_argument(parser, libdnf5::cli::ArgumentParser::PositionalArg::UNLIMITED, pkg_specs);
-    specs_arg->set_description("Patterns");
+    specs_arg->set_description(_("Patterns"));
     cmd.register_positional_arg(specs_arg);
 
     auto offline_arg = create_offline_option(parser, &offline_option);

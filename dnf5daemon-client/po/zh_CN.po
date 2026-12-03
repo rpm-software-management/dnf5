@@ -199,3 +199,201 @@ msgstr "{}：错误的参数值格式：键名的结尾字符不能是\".\"：{}
 #: main.cpp:272 main.cpp:322
 msgid ". Add \"--help\" for more information about the arguments."
 msgstr "。添加 \"--help\" 参数来获取更多参数信息。"
+
+#: commands/advisory/advisory.cpp:42 commands/group/group.cpp:47 main.cpp:196
+msgid "Query Commands:"
+msgstr "查询命令："
+
+#: commands/clean/clean.cpp:50
+msgid "Remove or expire cached data"
+msgstr "删除缓存数据或将其标记为过期"
+
+#: commands/clean/clean.cpp:58
+msgid "Cache type to clean up"
+msgstr "要清理的缓存类型"
+
+#: commands/distro-sync/distro-sync.cpp:51
+msgid "Patterns"
+msgstr "匹配模式"
+
+#: commands/downgrade/downgrade.cpp:48
+msgid "downgrade packages on the system"
+msgstr "降级系统中的软件包"
+
+#: commands/downgrade/downgrade.cpp:51
+msgid "List of packages to downgrade"
+msgstr "要降级的软件包列表"
+
+#: commands/group/group_list.cpp:44
+msgid "search for packages matching keyword"
+msgstr "搜索与关键字匹配的软件包"
+
+#: commands/group/group_list.cpp:58 commands/repoquery/repoquery.cpp:93
+msgid "List of keys to match"
+msgstr "要匹配的关键字列表"
+
+#: commands/install/install.cpp:48
+msgid "install packages on the system"
+msgstr "在系统上安装软件包"
+
+#: commands/install/install.cpp:52
+msgid "Whether broken packages can be skipped to resolve transaction problems."
+msgstr "允许跳过存在依赖问题的软件包，以解决事务中的问题。"
+
+#: commands/install/install.cpp:60
+msgid "Whether unavailable packages can be skipped."
+msgstr "允许跳过不可用的软件包。"
+
+#: commands/install/install.cpp:70
+msgid "List of packages to install"
+msgstr "要安装的软件包列表"
+
+#: commands/reinstall/reinstall.cpp:48
+msgid "reinstall packages on the system"
+msgstr "重新安装系统中的软件包"
+
+#: commands/reinstall/reinstall.cpp:51
+msgid "List of packages to reinstall"
+msgstr "要重新安装的软件包列表"
+
+#: commands/remove/remove.cpp:49
+msgid "remove packages on the system"
+msgstr "移除系统中的软件包"
+
+#: commands/remove/remove.cpp:52
+msgid "List of packages to remove"
+msgstr "要移除的软件包列表"
+
+#: commands/repo/repo.cpp:42
+msgid "Configuration Commands:"
+msgstr "配置命令："
+
+#: commands/repo/repo_enable_disable.cpp:40
+msgid "List of repos to be disabled"
+msgstr "要禁用的仓库列表"
+
+#: commands/repo/repo_enable_disable.cpp:40
+msgid "List of repos to be enabled"
+msgstr "要启用的仓库列表"
+
+#: commands/repo/repo_enable_disable.cpp:41
+msgid "disable given repositories"
+msgstr "禁用指定的仓库"
+
+#: commands/repo/repo_enable_disable.cpp:41
+msgid "enable given repositories"
+msgstr "启用指定的仓库"
+
+#: commands/repolist/repolist.cpp:55
+msgid "show all repos"
+msgstr "显示所有仓库"
+
+#: commands/repolist/repolist.cpp:61
+msgid "show enabled repos (default)"
+msgstr "显示已启用的仓库（默认）"
+
+#: commands/repolist/repolist.cpp:67
+msgid "show disabled repos"
+msgstr "显示已禁用的仓库"
+
+#: commands/repolist/repolist.cpp:77
+msgid "List of repos to show"
+msgstr "要显示的仓库列表"
+
+#: commands/repolist/repolist.cpp:83
+msgid "display the configured software repositories"
+msgstr "显示已配置的软件仓库"
+
+#: commands/repoquery/repoquery.cpp:71
+msgid "display available packages (default)"
+msgstr "显示可用的软件包（默认）"
+
+#: commands/repoquery/repoquery.cpp:77
+msgid "display installed packages"
+msgstr "显示已安装的软件包"
+
+#: commands/repoquery/repoquery.cpp:83
+msgid "show detailed information about the packages"
+msgstr "显示软件包的详细信息"
+
+#: commands/shared_options.cpp:66
+msgid "Store the transaction to be performed offline"
+msgstr "保存事务以供离线执行"
+
+#: commands/system-upgrade/system-upgrade.cpp:48
+msgid "prepare system for upgrade to a new release"
+msgstr "准备将系统升级到新的发行版本"
+
+#: commands/system-upgrade/system-upgrade.cpp:53
+msgid ""
+"Do not install packages from the new release if they are older than what is "
+"currently installed"
+msgstr "若新发行版本中的软件包比当前安装的版本旧，则跳过该软件包"
+
+#: commands/upgrade/upgrade.cpp:48
+msgid "upgrade packages on the system"
+msgstr "升级系统中的软件包"
+
+#: commands/upgrade/upgrade.cpp:51
+msgid "List of packages to upgrade"
+msgstr "要升级的软件包列表"
+
+#: main.cpp:71
+msgid "Utility for packages maintaining"
+msgstr "软件包管理工具"
+
+#: main.cpp:72
+msgid "Dnf5daemon-client is a program for maintaining packages."
+msgstr "dnf5daemon-client 是用于管理软件包的程序。"
+
+#: main.cpp:73
+msgid "Global options:"
+msgstr "全局选项："
+
+#: main.cpp:78
+msgid "Print help"
+msgstr "显示帮助"
+
+#: main.cpp:85
+msgid "increase output verbosity"
+msgstr "增加输出的详细程度"
+
+#: main.cpp:93
+msgid "automatically answer yes for all questions"
+msgstr "自动对所有问题回答“是”"
+
+#: main.cpp:100
+msgid "automatically answer no for all questions"
+msgstr "自动对所有问题回答“否”"
+
+#: main.cpp:107
+msgid "installed package can be removed to resolve the transaction"
+msgstr "允许移除已安装的软件包以解决事务中的依赖问题"
+
+#: main.cpp:116
+msgid "set install root"
+msgstr "设置安装根目录"
+
+#: main.cpp:130
+msgid "override the $releasever variable value"
+msgstr "覆盖 $releasever 变量的值"
+
+#: main.cpp:137
+msgid "override the $releasever_major variable value"
+msgstr "覆盖 $releasever_major 变量的值"
+
+#: main.cpp:144
+msgid "override the $releasever_minor variable value"
+msgstr "覆盖 $releasever_minor 变量的值"
+
+#: main.cpp:152
+msgid "set arbitrary config and repo options"
+msgstr "设置任意主配置和仓库选项"
+
+#: main.cpp:189
+msgid "Software Management Commands:"
+msgstr "软件管理命令："
+
+#: main.cpp:203
+msgid "Subcommands:"
+msgstr "子命令："

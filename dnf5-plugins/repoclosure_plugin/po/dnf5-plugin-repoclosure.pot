@@ -36,3 +36,19 @@ msgid ""
 "Error: Repoclosure ended with unresolved dependencies ({}) across {} "
 "packages."
 msgstr ""
+
+#: repoclosure.cpp:53
+msgid "List of package specs to check closure for"
+msgstr ""
+
+#: repoclosure.cpp:66
+msgid "Specify repo ids to check"
+msgstr ""
+
+#: repoclosure.cpp:83
+msgid "Only check packages of specified architectures."
+msgstr ""
+
+#: repoclosure.cpp:99
+msgid "Only consider the latest version of a package from each repo."
+msgstr ""

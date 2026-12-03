@@ -126,3 +126,7 @@ msgstr ""
 #, c++-format
 msgid "[{}] dnf5-automatic: {}"
 msgstr ""
+
+#: automatic.cpp:228
+msgid "Download and install updates automatically"
+msgstr ""

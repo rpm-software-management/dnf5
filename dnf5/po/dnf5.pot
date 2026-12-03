@@ -2196,3 +2196,552 @@ msgstr ""
 #: shared_options.cpp:248
 msgid "\"--from_vendor\" already defined with different value"
 msgstr ""
+
+#: commands/check-upgrade/check-upgrade.cpp:66
+msgid "Show changelogs before update."
+msgstr ""
+
+#: commands/check-upgrade/check-upgrade.cpp:73
+msgid "List of package-spec-N to check for upgrades"
+msgstr ""
+
+#: commands/check/check.cpp:249
+msgid ""
+"Checks the local packagedb and produces information on any problems it "
+"finds.\n"
+"The set of checks performed can be specified with options."
+msgstr ""
+
+#: commands/check/check.cpp:253
+msgid "Show missing dependencies and conflicts"
+msgstr ""
+
+#: commands/check/check.cpp:254
+msgid "Show duplicated packages"
+msgstr ""
+
+#: commands/check/check.cpp:255
+msgid "Show obsoleted packages"
+msgstr ""
+
+#: commands/debuginfo-install/debuginfo-install.cpp:58
+msgid ""
+"List of package-spec-NPFB to install the associated debuginfo packages for"
+msgstr ""
+
+#: commands/distro-sync/distro-sync.cpp:50
+msgid "List of package-spec-NPFB specifying which packages will be synced"
+msgstr ""
+
+#: commands/downgrade/downgrade.cpp:45
+msgid "List of packages to downgrade"
+msgstr ""
+
+#: commands/download/download.cpp:53
+msgid "Download software to the current directory"
+msgstr ""
+
+#: commands/download/download.cpp:61
+msgid "List of package-spec-NPFB to download"
+msgstr ""
+
+#: commands/download/download.cpp:90
+msgid "Resolve and download needed dependencies"
+msgstr ""
+
+#: commands/download/download.cpp:97
+msgid ""
+"When running with --resolve, download all dependencies (do not exclude "
+"already installed ones)"
+msgstr ""
+
+#: commands/download/download.cpp:103
+msgid "When running with --resolve, resolve all specified packages together"
+msgstr ""
+
+#: commands/download/download.cpp:109
+msgid "Download the src.rpm instead"
+msgstr ""
+
+#: commands/download/download.cpp:115
+msgid "Download the -debuginfo package instead"
+msgstr ""
+
+#: commands/download/download.cpp:121
+msgid "Download the -debugsource package instead"
+msgstr ""
+
+#: commands/download/download.cpp:127
+msgid "Print a URL where the rpms can be downloaded instead of downloading"
+msgstr ""
+
+#: commands/download/download.cpp:141
+msgid "When running with --url, limit to specific protocols"
+msgstr ""
+
+#: commands/download/download.cpp:158
+msgid "Limit to packages of given architectures."
+msgstr ""
+
+#: commands/environment/environment_info.cpp:39
+msgid "Print details about comps environments"
+msgstr ""
+
+#: commands/environment/environment_list.cpp:37
+msgid "List comps environments"
+msgstr ""
+
+#: commands/group/group.cpp:41
+msgid "Manage comps groups"
+msgstr ""
+
+#: commands/group/group_install.cpp:36
+msgid "Install comp environments or groups, including their packages"
+msgstr ""
+
+#: commands/group/group_list.cpp:40
+msgid "List comps groups"
+msgstr ""
+
+#: commands/group/group_remove.cpp:34
+msgid "Remove comp environments or groups, including their packages"
+msgstr ""
+
+#: commands/group/group_upgrade.cpp:36
+msgid "Upgrade comp environments or groups, including their packages"
+msgstr ""
+
+#: commands/history/history_info.cpp:35
+msgid "Print details about transactions"
+msgstr ""
+
+#: commands/history/history_list.cpp:34
+msgid "List transactions"
+msgstr ""
+
+#: commands/history/history_redo.cpp:33
+msgid "Repeat all actions from the specified transaction"
+msgstr ""
+
+#: commands/history/history_rollback.cpp:35
+msgid "Undo all transactions performed after the specified transaction"
+msgstr ""
+
+#: commands/history/history_store.cpp:36
+msgid "[experimental] Store transaction to a file"
+msgstr ""
+
+#: commands/history/history_store.cpp:45
+msgid ""
+"Path to a directory for storing the transaction, default is \"./transaction\""
+msgstr ""
+
+#: commands/history/history_undo.cpp:34
+msgid "Revert all actions from the specified transaction"
+msgstr ""
+
+#: commands/install/install.cpp:45
+msgid ""
+"List of <package-spec-NPFB>|@<group-spec>|@<environment-spec> to install"
+msgstr ""
+
+#: commands/leaves/leaves.cpp:43
+msgid ""
+"The `leaves` command is used to list all leaf packages.\n"
+"\n"
+"Leaf packages are installed packages that are not required as a dependency\n"
+"of another installed package. However, two or more installed packages might\n"
+"depend on each other in a dependency cycle. Packages in such cycles that\n"
+"are not required by any other installed package are also leaf.\n"
+"Packages in such cycles form a group of leaf packages.\n"
+"\n"
+"Packages in the output list are sorted by group and the first package\n"
+"in the group is preceded by a '-' character."
+msgstr ""
+
+#: commands/makecache/makecache.cpp:39
+msgid "Generate the metadata cache"
+msgstr ""
+
+#: commands/mark/mark.cpp:63
+msgid "Mark package as user-installed"
+msgstr ""
+
+#: commands/mark/mark.cpp:71
+msgid "List of package-spec-NPFB to mark"
+msgstr ""
+
+#: commands/mark/mark.cpp:96
+msgid "Mark package as installed by a group"
+msgstr ""
+
+#: commands/mark/mark.cpp:99
+msgid "Id of group the packages belong to"
+msgstr ""
+
+#: commands/mark/mark.cpp:117
+msgid "List of package specs"
+msgstr ""
+
+#: commands/mark/mark.hpp:68
+msgid "Mark package as a dependency"
+msgstr ""
+
+#: commands/mark/mark.hpp:79
+msgid "Mark package as a weak dependency"
+msgstr ""
+
+#: commands/module/module.cpp:62
+msgid "Stream Management Commands:"
+msgstr ""
+
+#: commands/module/module_disable.cpp:35
+msgid "Disable modules including all their streams."
+msgstr ""
+
+#: commands/module/module_disable.cpp:38
+msgid "List of module specs to disable"
+msgstr ""
+
+#: commands/module/module_enable.cpp:34
+msgid "Enable module streams and make their packages available."
+msgstr ""
+
+#: commands/module/module_enable.cpp:37
+msgid "List of module specs to enable"
+msgstr ""
+
+#: commands/module/module_install.cpp:28
+msgid "Install module profiles, including their packages."
+msgstr ""
+
+#: commands/module/module_list.cpp:35
+msgid "List module streams"
+msgstr ""
+
+#: commands/module/module_provides.cpp:28
+msgid "Print module and module profile the specified packages come from."
+msgstr ""
+
+#: commands/module/module_remove.cpp:28
+msgid "Remove installed module profiles including their packages."
+msgstr ""
+
+#: commands/module/module_repoquery.cpp:30
+msgid "List packages that belong to specified modules."
+msgstr ""
+
+#: commands/module/module_reset.cpp:35
+msgid "Reset module state so it's no longer enabled or disabled."
+msgstr ""
+
+#: commands/module/module_reset.cpp:38
+msgid "List of module specs to reset"
+msgstr ""
+
+#: commands/module/module_switch_to.cpp:29
+msgid ""
+"Enable different module streams, upgrade their profiles and distro-sync "
+"packages."
+msgstr ""
+
+#: commands/offline/offline.cpp:686
+msgid "Remove any stored offline transaction and delete cached package files."
+msgstr ""
+
+#: commands/provides/provides.cpp:54
+msgid "List of package-spec-PFB to query"
+msgstr ""
+
+#: commands/reinstall/reinstall.cpp:45
+msgid "List of packages to reinstall"
+msgstr ""
+
+#: commands/remove/remove.cpp:55
+msgid "Disable removal of dependencies that are no longer used"
+msgstr ""
+
+#: commands/remove/remove.cpp:64
+msgid "Remove old installonly packages"
+msgstr ""
+
+#: commands/remove/remove.cpp:73
+msgid ""
+"Remove older versions of duplicate packages and reinstall the newest version"
+msgstr ""
+
+#: commands/remove/remove.cpp:87
+msgid ""
+"Limit the number of installonly package versions to keep (must be >=1, used "
+"with --oldinstallonly)"
+msgstr ""
+
+#: commands/remove/remove.cpp:94
+msgid "List of <package-spec-NF>|@<group-spec>|@<environment-spec> to remove"
+msgstr ""
+
+#: commands/replay/replay.cpp:45
+msgid ""
+"Path to a directory with stored transaction. Only a single path with one "
+"transaction is supported."
+msgstr ""
+
+#: commands/repo/repo_info.hpp:37
+msgid "Print details about repositories"
+msgstr ""
+
+#: commands/repo/repo_list.cpp:36
+msgid "List repositories"
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:89
+msgid "Formatting:"
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:103
+msgid "List of package-spec-NIF to match"
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:126
+msgid "Query available packages (default)."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:135
+msgid "Query installed packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:151
+msgid ""
+"Limit to groups of installed packages not required by other installed "
+"packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:162
+msgid ""
+"Limit to packages that are not installed as dependencies or weak "
+"dependencies."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:173
+msgid ""
+"Limit to installed duplicate packages (i.e. more package versions for  the  "
+"same  name and architecture). Installonly packages are excluded from this "
+"set."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:182
+msgid ""
+"Limit to unneeded installed packages (i.e. packages that were installed as "
+"dependencies but are no longer needed)."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:188
+msgid "Limit to installed installonly packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:197
+msgid ""
+"Limit to installed packages that are not present in any available repository."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:205
+msgid ""
+"Limit to available packages that provide an upgrade for some already "
+"installed package."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:224
+msgid ""
+"Limit to N latest packages for a given name.arch (or all except N latest if "
+"N is negative)."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:234
+msgid ""
+"Limit to packages that require, enhance, recommend, suggest or supplement "
+"any of <capabilities>."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:243
+msgid "Limit to packages that conflict with any of <capabilities>."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:252
+msgid ""
+"Limit to packages that enhance any of <capabilities>. Use --whatdepends if "
+"you want to list all depending packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:262
+msgid "Limit to packages that obsolete any of <capabilities>."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:271
+msgid "Limit to packages that provide any of <capabilities>."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:280
+msgid ""
+"Limit to packages that recommend any of <capabilities>. Use --whatdepends if "
+"you want to list all depending packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:290
+msgid ""
+"Limit to packages that require any of <capabilities>. Use --whatdepends if "
+"you want to list all depending packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:300
+msgid ""
+"Limit to packages that supplement any of <capabilities>. Use --whatdepends "
+"if you want to list all depending packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:310
+msgid ""
+"Limit to packages that suggest any of <capabilities>. Use --whatdepends if "
+"you want to list all depending packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:318
+msgid "Limit to packages of these architectures."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:321
+msgid "Limit to packages that own these files."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:327
+msgid ""
+"Limit to packages that require <capability> specified by --whatrequires. "
+"This option is stackable with --whatrequires or --whatdepends only."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:332
+msgid "Limit to only recently changed packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:340
+msgid ""
+"After filtering is finished use packages' corresponding source RPMs for "
+"output (enables source repositories)."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:345
+msgid "Include packages of inactive module streams."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:370
+#, c++-format
+msgid ""
+"After filtering is finished get selected attribute of packages and output "
+"packages that provide it. Supports: {}"
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:383
+msgid ""
+"Used with --whatrequires or --providers-of=requires options to query the "
+"packages recursively."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:393
+msgid "Show detailed information about the packages."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:404
+msgid "Display available tags for --queryformat."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:416
+msgid "Display format for packages. Default is \"%{full_nevra}\"."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:425
+msgid "Display package changelogs."
+msgstr ""
+
+#: commands/repoquery/repoquery.cpp:439
+#, c++-format
+msgid "Like --queryformat=\"{}\" but deduplicated and sorted."
+msgstr ""
+
+#: commands/search/search.cpp:58
+msgid "Limit the search to the Name field."
+msgstr ""
+
+#: commands/search/search.cpp:61
+msgid "Limit the search to the Summary field."
+msgstr ""
+
+#: commands/status/status.cpp:37
+msgid ""
+"Display summary statistics about installed and available packages, groups "
+"and repositories"
+msgstr ""
+
+#: commands/swap/swap.cpp:46
+msgid "The package-spec-NPFB that will be removed"
+msgstr ""
+
+#: commands/swap/swap.cpp:59
+msgid "The package-spec-NPFB that will be installed"
+msgstr ""
+
+#: commands/upgrade/upgrade.cpp:58
+msgid ""
+"List of [<package-spec-NPFB>|@<group-spec>|@<environment-spec>] to upgrade"
+msgstr ""
+
+#: commands/upgrade/upgrade.cpp:79
+#, c++-format
+msgid "{} Automatically sets the --downloadonly option."
+msgstr ""
+
+#: commands/versionlock/versionlock.cpp:45
+msgid "Versionlock Commands:"
+msgstr ""
+
+#: commands/versionlock/versionlock_list.cpp:32
+msgid "List the current versionlock configuration"
+msgstr ""
+
+#: shared_options.cpp:63
+msgid "Solver Options:"
+msgstr ""
+
+#: shared_options.cpp:70
+msgid "Allow downgrade of dependencies for resolve of requested operation"
+msgstr ""
+
+#: shared_options.cpp:77
+msgid "Disable downgrade of dependencies for resolve of requested operation"
+msgstr ""
+
+#: shared_options.cpp:90
+msgid ""
+"Set directory used for downloading packages to. Default location is to the "
+"current working directory."
+msgstr ""
+
+#: shared_options.cpp:101
+msgid "Only download packages for a transaction"
+msgstr ""
+
+#: shared_options.cpp:112
+msgid "Store the transaction to be performed offline"
+msgstr ""
+
+#: shared_options.cpp:131
+msgid ""
+"Store the current transaction in a directory at the specified path instead "
+"of running it."
+msgstr ""
+
+#: shared_options.cpp:147
+msgid "Set up a transient overlay on /usr that will be discarded on reboot."
+msgstr ""
+
+#: shared_options.cpp:158
+msgid "Request json output format"
+msgstr ""

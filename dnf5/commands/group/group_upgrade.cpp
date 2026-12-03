@@ -23,6 +23,7 @@
 #include <libdnf5/comps/group/group.hpp>
 #include <libdnf5/comps/group/query.hpp>
 #include <libdnf5/conf/const.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <iostream>
 
@@ -32,7 +33,7 @@ using namespace libdnf5::cli;
 
 void GroupUpgradeCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Upgrade comp environments or groups, including their packages");
+    cmd.set_description(_("Upgrade comp environments or groups, including their packages"));
 
     group_specs = std::make_unique<CompsSpecArguments>(*this, ArgumentParser::PositionalArg::AT_LEAST_ONE);
 

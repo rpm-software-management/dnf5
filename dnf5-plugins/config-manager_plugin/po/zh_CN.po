@@ -113,37 +113,37 @@ msgstr "ID为 \"{}\" 的软件仓库已配置在此文件中：{}"
 msgid "Cannot read repositories from directory \"{}\": {}"
 msgstr "无法在 \"{}\" 目录中读取软件仓库：{}"
 
-#: addvendorpolicy.cpp:23
+#: addvendorpolicy.cpp:24
 msgid "Add a vendor change policy from a TOML file or compact format string"
-msgstr ""
+msgstr "通过 TOML 文件或简写格式的字符串添加供应商变更策略"
 
-#: addvendorpolicy.cpp:29
+#: addvendorpolicy.cpp:30
 msgid "Policy base filename (without .conf extension)"
-msgstr ""
+msgstr "策略文件的基本名称（不含 .conf 扩展名）"
 
-#: addvendorpolicy.cpp:40
+#: addvendorpolicy.cpp:41
 msgid "URL or local path to the source TOML policy file"
-msgstr ""
+msgstr "源 TOML 策略文件的 URL 或本地路径"
 
-#: addvendorpolicy.cpp:52
+#: addvendorpolicy.cpp:53
 msgid "Vendor change policy in compact format"
-msgstr ""
+msgstr "以简写格式指定的供应商变更策略"
 
-#: addvendorpolicy.cpp:64
+#: addvendorpolicy.cpp:65
 msgid "Allow masking a distribution policy"
-msgstr ""
+msgstr "允许屏蔽发行版提供的策略"
 
-#: addvendorpolicy.cpp:73
+#: addvendorpolicy.cpp:74
 msgid "Allow replacing an existing policy file"
-msgstr ""
+msgstr "允许替换现有的策略文件"
 
-#: addvendorpolicy.cpp:82
+#: addvendorpolicy.cpp:83
 msgid "Require that the new policy masks a distribution policy"
-msgstr ""
+msgstr "要求新策略屏蔽发行版提供的策略"
 
-#: addvendorpolicy.cpp:94
+#: addvendorpolicy.cpp:95
 msgid "Require that the new policy replaces an existing system policy file"
-msgstr ""
+msgstr "要求新策略替换现有的系统策略文件"
 
 #: addvendorpolicy.cpp:123
 msgid "Option \"{option}\" with nonempty value is required"
@@ -209,15 +209,15 @@ msgstr "管理配置"
 
 #: listvendorpolicies.cpp:27
 msgid "List vendor change policy files"
-msgstr ""
+msgstr "列出供应商变更策略文件"
 
 #: listvendorpolicies.cpp:33 removevendorpolicy.cpp:29
 msgid "Policy base filename pattern (supports globs)"
-msgstr ""
+msgstr "策略文件基本名称的匹配模式（支持通配符）"
 
 #: listvendorpolicies.cpp:42
 msgid "Show detailed information about the policies"
-msgstr ""
+msgstr "显示策略的详细信息"
 
 #: listvendorpolicies.cpp:61 removevendorpolicy.cpp:49
 msgid "No vendor policy files found"
@@ -272,7 +272,7 @@ msgstr ""
 
 #: removevendorpolicy.cpp:23
 msgid "Remove vendor change policy files"
-msgstr ""
+msgstr "移除供应商变更策略文件"
 
 #: removevendorpolicy.cpp:74
 msgid "Removed vendor policy file: {path}"
@@ -298,11 +298,11 @@ msgstr "没有符合的软件仓库可供修改：{}"
 
 #: repos.hpp:42
 msgid "Enables repositories"
-msgstr ""
+msgstr "启用仓库"
 
 #: repos.hpp:50
 msgid "Disables repositories"
-msgstr ""
+msgstr "禁用仓库"
 
 #: setopt.cpp:61 unsetopt.cpp:73
 #, c++-format
@@ -438,3 +438,96 @@ msgstr ""
 #, c++-format
 msgid "Cannot remove variable file \"{}\": {}"
 msgstr ""
+
+#: addrepo.cpp:99
+msgid ""
+"Add repositories from the specified configuration file or define a new "
+"repository using user options"
+msgstr "从指定的配置文件添加仓库，或使用给定选项定义新仓库"
+
+#: addrepo.cpp:101
+msgid ""
+"Add repositories from the specified configuration file or define a new "
+"repository using user options."
+msgstr "从指定的配置文件添加仓库，或使用给定选项定义新仓库。"
+
+#: addrepo.cpp:105
+msgid "Download repository configuration file, test it and put it in reposdir"
+msgstr "下载并验证仓库配置文件，然后将其放入 reposdir"
+
+#: addrepo.cpp:128
+msgid "Set id for newly created repository"
+msgstr "设置新建仓库的 ID"
+
+#: addrepo.cpp:139
+msgid "Set option in newly created repository"
+msgstr "设置新建仓库的选项"
+
+#: addrepo.cpp:179
+msgid ""
+"Allow adding or replacing a repository in the existing configuration file"
+msgstr "允许在现有配置文件中添加或替换仓库"
+
+#: addrepo.cpp:189 addvendorpolicy.cpp:107
+msgid "Allow creation of missing directories"
+msgstr "允许创建缺失的目录"
+
+#: addrepo.cpp:199
+msgid "Allow overwriting of existing repository configuration file"
+msgstr "允许覆盖现有仓库配置文件"
+
+#: addrepo.cpp:210
+msgid ""
+"Set the name of the configuration file of the added repository. The "
+"\".repo\" extension is added if it is missing."
+msgstr "设置新增仓库的配置文件名。文件名没有“.repo”扩展名时将自动添加。"
+
+#: config-manager.cpp:48
+msgid ""
+"Manage main and repositories configuration, variables and add new "
+"repositories."
+msgstr "管理主配置、仓库配置和变量，并添加新仓库。"
+
+#: config-manager.cpp:53
+msgid "Commands:"
+msgstr "命令："
+
+#: repos.cpp:24
+msgid "List of repos to be adjusted."
+msgstr "要调整的仓库列表。"
+
+#: repos.cpp:36 setopt.cpp:123 setvar.cpp:82
+msgid "Allow to create missing directories"
+msgstr "允许创建缺失的目录"
+
+#: setopt.cpp:40
+msgid "Set configuration and repositories options"
+msgstr "设置主配置和仓库选项"
+
+#: setopt.cpp:44
+msgid "List of options with values. Format: \"[REPO_ID.]option=value\""
+msgstr "带值的选项列表，格式为“[REPO_ID.]option=value”"
+
+#: setvar.cpp:38
+msgid "Set variables"
+msgstr "设置变量"
+
+#: setvar.cpp:42
+msgid "List of variables with values. Format: \"variable=value\""
+msgstr "带值的变量列表，格式为“variable=value”"
+
+#: unsetopt.cpp:60
+msgid "Unset/remove configuration and repositories options"
+msgstr "取消设置主配置和仓库选项"
+
+#: unsetopt.cpp:64
+msgid "List of options to unset"
+msgstr "要取消设置的选项列表"
+
+#: unsetvar.cpp:38
+msgid "Unset/remove variables"
+msgstr "取消设置变量"
+
+#: unsetvar.cpp:42
+msgid "List of variables to unset"
+msgstr "要取消设置的变量列表"

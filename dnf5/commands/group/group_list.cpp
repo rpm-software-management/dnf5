@@ -37,7 +37,7 @@ using namespace libdnf5::cli;
 
 void GroupListCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("List comps groups");
+    cmd.set_description(_("List comps groups"));
 
     available = std::make_unique<GroupAvailableOption>(*this);
     installed = std::make_unique<GroupInstalledOption>(*this);
