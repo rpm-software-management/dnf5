@@ -328,6 +328,12 @@ void BuildDepCommand::run() {
     bool parse_ok = true;
 
     if (spec_file_paths.size() > 0) {
+        const auto & arch = get_context().get_base().get_vars()->get("arch");
+        const bool forcearch = arch.priority == libdnf5::Vars::Priority::COMMANDLINE;
+        if (forcearch) {
+            // RPM evaluates %ifarch against _target_cpu. Apply explicit --define options on top.
+            rpmPushMacro(nullptr, "_target_cpu", nullptr, arch.value.c_str(), RMIL_CMDLINE);
+        }
         for (const auto & macro : rpm_macros) {
             rpmPushMacro(nullptr, macro.first.c_str(), nullptr, macro.second.c_str(), -1);
         }
@@ -338,6 +344,9 @@ void BuildDepCommand::run() {
 
         for (const auto & macro : rpm_macros) {
             rpmPopMacro(nullptr, macro.first.c_str());
+        }
+        if (forcearch) {
+            rpmPopMacro(nullptr, "_target_cpu");
         }
     } else {
         if (srpm_file_paths.size() > 0 && rpm_macros.size() > 0) {
