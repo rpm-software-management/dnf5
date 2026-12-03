@@ -22,6 +22,7 @@
 
 #include "session.hpp"
 #include "threads_manager.hpp"
+#include "utils.hpp"
 
 #include <sdbus-c++/sdbus-c++.h>
 
@@ -47,9 +48,8 @@ private:
     std::mutex active_mutex;
     bool active = true;
 
-    std::mutex sessions_mutex;
-    // map {sender_address: {session_id: Session object}}
-    std::map<std::string, std::map<std::string, std::unique_ptr<Session>>> sessions;
+    // map {sender_address: {session_id: Session object}} guarded by an internal mutex
+    dnfdaemon::synchronized<std::map<std::string, std::map<std::string, std::unique_ptr<Session>>>> sessions;
 
     void dbus_register();
     sdbus::MethodReply open_session(sdbus::MethodCall & call);
