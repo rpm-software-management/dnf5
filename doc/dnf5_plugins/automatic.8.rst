@@ -270,3 +270,10 @@ The email emitter configuration. This emitter sends messages directly via an SMT
 
 Can be used to override settings from DNF's main configuration file. See
 :ref:`DNF5 Configuration Reference <dnf5_conf-label>`.
+
+Exit Codes
+==========
+
+If the update succeeded but the ``email`` or ``command_email`` report could not
+be sent, the command returns ``3``. An update failure returns ``1`` even when
+sending the report also fails.
