@@ -1,3 +1,33 @@
+# 5.4.9.0
+
+- Update translations from weblate
+- tests: Add localhost SAN to HTTPS test certificates
+- check-upgrade: Report packages that replace an installed package
+- Port dnf5daemon-server unit tests to behave integration suite
+- argument_parser: fix aliases of aliases
+- Bump libpkgmanifest dependency
+- dnf5daemon-server: Apply repo_ids option in rpm distro_sync
+- repo-gpgcheck.feature: test downloading and importing changed repo key
+- ci-dnf-stack: repo signing step: automatically answer yes to prompts
+- cmake: Don't hardcode /etc in bash completion fallback dir
+- repoquery --queryformat: interpret `\t`
+- dnf5daemon-server: Replace sleep-poll with condition variable
+- i18n: Mark all strings in "dnf clean" command
+- Move detect_arch to public libdnf5::rpm::detect_arch
+- MultiProgressBar: show/hide cursor only on operator<<
+- Fix build in Mageia 10
+- download: Add --together option to resolve packages in one goal
+- dnf5: Relicense cmdline_aliases.cpp to LGPL-2.1-or-later
+- dnfdaemon: authorize command-line package specifications
+- utils: add command-line package specification classifier
+- needs-restarting: Also create /run/reboot-required as needed
+- automatic: permit use of automatic.conf.d dropins
+- Add installonly-excludes.feature
+- installonlypkgs.feature: two installs and one automatic remove
+- limit_installonly_packages: don't automatically remove excluded packages
+- installonlypkgs.feature: protected packages work for installonly
+- Propagate rpm log messages not associated to callbacks when rpm ts fails
+
 # 5.4.8.0
 
 - Update translations from weblate
