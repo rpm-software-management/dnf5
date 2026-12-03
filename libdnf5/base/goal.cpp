@@ -2992,6 +2992,7 @@ void Goal::Impl::add_environment_remove_to_goal(
     group_settings.set_group_search_environments(false);
     group_settings.set_group_search_groups(true);
     for (auto & [spec, environment_query, settings] : environments_to_remove) {
+        group_settings.set_group_no_packages(settings.get_group_no_packages());
         for (const auto & environment : environment_query) {
             rpm_goal.add_environment(environment, transaction::TransactionItemAction::REMOVE, {});
             if (settings.get_environment_no_groups()) {
