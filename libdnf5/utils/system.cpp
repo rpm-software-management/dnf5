@@ -20,9 +20,9 @@
 #include "system.hpp"
 
 #include <libdnf5/common/exception.hpp>
+#include <libdnf5/rpm/arch.hpp>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 #include <rpm/rpmlib.h>
-#include <sys/utsname.h>
 
 namespace libdnf5::utils {
 
@@ -37,12 +37,10 @@ void init_lib_rpm(const char * arch) {
 }
 
 std::string get_os() {
-    // The user agent needs the host OS before the target architecture is known.
-    struct utsname un;
-    if (uname(&un) < 0) {
-        throw RuntimeError(M_("Failed to execute uname()"));
-    }
-    return un.sysname;
+    const char * value;
+    init_lib_rpm(rpm::detect_arch().c_str());
+    rpmGetOsInfo(&value, nullptr);
+    return value;
 }
 
 }  // namespace libdnf5::utils
