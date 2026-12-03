@@ -11,7 +11,9 @@ from lib.rpm import RPM
 
 
 ACTION_RE = re.compile(r"^([^ ].+):$")
-PACKAGE_RE = re.compile(r" (?P<name>[^ ]+) *(?P<arch>[^ ]+) *(?P<evr>[^ ]+) *(?P<repo>[^ ]+) *(?P<size>.+)$")
+EVR_SUB_RE = r"[^ ]+(?: -> [^ ]+)?"
+PACKAGE_RE = re.compile(
+    r" (?P<name>[^ ]+) *(?P<arch>[^ ]+) *(?P<evr>%s) *(?P<repo>[^ ]+) *(?P<size>.+)$" % EVR_SUB_RE)
 MODULE_LIST_HEADER_RE = re.compile(r"^(Name)\s+(Stream)\s+(Profiles)\s+(Summary)\s*$")
 MODULE_STREAM_RE = re.compile(r"(?P<module>[^ ]+) *(?P<stream>[^ ]+)$")
 MODULE_STREAM_SWITCH_RE = re.compile(r"(?P<module>[^ ]+) *(?P<stream>[^ ]+ -> [^ ]+)$")
@@ -152,16 +154,22 @@ def parse_transaction_table_dnf5(context, lines):
                 result_action = 'replaced'
             else:
                 match = PACKAGE_RE.match(line)
-            if not match:
-                # either next action or parsing error
-                break
+                if not match:
+                    # either next action or parsing error
+                    break
 
             lines.pop(0)
             match_dict = match.groupdict()
-            match_dict["evr"] = normalize_epoch(match_dict["evr"])
-            nevra = "{0[name]}-{0[evr]}.{0[arch]}".format(match_dict)
-            rpm = RPM(nevra)
-            result[result_action].add(rpm)
+            evr = match_dict["evr"]
+            if " -> " in evr:
+                old_evr, new_evr = [e.strip() for e in evr.split(" -> ", 1)]
+                result[result_action].add(RPM("{0}-{1}.{2}".format(
+                    match_dict["name"], normalize_epoch(new_evr), match_dict["arch"])))
+                result["replaced"].add(RPM("{0}-{1}.{2}".format(
+                    match_dict["name"], normalize_epoch(old_evr), match_dict["arch"])))
+            else:
+                result[result_action].add(RPM("{0}-{1}.{2}".format(
+                    match_dict["name"], normalize_epoch(evr), match_dict["arch"])))
             if action == "changing-reason":
                 # Drop line that describes how the reason was changed, eg: User -> Dependency.
                 # Currently we do not record how the reason was changed, it can be checked by
