@@ -45,6 +45,7 @@ extern "C" {
 
 #include <filesystem>
 #include <fstream>
+#include <map>
 #include <set>
 #include <utility>
 
@@ -2489,6 +2490,29 @@ void PackageQuery::filter_upgrades() {
         }
     }
     *p_impl &= filter_result;
+}
+
+std::map<Package, Package> PackageQuery::get_what_upgrades() const {
+    auto & pool = get_rpm_pool(p_impl->base);
+    auto * installed_repo = pool->installed;
+
+    std::map<Package, Package> result;
+    if (installed_repo == nullptr || empty()) {
+        return result;
+    }
+
+    p_impl->base->get_rpm_package_sack()->p_impl->make_provides_ready();
+
+    for (Id candidate_id : *p_impl) {
+        Solvable * solvable = pool.id2solvable(candidate_id);
+        if (solvable->repo == installed_repo) {
+            continue;
+        }
+        if (Id what = what_upgrades(pool, solvable); what > 0) {
+            result.emplace(Package(get_base(), PackageId(candidate_id)), Package(get_base(), PackageId(what)));
+        }
+    }
+    return result;
 }
 
 void PackageQuery::filter_downgrades() {

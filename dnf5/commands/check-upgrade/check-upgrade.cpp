@@ -27,6 +27,7 @@
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 #include <iostream>
+#include <map>
 
 namespace dnf5 {
 
@@ -205,10 +206,16 @@ void CheckUpgradeCommand::run() {
         obsoletes.emplace(pkg.get_id(), obsoleted);
     }
 
+    // map of the upgrade candidates to the installed packages they upgrade
+    std::map<libdnf5::rpm::PackageId, libdnf5::rpm::Package> upgrades;
+    for (const auto & [candidate, installed] : upgrades_query.get_what_upgrades()) {
+        upgrades.emplace(candidate.get_id(), installed);
+    }
+
     auto sections = create_output();
 
     bool package_matched = false;
-    package_matched |= sections->add_section("Upgrades", upgrades_query);
+    package_matched |= sections->add_section("Upgrades", upgrades_query, {}, upgrades);
     package_matched |= sections->add_section("Obsoleting packages", obsoletes_query, obsoletes);
 
     if (ctx.get_json_output_requested()) {

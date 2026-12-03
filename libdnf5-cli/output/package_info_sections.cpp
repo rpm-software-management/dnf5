@@ -38,7 +38,7 @@ PackageInfoSections::~PackageInfoSections() = default;
 
 void PackageInfoSections::print(const std::unique_ptr<PkgColorizer> & colorizer) {
     bool separator_needed = false;
-    for (const auto & [heading, pkg_set, obsoletes] : p_impl->sections) {
+    for (const auto & [heading, pkg_set, obsoletes, upgrades] : p_impl->sections) {
         if (!heading.empty()) {
             if (separator_needed) {
                 std::cout << std::endl;
