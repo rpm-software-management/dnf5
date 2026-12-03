@@ -140,7 +140,7 @@ void CleanCommand::run() {
     std::error_code ec;
     libdnf5::repo::RepoCache::RemoveStatistics statistics{};
     for (const auto & dir_entry : std::filesystem::directory_iterator(cachedir, ec)) {
-        if (!dir_entry.is_directory()) {
+        if (!std::filesystem::is_directory(dir_entry.symlink_status())) {
             continue;
         }
         libdnf5::repo::RepoCache cache(ctx.get_base().get_weak_ptr(), dir_entry.path());
