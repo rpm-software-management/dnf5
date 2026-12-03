@@ -26,6 +26,7 @@
 #include <fmt/format.h>
 #include <sdbus-c++/sdbus-c++.h>
 
+#include <mutex>
 #include <string>
 
 namespace dnfdaemon {
@@ -56,6 +57,31 @@ ItemType key_value_map_get(
         throw sdbus::Error(dnfdaemon::ERROR, fmt::format("Map item \"{}\" has incorrect type.", key));
     }
 }
+
+/// Bundles a value with the mutex that guards it.
+template <typename T>
+class synchronized {
+public:
+    /// Invokes fn with a reference to the value while holding the mutex.
+    /// Returns the result of fn.
+    template <typename F>
+    decltype(auto) with_lock(F && fn) {
+        std::lock_guard<std::mutex> guard(mutex);
+        return fn(value);
+    }
+
+    /// Invokes fn with a const reference to the value while holding the mutex.
+    /// Returns the result of fn.
+    template <typename F>
+    decltype(auto) with_lock(F && fn) const {
+        std::lock_guard<std::mutex> guard(mutex);
+        return fn(value);
+    }
+
+private:
+    mutable std::mutex mutex;
+    T value;
+};
 
 /// Write the message to the file descriptor opened for writing.
 /// @param Message

@@ -133,14 +133,16 @@ void SessionManager::on_name_owner_changed(sdbus::Signal & signal) {
     std::string old_owner;
     std::string new_owner;
     signal >> name >> old_owner >> new_owner;
-    if (new_owner.empty() && sessions.count(old_owner) > 0) {
+    if (new_owner.empty()) {
         std::map<std::string, std::map<std::string, std::unique_ptr<Session>>> to_be_erased;
-        {
-            std::lock_guard<std::mutex> lock(sessions_mutex);
+        sessions.with_lock([&](auto & sessions) {
             // the sender name disappeared from the dbus, erase all its sessions
-            to_be_erased[old_owner] = std::move(sessions.at(old_owner));
-            sessions.erase(old_owner);
-        }
+            auto sender_it = sessions.find(old_owner);
+            if (sender_it != sessions.end()) {
+                to_be_erased[old_owner] = std::move(sender_it->second);
+                sessions.erase(sender_it);
+            }
+        });
         to_be_erased.erase(old_owner);
     }
 }
@@ -151,10 +153,11 @@ sdbus::MethodReply SessionManager::open_session(sdbus::MethodCall & call) {
         throw sdbus::Error(dnfdaemon::ERROR, "Cannot open new session.");
     }
     // limit number of simultaneously opened sessions
-    const auto num_sessions =
-        std::accumulate(sessions.begin(), sessions.end(), 0U, [](unsigned int sum, const auto & sender) {
+    const auto num_sessions = sessions.with_lock([](auto & sessions) {
+        return std::accumulate(sessions.begin(), sessions.end(), 0U, [](unsigned int sum, const auto & sender) {
             return sum + sender.second.size();
         });
+    });
     if (num_sessions >= MAX_SESSIONS) {
         auto reply = call.createErrorReply(sdbus::Error(
             dnfdaemon::ERROR, "Cannot open new session - maximal number of simultaneously opened sessions achieved."));
@@ -168,11 +171,10 @@ sdbus::MethodReply SessionManager::open_session(sdbus::MethodCall & call) {
     // generate UUID-like session id
     const sdbus::ObjectPath sessionid{dnfdaemon::DBUS_OBJECT_PATH + std::string("/") + gen_session_id()};
     // store newly created session
-    {
-        std::lock_guard<std::mutex> lock(sessions_mutex);
+    sessions.with_lock([&](auto & sessions) {
         sessions[sender].emplace(
             sessionid, std::make_unique<Session>(*connection, std::move(configuration), sessionid, sender));
-    }
+    });
 
     auto reply = call.createReply();
     reply << sdbus::ObjectPath{sessionid};
@@ -185,16 +187,15 @@ sdbus::MethodReply SessionManager::close_session(sdbus::MethodCall & call) {
     sdbus::ObjectPath session_id;
     call >> session_id;
 
-    bool retval = false;
     // find sessions created by the same sender
-    auto sender_it = sessions.find(sender);
-    if (sender_it != sessions.end()) {
-        std::lock_guard<std::mutex> lock(sessions_mutex);
-        // delete session with given session_id
-        if (sender_it->second.erase(session_id) > 0) {
-            retval = true;
+    const bool retval = sessions.with_lock([&](auto & sessions) {
+        auto sender_it = sessions.find(sender);
+        if (sender_it != sessions.end()) {
+            // delete session with given session_id
+            return sender_it->second.erase(session_id) > 0;
         }
-    }
+        return false;
+    });
 
     auto reply = call.createReply();
     reply << retval;
@@ -211,9 +212,8 @@ void SessionManager::shut_down() {
     if (active) {
         // prevent opening a new session
         active = false;
-        std::lock_guard<std::mutex> lock(sessions_mutex);
         // wait for current sessions to finish and delete them
-        sessions.clear();
+        sessions.with_lock([](auto & sessions) { sessions.clear(); });
         // leave the main event loop
         connection->leaveEventLoop();
     }
