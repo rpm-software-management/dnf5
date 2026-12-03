@@ -32,6 +32,7 @@
 #include "libdnf5/common/sack/query_cmp.hpp"
 #include "libdnf5/defs.h"
 
+#include <map>
 #include <string>
 #include <vector>
 
@@ -1082,6 +1083,19 @@ public:
     /// The packages versions excluded by versionlock are removed from the query.
     /// @since 5.1.13
     void filter_versionlock();
+
+    /// Find the installed packages that are upgraded by the packages in the query.
+    ///
+    /// For each available package in the query that is an upgrade to an installed package
+    /// (see `filter_upgrades()`), the result maps it to the installed package it upgrades.
+    /// When multiple compatible versions are installed (e.g. installonly packages), the
+    /// highest installed version lower than the candidate is selected; if any compatible
+    /// installed version is equal to or higher than the candidate, no entry is added.
+    /// The query itself is not modified.
+    ///
+    /// @return Map of upgrade candidates to the installed packages they upgrade.
+    /// @since 5.4.10.0
+    std::map<Package, Package> get_what_upgrades() const;
 
 private:
     LIBDNF_LOCAL std::vector<std::vector<Package>> filter_leaves(bool return_grouped_leaves);

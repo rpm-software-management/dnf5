@@ -99,6 +99,8 @@ add_hash(libdnf5::rpm::Package)
 %include "libdnf5/rpm/package_set.hpp"
 
 %ignore libdnf5::rpm::PackageQuery::PackageQuery(PackageQuery && src);
+// SWIG cannot usefully wrap std::map of Package, which has no default constructor
+%ignore libdnf5::rpm::PackageQuery::get_what_upgrades;
 %include "libdnf5/rpm/package_query.hpp"
 
 add_iterator(PackageSet)
