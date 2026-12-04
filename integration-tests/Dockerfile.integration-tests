@@ -56,6 +56,11 @@ COPY ./dnf-behave-tests/ /opt/ci/dnf-behave-tests
 
 # install test suite dependencies
 RUN set -x && \
+    # Keep builddep from upgrading PR packages to newer nightly builds.
+    # Only lock installed versions, since a local RPM may have replaced one.
+    if [ -n "$COPR" ] && [ -n "$COPR_RPMS" ]; then \
+        dnf5 --disable-repo='*' versionlock add $COPR_RPMS; \
+    fi && \
     dnf5 --setopt=allow_vendor_change=true -y \
         builddep /opt/ci/dnf-behave-tests/requirements.spec && \
     pip3 install -r /opt/ci/dnf-behave-tests/requirements.txt
