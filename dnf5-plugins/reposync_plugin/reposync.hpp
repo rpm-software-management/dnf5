@@ -63,9 +63,10 @@ private:
     void limit_to_latest(libdnf5::rpm::PackageQuery & query, int limit);
     download_list_type get_packages_list(const libdnf5::repo::Repo & repo);
     void download_packages(const download_list_type & pkg_list);
-    void delete_old_local_packages(const libdnf5::repo::Repo & repo, const download_list_type & pkg_list);
+    bool delete_old_local_packages(const libdnf5::repo::Repo & repo, const download_list_type & pkg_list);
     bool pgp_check_packages(const download_list_type & pkg_list);
     void download_metadata(libdnf5::repo::Repo & repo);
+    void sync_repo(libdnf5::repo::Repo & repo);
 };
 
 
