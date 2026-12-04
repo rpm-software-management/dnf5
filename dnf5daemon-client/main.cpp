@@ -150,10 +150,10 @@ void RootCommand::set_argument_parser() {
     setopt->set_has_value(true);
     setopt->set_arg_value_help("KEY=VALUE");
     setopt->set_description(_("set arbitrary config and repo options"));
-    setopt->set_long_description(
+    setopt->set_long_description(_(
         R"**(Override a configuration option from the configuration file. To override configuration options for repositories, use repoid.option for  the
               <option>.  Values  for configuration options like excludepkgs, includepkgs, installonlypkgs and tsflags are appended to the original value,
-              they do not override it. However, specifying an empty value (e.g. --setopt=tsflags=) will clear the option.)**");
+              they do not override it. However, specifying an empty value (e.g. --setopt=tsflags=) will clear the option.)**"));
 
     // --setopt option support
     setopt->set_parse_hook_func([&ctx](
