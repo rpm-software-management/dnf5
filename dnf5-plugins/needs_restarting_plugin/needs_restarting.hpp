@@ -27,10 +27,14 @@
 #include <sys/stat.h>
 
 #include <exception>
+#include <iosfwd>
 #include <memory>
+#include <optional>
 
 
 namespace dnf5 {
+
+std::optional<unsigned long long> read_process_start_ticks(std::istream & stat_file);
 
 class NeedsRestartingCommand : public Command {
 public:

@@ -28,6 +28,7 @@
 
 #include <cstdio>
 #include <fstream>
+#include <sstream>
 #include <string>
 
 using namespace dnf5;
@@ -38,6 +39,17 @@ void NeedsRestartingTest::setUp() {
 
 void NeedsRestartingTest::tearDown() {
     // Cleanup test environment if needed
+}
+
+void NeedsRestartingTest::test_process_start_ticks() {
+    // Fields 22 (starttime) and 23 (vsize) must be distinguished even with an unusual comm.
+    std::istringstream stat{"42 (a )b\nc) S 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 12345 987654\n"};
+    const auto ticks = read_process_start_ticks(stat);
+    CPPUNIT_ASSERT(ticks.has_value());
+    CPPUNIT_ASSERT_EQUAL(12345ULL, *ticks);
+
+    std::istringstream truncated{"42 (gone) S 1"};
+    CPPUNIT_ASSERT(!read_process_start_ticks(truncated));
 }
 
 void NeedsRestartingTest::test_processes_option() {

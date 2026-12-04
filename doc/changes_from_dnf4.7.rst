@@ -290,6 +290,7 @@ Changes to individual commands
 ``needs-restarting``
   * Command no longer scans for open files to determine outdated files still in use. The default behavior now aligns with DNF 4's ``--reboothint``, suggesting a system reboot depending on updated packages since the last boot.
   * Reboot recommendations are now triggered if any package with a ``reboot_suggested`` advisory has been installed or updated.
+  * Use ``-p, --processes`` to list processes whose executable package or any of its dependencies has been updated since the process started.
   * The ``-s, --services`` option no longer scans for open files. Instead, restarting a service is recommended if any dependency of the service-providing package or the package itself has been updated since the service started.
   * Dropped ``-r, --reboothint`` option since this behavior is now the default one.
   * Dropped ``-u, --useronly`` option.

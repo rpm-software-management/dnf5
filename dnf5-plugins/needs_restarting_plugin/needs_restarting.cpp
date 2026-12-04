@@ -512,8 +512,35 @@ void NeedsRestartingCommand::services_need_restarting(Context & ctx) {
     }
 }
 
+std::optional<unsigned long long> read_process_start_ticks(std::istream & stat_file) {
+    std::string stat;
+    // Read the whole record because comm can contain newlines and parentheses.
+    if (!std::getline(stat_file, stat, '\0')) {
+        return std::nullopt;
+    }
+    const auto comm_end = stat.rfind(')');
+    if (comm_end == std::string::npos) {
+        return std::nullopt;
+    }
+    std::istringstream fields(stat.substr(comm_end + 1));
+    std::string field;
+    for (int field_number = 3; field_number < 22; ++field_number) {
+        fields >> field;
+    }
+    unsigned long long start_ticks;
+    if (!(fields >> start_ticks)) {
+        return std::nullopt;
+    }
+    return start_ticks;
+}
+
 void NeedsRestartingCommand::processes_need_restarting(Context & ctx, bool exclude_services) {
-    const auto boot_time = get_boot_time(ctx);
+    // Field 22 of /proc/<pid>/stat counts ticks from kernel boot.
+    const auto boot_time = get_kernel_boot_time(ctx);
+    const auto ticks_per_second = sysconf(_SC_CLK_TCK);
+    if (boot_time <= 0 || ticks_per_second <= 0) {
+        throw libdnf5::cli::CommandExitError(1, M_("Cannot determine the kernel boot time or clock tick rate."));
+    }
     const auto & logger = ctx.get_base().get_logger();
 
     // Build a map of executable paths to their packages
@@ -585,14 +612,13 @@ void NeedsRestartingCommand::processes_need_restarting(Context & ctx, bool exclu
         return;
     }
 
-    // Map of executable paths to their process start times and packages
+    // Group instances so the dependency timestamps are checked once per executable.
     struct ProcessInfo {
         std::string pid;
         std::vector<std::string> cmdline;
         time_t start_time;
-        libdnf5::rpm::Package package;
     };
-    std::unordered_map<std::string, ProcessInfo> running_processes;
+    std::unordered_map<std::string, std::vector<ProcessInfo>> running_processes;
 
     struct dirent * entry;
 
@@ -624,33 +650,12 @@ void NeedsRestartingCommand::processes_need_restarting(Context & ctx, bool exclu
         // Get the process start time from /proc/[pid]/stat
         std::string stat_path = std::string("/proc/") + pid + "/stat";
         std::ifstream stat_file(stat_path);
-        time_t process_start_time = 0;
-
-        if (stat_file.is_open()) {
-            std::string stat_line;
-            if (std::getline(stat_file, stat_line)) {
-                // Parse /proc/[pid]/stat to get the starttime field (field 22)
-                // Format: pid (comm) state ppid pgrp session tty_nr tpgid flags ... starttime
-                size_t pos = stat_line.rfind(')');
-                if (pos != std::string::npos) {
-                    std::istringstream iss(stat_line.substr(pos + 1));
-                    std::string field;
-                    // Skip fields 3-21 (we're after field 2 which is comm)
-                    for (int i = 0; i < 20; ++i) {
-                        iss >> field;
-                    }
-                    // Field 22 is starttime in clock ticks since boot
-                    unsigned long long starttime_ticks;
-                    if (iss >> starttime_ticks) {
-                        // Convert ticks to seconds and add to boot_time
-                        long ticks_per_second = sysconf(_SC_CLK_TCK);
-                        process_start_time =
-                            boot_time +
-                            static_cast<time_t>(starttime_ticks / static_cast<unsigned long long>(ticks_per_second));
-                    }
-                }
-            }
+        const auto start_ticks = read_process_start_ticks(stat_file);
+        if (!start_ticks) {
+            continue;
         }
+        const auto process_start_time =
+            boot_time + static_cast<time_t>(*start_ticks / static_cast<unsigned long long>(ticks_per_second));
 
         // Read the full cmdline
         std::string cmdline_path = std::string("/proc/") + pid + "/cmdline";
@@ -684,8 +689,8 @@ void NeedsRestartingCommand::processes_need_restarting(Context & ctx, bool exclu
             // Check if this executable is from an installed package
             auto it = file_to_package.find(exe_path_str);
             if (it != file_to_package.end()) {
-                const auto & package = it->second;
-                running_processes.insert({exe_path_str, ProcessInfo{pid, cmdline_args, process_start_time, package}});
+                running_processes[exe_path_str].push_back(
+                    {std::move(pid), std::move(cmdline_args), process_start_time});
             }
         }
     }
@@ -695,18 +700,15 @@ void NeedsRestartingCommand::processes_need_restarting(Context & ctx, bool exclu
     // Now check which processes need restarting
     std::set<ProcessResult> processes_needing_restart;
 
-    for (const auto & [exe_path, process_info] : running_processes) {
-        // Recursively get all dependencies of the package that
-        // provides the executable (and include the package itself)
-        const auto & deps = recursive_dependencies(process_info.package, installed);
-        for (const auto & dep : deps) {
-            // If any dependency (or the package itself) has been
-            // updated since the process started, the process needs restart
-            const auto install_time = static_cast<time_t>(dep.get_install_time());
-            if (install_time > process_info.start_time) {
-                processes_needing_restart.insert(
-                    {process_info.pid, process_info.cmdline, process_info.package.get_name()});
-                break;
+    for (const auto & [exe_path, instances] : running_processes) {
+        const auto & package = file_to_package.at(exe_path);
+        time_t latest_install_time = 0;
+        for (const auto & dep : recursive_dependencies(package, installed)) {
+            latest_install_time = std::max(latest_install_time, static_cast<time_t>(dep.get_install_time()));
+        }
+        for (const auto & process : instances) {
+            if (latest_install_time > process.start_time) {
+                processes_needing_restart.insert({process.pid, process.cmdline, package.get_name()});
             }
         }
     }
