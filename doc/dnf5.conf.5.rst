@@ -320,8 +320,8 @@ repository configuration file should aside from repo ID consists of baseurl, met
 ``installonly_limit``
     :ref:`integer <integer-label>`
 
-    Number of :ref:`installonly packages <installonlypkgs_options-label>` allowed to be installed
-    concurrently.
+    Number of versions of each :ref:`installonly package <installonlypkgs_options-label>`
+    allowed to be installed concurrently per architecture.
 
     ``1`` is explicitly not allowed since it complicates kernel upgrades due to protection of
     the running kernel from removal.
