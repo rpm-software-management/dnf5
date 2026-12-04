@@ -34,6 +34,7 @@
 #include <libdnf5/transaction/transaction_item_action.hpp>
 #include <sdbus-c++/sdbus-c++.h>
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -442,9 +443,15 @@ sdbus::MethodReply Goal::do_transaction(sdbus::MethodCall & call) {
 
                 auto * base = session.get_base();
                 auto state = libdnf5::offline::OfflineTransactionState::from_base(*base);
-                if (state.is_pending()) {
-                    state.invalidate();
-                    base->get_logger()->info("Pending offline transaction has been invalidated.");
+                const auto & tsflags = base->get_config().get_tsflags_option().get_value();
+                if (state.is_pending() && std::ranges::find(tsflags, "test") == tsflags.end()) {
+                    try {
+                        state.invalidate();
+                        base->get_logger()->info("Pending offline transaction has been invalidated.");
+                    } catch (const std::exception & ex) {
+                        base->get_logger()->warning(
+                            "Transaction completed, but failed to invalidate the offline transaction: {}", ex.what());
+                    }
                 }
 
                 // TODO(mblaha): clean up downloaded packages after successful transaction

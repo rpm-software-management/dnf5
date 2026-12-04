@@ -43,6 +43,7 @@ const std::string OFFLINE_FINISHED_ID{"8cec00a1566f4d3594f116450395f06c"};
 const std::string STATUS_DOWNLOAD_INCOMPLETE{"download-incomplete"};
 const std::string STATUS_DOWNLOAD_COMPLETE{"download-complete"};
 const std::string STATUS_READY{"ready"};
+const std::string STATUS_INVALIDATED{"invalidated"};
 const std::string STATUS_TRANSACTION_INCOMPLETE{"transaction-incomplete"};
 
 // This value comes from systemd, see
@@ -150,11 +151,11 @@ public:
     std::filesystem::path get_path() const;
 
     /// Returns true if a pending offline transaction exists — the state file
-    /// was read successfully and the status is not download-incomplete.
+    /// was read successfully and its status is download-complete or ready.
     bool is_pending() const;
 
-    /// Remove the /system-update magic symlink (if it points to the state
-    /// file's directory) to prevent booting into offline transaction mode.
+    /// Mark a pending transaction as invalidated and remove the /system-update
+    /// symlink if it points to this transaction. Keep the downloaded files.
     void invalidate();
 
     /// Capture the current rpmdb cookie and store it in the state data.
