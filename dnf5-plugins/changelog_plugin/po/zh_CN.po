@@ -26,3 +26,25 @@ msgstr ""
 msgid ""
 "Invalid date passed: \"{}\". Dates in \"YYYY-MM-DD\" format are expected"
 msgstr "错误的日期格式： \"{}\" ，应提供 \"YYYY-MM-DD\" 日期格式"
+
+#: changelog.cpp:50
+msgid "Show package changelogs"
+msgstr "显示软件包的变更日志"
+
+#: changelog.cpp:59
+msgid "Show changelog entries since date in the YYYY-MM-DD format"
+msgstr "显示指定日期以来的变更日志条目，日期格式为 YYYY-MM-DD"
+
+#: changelog.cpp:63
+msgid "Limit the number of changelog entries shown per package"
+msgstr "限制每个软件包显示的变更日志条目数"
+
+#: changelog.cpp:70
+msgid ""
+"Show new changelog entries for packages that provide an upgrade for an "
+"already installed package"
+msgstr "显示可用于升级已安装软件包的新版本所增加的变更日志条目"
+
+#: changelog.cpp:80
+msgid "List of package-spec-NI to show changelogs for"
+msgstr "要查看变更日志的 package-spec-NI 列表"

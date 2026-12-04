@@ -26,6 +26,7 @@
 
 #include <dnf5daemon-server/dbus.hpp>
 #include <libdnf5/conf/option_string.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 #include <iostream>
@@ -46,7 +47,7 @@ void CleanCommand::set_argument_parser() {
     auto & parser = get_context().get_argument_parser();
     auto & cmd = *get_argument_parser_command();
 
-    cmd.set_description("Remove or expire cached data");
+    cmd.set_description(_("Remove or expire cached data"));
 
     cache_types = parser.add_new_values();
     auto cache_types_arg = parser.add_new_positional_arg(
@@ -54,7 +55,7 @@ void CleanCommand::set_argument_parser() {
         1,
         parser.add_init_value(std::unique_ptr<libdnf5::Option>(new libdnf5::OptionString(nullptr))),
         cache_types);
-    cache_types_arg->set_description("Cache type to clean up");
+    cache_types_arg->set_description(_("Cache type to clean up"));
     cmd.register_positional_arg(cache_types_arg);
 }
 

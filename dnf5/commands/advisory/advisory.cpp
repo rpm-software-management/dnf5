@@ -23,6 +23,8 @@
 #include "advisory_list.hpp"
 #include "advisory_summary.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+
 namespace dnf5 {
 
 void AdvisoryCommand::set_parent_command() {
@@ -38,7 +40,7 @@ void AdvisoryCommand::set_argument_parser() {
 
 void AdvisoryCommand::register_subcommands() {
     auto * query_commands_advisory = get_context().get_argument_parser().add_new_group("advisory_query_commands");
-    query_commands_advisory->set_header("Query Commands:");
+    query_commands_advisory->set_header(_("Query Commands:"));
     get_argument_parser_command()->register_group(query_commands_advisory);
     register_subcommand(std::make_unique<AdvisoryListCommand>(get_context()), query_commands_advisory);
     register_subcommand(std::make_unique<AdvisoryInfoCommand>(get_context()), query_commands_advisory);

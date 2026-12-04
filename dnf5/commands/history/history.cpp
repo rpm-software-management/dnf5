@@ -26,6 +26,8 @@
 #include "history_store.hpp"
 #include "history_undo.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+
 namespace dnf5 {
 
 using namespace libdnf5::cli;
@@ -47,14 +49,14 @@ void HistoryCommand::register_subcommands() {
 
     // query commands
     auto * query_commands_group = parser.add_new_group("history_query_commands");
-    query_commands_group->set_header("Query Commands:");
+    query_commands_group->set_header(_("Query Commands:"));
     cmd.register_group(query_commands_group);
     register_subcommand(std::make_unique<HistoryListCommand>(get_context()), query_commands_group);
     register_subcommand(std::make_unique<HistoryInfoCommand>(get_context()), query_commands_group);
 
     // software management commands
     auto * software_management_commands_group = parser.add_new_group("history_software_management_commands");
-    software_management_commands_group->set_header("Software Management Commands:");
+    software_management_commands_group->set_header(_("Software Management Commands:"));
     cmd.register_group(software_management_commands_group);
     register_subcommand(std::make_unique<HistoryUndoCommand>(get_context()), software_management_commands_group);
     register_subcommand(std::make_unique<HistoryRedoCommand>(get_context()), software_management_commands_group);

@@ -452,9 +452,9 @@ public:
             bool stop_at_named_args = true);
 
         Command * parent{nullptr};
-        std::string commands_help_header = "Commands:";
-        std::string named_args_help_header = "Options:";
-        std::string positional_args_help_header = "Arguments:";
+        std::string commands_help_header;
+        std::string named_args_help_header;
+        std::string positional_args_help_header;
     };
 
     class CommandOrdinary : public Command {

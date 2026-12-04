@@ -21,6 +21,7 @@
 
 #include <dnf5/shared_options.hpp>
 #include <fmt/format.h>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <iostream>
 
@@ -35,7 +36,7 @@ void MakeCacheCommand::set_parent_command() {
 }
 
 void MakeCacheCommand::set_argument_parser() {
-    get_argument_parser_command()->set_description("Generate the metadata cache");
+    get_argument_parser_command()->set_description(_("Generate the metadata cache"));
 }
 
 void MakeCacheCommand::configure() {

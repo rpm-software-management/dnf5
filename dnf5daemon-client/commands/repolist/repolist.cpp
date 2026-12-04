@@ -27,6 +27,7 @@
 #include <libdnf5-cli/output/repo_info.hpp>
 #include <libdnf5-cli/output/repolist.hpp>
 #include <libdnf5/conf/option_string.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <iostream>
 #include <numeric>
@@ -51,19 +52,19 @@ void RepolistCommand::set_argument_parser() {
 
     auto all = parser.add_new_named_arg("all");
     all->set_long_name("all");
-    all->set_description("show all repos");
+    all->set_description(_("show all repos"));
     all->set_const_value("all");
     all->link_value(enable_disable_option);
 
     auto enabled = parser.add_new_named_arg("enabled");
     enabled->set_long_name("enabled");
-    enabled->set_description("show enabled repos (default)");
+    enabled->set_description(_("show enabled repos (default)"));
     enabled->set_const_value("enabled");
     enabled->link_value(enable_disable_option);
 
     auto disabled = parser.add_new_named_arg("disabled");
     disabled->set_long_name("disabled");
-    disabled->set_description("show disabled repos");
+    disabled->set_description(_("show disabled repos"));
     disabled->set_const_value("disabled");
     disabled->link_value(enable_disable_option);
 
@@ -73,13 +74,13 @@ void RepolistCommand::set_argument_parser() {
         libdnf5::cli::ArgumentParser::PositionalArg::UNLIMITED,
         parser.add_init_value(std::unique_ptr<libdnf5::Option>(new libdnf5::OptionString(nullptr))),
         patterns_options);
-    repos->set_description("List of repos to show");
+    repos->set_description(_("List of repos to show"));
 
     all->add_conflict_argument(*enabled);
     all->add_conflict_argument(*disabled);
     enabled->add_conflict_argument(*disabled);
 
-    cmd.set_description("display the configured software repositories");
+    cmd.set_description(_("display the configured software repositories"));
 
     cmd.register_named_arg(all);
     cmd.register_named_arg(enabled);

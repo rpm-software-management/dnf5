@@ -21,6 +21,7 @@
 
 #include "shared.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 #include <fstream>
@@ -34,11 +35,11 @@ void ConfigManagerSetVarCommand::set_argument_parser() {
     auto & parser = ctx.get_argument_parser();
 
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Set variables");
+    cmd.set_description(_("Set variables"));
 
     auto vars_vals =
         parser.add_new_positional_arg("varvals", cli::ArgumentParser::PositionalArg::AT_LEAST_ONE, nullptr, nullptr);
-    vars_vals->set_description("List of variables with values. Format: \"variable=value\"");
+    vars_vals->set_description(_("List of variables with values. Format: \"variable=value\""));
     vars_vals->set_parse_hook_func(
         [this, &ctx]([[maybe_unused]] cli::ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {
@@ -78,7 +79,7 @@ void ConfigManagerSetVarCommand::set_argument_parser() {
 
     auto create_missing_dirs_opt = parser.add_new_named_arg("create-missing-dir");
     create_missing_dirs_opt->set_long_name("create-missing-dir");
-    create_missing_dirs_opt->set_description("Allow to create missing directories");
+    create_missing_dirs_opt->set_description(_("Allow to create missing directories"));
     create_missing_dirs_opt->set_has_value(false);
     create_missing_dirs_opt->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char *) {
         create_missing_dirs = true;

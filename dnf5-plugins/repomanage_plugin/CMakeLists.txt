@@ -12,3 +12,5 @@ target_link_libraries(repomanage_cmd_plugin PRIVATE dnf5)
 target_link_libraries(repomanage_cmd_plugin PRIVATE common_obj)
 
 install(TARGETS repomanage_cmd_plugin LIBRARY DESTINATION ${CMAKE_INSTALL_FULL_LIBDIR}/dnf5/plugins/)
+
+add_subdirectory(po)

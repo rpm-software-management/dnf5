@@ -83,3 +83,59 @@ msgstr ""
 #: reposync.cpp:456
 msgid "OpenPGP signature check failed"
 msgstr ""
+
+#: reposync.cpp:72
+msgid "Limit downloaded packages to given architectures"
+msgstr ""
+
+#: reposync.cpp:89
+msgid "Download source packages"
+msgstr ""
+
+#: reposync.cpp:101
+msgid "Download only newest packages per-repo"
+msgstr ""
+
+#: reposync.cpp:107
+msgid "Download only N latest packages for each name.arch per-repo"
+msgstr ""
+
+#: reposync.cpp:131
+msgid "Set timestamps of the downloaded files according to remote side"
+msgstr ""
+
+#: reposync.cpp:134
+msgid "Don't add the reponame to the download path"
+msgstr ""
+
+#: reposync.cpp:136
+msgid "Delete local packages no longer present in repository"
+msgstr ""
+
+#: reposync.cpp:139
+msgid "Print URLs where the rpms can be downloaded instead of downloading"
+msgstr ""
+
+#: reposync.cpp:142
+msgid "Remove packages that fail OpenPGP signature checking after downloading"
+msgstr ""
+
+#: reposync.cpp:145
+msgid "Download all repository metadata"
+msgstr ""
+
+#: reposync.cpp:151
+msgid "Download only packages with buildtime newer or equal to YYYY-MM-DD"
+msgstr ""
+
+#: reposync.cpp:156
+msgid "Root path under which the downloaded repositories are stored"
+msgstr ""
+
+#: reposync.cpp:166
+msgid "Filesystem path considered safe for writing"
+msgstr ""
+
+#: reposync.cpp:176
+msgid "Root path under which the downloaded metadata are stored"
+msgstr ""

@@ -23,6 +23,7 @@
 
 #include <fmt/format.h>
 #include <libdnf5/repo/file_downloader.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 #include <zlib.h>
 
@@ -95,13 +96,13 @@ void ConfigManagerAddRepoCommand::set_argument_parser() {
 
     auto & cmd = *get_argument_parser_command();
     cmd.set_description(
-        "Add repositories from the specified configuration file or define a new repository using user options");
+        _("Add repositories from the specified configuration file or define a new repository using user options"));
     cmd.set_long_description(
-        "Add repositories from the specified configuration file or define a new repository using user options.");
+        _("Add repositories from the specified configuration file or define a new repository using user options."));
 
     auto from_repofile_opt = parser.add_new_named_arg("from-repofile");
     from_repofile_opt->set_long_name("from-repofile");
-    from_repofile_opt->set_description("Download repository configuration file, test it and put it in reposdir");
+    from_repofile_opt->set_description(_("Download repository configuration file, test it and put it in reposdir"));
     from_repofile_opt->set_has_value(true);
     from_repofile_opt->set_arg_value_help("REPO_CONFIGURATION_FILE_URL");
     from_repofile_opt->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char * value) {
@@ -124,7 +125,7 @@ void ConfigManagerAddRepoCommand::set_argument_parser() {
 
     auto repo_id_opt = parser.add_new_named_arg("id");
     repo_id_opt->set_long_name("id");
-    repo_id_opt->set_description("Set id for newly created repository");
+    repo_id_opt->set_description(_("Set id for newly created repository"));
     repo_id_opt->set_has_value(true);
     repo_id_opt->set_arg_value_help("REPO_ID");
     repo_id_opt->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char * value) {
@@ -135,7 +136,7 @@ void ConfigManagerAddRepoCommand::set_argument_parser() {
 
     auto set_opt = parser.add_new_named_arg("set");
     set_opt->set_long_name("set");
-    set_opt->set_description("Set option in newly created repository");
+    set_opt->set_description(_("Set option in newly created repository"));
     set_opt->set_has_value(true);
     set_opt->set_arg_value_help("REPO_OPTION=VALUE");
     set_opt->set_parse_hook_func([this](
@@ -175,7 +176,7 @@ void ConfigManagerAddRepoCommand::set_argument_parser() {
 
     auto add_or_replace = parser.add_new_named_arg("add-or-replace");
     add_or_replace->set_long_name("add-or-replace");
-    add_or_replace->set_description("Allow adding or replacing a repository in the existing configuration file");
+    add_or_replace->set_description(_("Allow adding or replacing a repository in the existing configuration file"));
     add_or_replace->set_has_value(false);
     add_or_replace->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char *) {
         file_policy = FilePolicy::ADD_OR_REPLACE;
@@ -185,7 +186,7 @@ void ConfigManagerAddRepoCommand::set_argument_parser() {
 
     auto create_missing_dirs_opt = parser.add_new_named_arg("create-missing-dir");
     create_missing_dirs_opt->set_long_name("create-missing-dir");
-    create_missing_dirs_opt->set_description("Allow creation of missing directories");
+    create_missing_dirs_opt->set_description(_("Allow creation of missing directories"));
     create_missing_dirs_opt->set_has_value(false);
     create_missing_dirs_opt->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char *) {
         create_missing_dirs = true;
@@ -195,7 +196,7 @@ void ConfigManagerAddRepoCommand::set_argument_parser() {
 
     auto overwrite_opt = parser.add_new_named_arg("overwrite");
     overwrite_opt->set_long_name("overwrite");
-    overwrite_opt->set_description("Allow overwriting of existing repository configuration file");
+    overwrite_opt->set_description(_("Allow overwriting of existing repository configuration file"));
     overwrite_opt->set_has_value(false);
     overwrite_opt->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char *) {
         file_policy = FilePolicy::OVERWRITE;
@@ -206,8 +207,8 @@ void ConfigManagerAddRepoCommand::set_argument_parser() {
     auto save_filename_opt = parser.add_new_named_arg("save-filename");
     save_filename_opt->set_long_name("save-filename");
     save_filename_opt->set_description(
-        "Set the name of the configuration file of the added repository. The \".repo\" extension is added if it is "
-        "missing.");
+        _("Set the name of the configuration file of the added repository. The \".repo\" extension is added if it is "
+          "missing."));
     save_filename_opt->set_has_value(true);
     save_filename_opt->set_arg_value_help("FILENAME");
     save_filename_opt->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char * value) {

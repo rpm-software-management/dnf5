@@ -26,6 +26,7 @@
 #include <libdnf5/comps/environment/environment.hpp>
 #include <libdnf5/comps/environment/query.hpp>
 #include <libdnf5/conf/const.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <iostream>
 
@@ -35,7 +36,7 @@ using namespace libdnf5::cli;
 
 void EnvironmentInfoCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Print details about comps environments");
+    cmd.set_description(_("Print details about comps environments"));
 
     available = std::make_unique<EnvironmentAvailableOption>(*this);
     installed = std::make_unique<EnvironmentInstalledOption>(*this);

@@ -28,6 +28,7 @@
 
 #include <dnf5daemon-server/dbus.hpp>
 #include <libdnf5/conf/option_string.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 namespace dnfdaemon::client {
 
@@ -44,12 +45,12 @@ void SystemUpgradeCommand::set_argument_parser() {
     auto & parser = get_context().get_argument_parser();
     auto & cmd = *get_argument_parser_command();
 
-    cmd.set_description("prepare system for upgrade to a new release");
+    cmd.set_description(_("prepare system for upgrade to a new release"));
 
     auto no_downgrade = parser.add_new_named_arg("no_downgrade");
     no_downgrade->set_long_name("no-downgrade");
     no_downgrade->set_description(
-        "Do not install packages from the new release if they are older than what is currently installed");
+        _("Do not install packages from the new release if they are older than what is currently installed"));
     no_downgrade->set_has_value(true);
     no_downgrade->set_arg_value_help("<yes|no>");
     no_downgrade->link_value(&no_downgrade_option);

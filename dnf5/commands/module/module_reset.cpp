@@ -20,6 +20,7 @@
 #include "module_reset.hpp"
 
 #include <dnf5/shared_options.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 namespace dnf5 {
 
@@ -31,10 +32,10 @@ void ModuleResetCommand::set_argument_parser() {
 
     // TODO(dmach): shouldn't module disable work on streams rather than the whole module?
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Reset module state so it's no longer enabled or disabled.");
+    cmd.set_description(_("Reset module state so it's no longer enabled or disabled."));
 
     auto keys = parser.add_new_positional_arg("specs", ArgumentParser::PositionalArg::AT_LEAST_ONE, nullptr, nullptr);
-    keys->set_description("List of module specs to reset");
+    keys->set_description(_("List of module specs to reset"));
     keys->set_parse_hook_func(
         [this]([[maybe_unused]] ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {

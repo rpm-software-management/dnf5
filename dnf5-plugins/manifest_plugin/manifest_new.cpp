@@ -49,7 +49,7 @@ void ManifestNewCommand::set_argument_parser() {
         parser.add_init_value(std::make_unique<libdnf5::OptionStringList>(std::vector<std::string>())));
     auto * arch_arg = parser.add_new_named_arg("arch");
     arch_arg->set_long_name("arch");
-    arch_arg->set_description("Explicitly specify basearches to use");
+    arch_arg->set_description(_("Explicitly specify basearches to use"));
     arch_arg->set_has_value(true);
     arch_arg->set_arg_value_help("<ARCH>,...");
     arch_arg->link_value(arch_option);
@@ -65,7 +65,7 @@ void ManifestNewCommand::set_argument_parser() {
     cmd.register_named_arg(srpm_arg);
 
     auto keys = parser.add_new_positional_arg("specs", ArgumentParser::PositionalArg::UNLIMITED, nullptr, nullptr);
-    keys->set_description("List of [<package-spec-NPFB>|@<group-spec>|@<environment-spec>]");
+    keys->set_description(_("List of [<package-spec-NPFB>|@<group-spec>|@<environment-spec>]"));
     keys->set_parse_hook_func(
         [this]([[maybe_unused]] ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {

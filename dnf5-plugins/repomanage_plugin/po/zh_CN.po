@@ -1,0 +1,32 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: dnf5-plugin-repomanage\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: repomanage.cpp:45
+msgid "Manage a directory with repodata or with rpm packages"
+msgstr "管理包含仓库元数据或 RPM 软件包的目录"
+
+#: repomanage.cpp:48
+msgid "Path to a directory with rpms or path/url to repodata"
+msgstr "包含 RPM 软件包的目录路径，或仓库元数据的路径或 URL"
+
+#: repomanage.cpp:65
+msgid "Set package count N for --new and --old (default: 1)"
+msgstr "设置 --new 和 --old 使用的软件包数量 N（默认为 1）"
+
+#: repomanage.cpp:70
+msgid "Print all packages except the N newest for each name.arch"
+msgstr "对每个 name.arch，输出除最新 N 个之外的所有软件包"
+
+#: repomanage.cpp:72
+msgid "Print N newest packages for each name.arch (default)"
+msgstr "对每个 name.arch，输出最新的 N 个软件包（默认）"
+
+#: repomanage.cpp:78
+msgid "Print packages separated by spaces instead of new lines"
+msgstr "使用空格分隔输出的软件包"

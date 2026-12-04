@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: dnf5-plugin-reposync\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: reposync.cpp:67
+msgid "Synchronize a remote DNF repository to a local directory."
+msgstr "将远程 DNF 仓库同步到本地目录。"
+
+#: reposync.cpp:72
+msgid "Limit downloaded packages to given architectures"
+msgstr "仅下载指定架构的软件包"
+
+#: reposync.cpp:89
+msgid "Download source packages"
+msgstr "下载源软件包"
+
+#: reposync.cpp:101
+msgid "Download only newest packages per-repo"
+msgstr "每个仓库只下载最新版本的软件包"
+
+#: reposync.cpp:107
+msgid "Download only N latest packages for each name.arch per-repo"
+msgstr "在各仓库中，每个 name.arch 仅下载最新的 N 个软件包"
+
+#: reposync.cpp:131
+msgid "Set timestamps of the downloaded files according to remote side"
+msgstr "将下载文件的时间戳设为远端文件的时间戳"
+
+#: reposync.cpp:134
+msgid "Don't add the reponame to the download path"
+msgstr "下载路径中省略仓库名称"
+
+#: reposync.cpp:136
+msgid "Delete local packages no longer present in repository"
+msgstr "删除本地已从仓库中移除的软件包"
+
+#: reposync.cpp:139
+msgid "Print URLs where the rpms can be downloaded instead of downloading"
+msgstr "仅输出 RPM 软件包的下载 URL 列表"
+
+#: reposync.cpp:142
+msgid "Remove packages that fail OpenPGP signature checking after downloading"
+msgstr "下载后移除未通过 OpenPGP 签名检查的软件包"
+
+#: reposync.cpp:145
+msgid "Download all repository metadata"
+msgstr "下载所有仓库元数据"
+
+#: reposync.cpp:151
+msgid "Download only packages with buildtime newer or equal to YYYY-MM-DD"
+msgstr "仅下载构建日期为 YYYY-MM-DD 或之后的软件包"
+
+#: reposync.cpp:156
+msgid "Root path under which the downloaded repositories are stored"
+msgstr "保存已下载仓库的根目录"
+
+#: reposync.cpp:166
+msgid "Filesystem path considered safe for writing"
+msgstr "允许写入的文件系统路径"
+
+#: reposync.cpp:176
+msgid "Root path under which the downloaded metadata are stored"
+msgstr "保存已下载元数据的根目录"

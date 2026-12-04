@@ -40,3 +40,19 @@ msgid ""
 "Error: Repoclosure ended with unresolved dependencies ({}) across {} "
 "packages."
 msgstr "错误：Repoclosure 退出时还有未解决的依赖项（{}），针对 {} 软件包。"
+
+#: repoclosure.cpp:53
+msgid "List of package specs to check closure for"
+msgstr "要检查其依赖能否满足的软件包规格列表"
+
+#: repoclosure.cpp:66
+msgid "Specify repo ids to check"
+msgstr "指定要检查的仓库 ID"
+
+#: repoclosure.cpp:83
+msgid "Only check packages of specified architectures."
+msgstr "仅检查指定架构的软件包。"
+
+#: repoclosure.cpp:99
+msgid "Only consider the latest version of a package from each repo."
+msgstr "每个仓库中的每个软件包仅考虑最新版本。"

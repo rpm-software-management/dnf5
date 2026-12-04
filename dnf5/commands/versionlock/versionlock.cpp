@@ -42,7 +42,7 @@ void VersionlockCommand::set_argument_parser() {
 
 void VersionlockCommand::register_subcommands() {
     auto * commands_group = get_context().get_argument_parser().add_new_group("versionlock_commands");
-    commands_group->set_header("Versionlock Commands:");
+    commands_group->set_header(_("Versionlock Commands:"));
     get_argument_parser_command()->register_group(commands_group);
     register_subcommand(std::make_unique<VersionlockAddCommand>(get_context()), commands_group);
     register_subcommand(std::make_unique<VersionlockExcludeCommand>(get_context()), commands_group);
