@@ -35,8 +35,13 @@ prepare:
         libdnf5-cli-debuginfo libdnf5-cli-devel libdnf5-cli --repo
         copr:copr.fedorainfracloud.org:rpmsoftwaremanagement:dnf-nightly
         --destdir=/var/share/dnf5-nightly
-      # Extract packages
-      - cd /var/share/dnf5-nightly && for rpm in *.rpm; do rpm2cpio "$rpm" | cpio -idmv; done
-      - cd /var/share/test-artifacts && for rpm in *.rpm; do rpm2cpio "$rpm" | cpio -idmv; done
+      - |
+        for dir in /var/share/dnf5-nightly /var/share/test-artifacts; do
+          cd "$dir"
+          for rpm in *.rpm; do
+            # cpio stops at the archive trailer. Drain any padding so rpm2cpio can finish.
+            rpm2cpio "$rpm" | { cpio -idmv && cat > /dev/null; }
+          done
+        done
 execute:
   how: tmt

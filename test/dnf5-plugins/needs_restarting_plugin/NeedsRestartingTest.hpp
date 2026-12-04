@@ -25,6 +25,7 @@
 
 class NeedsRestartingTest : public CppUnit::TestCase {
     CPPUNIT_TEST_SUITE(NeedsRestartingTest);
+    CPPUNIT_TEST(test_process_start_ticks);
     CPPUNIT_TEST(test_processes_option);
     CPPUNIT_TEST(test_exclude_services_option);
     CPPUNIT_TEST(test_processes_and_exclude_services);
@@ -42,6 +43,7 @@ public:
     void setUp() override;
     void tearDown() override;
 
+    void test_process_start_ticks();
     void test_processes_option();
     void test_exclude_services_option();
     void test_processes_and_exclude_services();
