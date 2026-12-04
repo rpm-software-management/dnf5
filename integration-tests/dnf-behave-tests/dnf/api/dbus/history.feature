@@ -422,3 +422,31 @@ Given I successfully execute dnf with args "install cambio-1"
     downgraded: 0
     removed: 0
     """
+
+
+@gh-dnf5-2536
+Scenario: recent_changes filters the available attributes of removed packages
+ When I execute python libdnf5 dbus api script with history interface
+    """
+    for attrs in (["name"], [], ["summary", "evr"]):
+        changes = iface_history.recent_changes({{"package_attrs": dbus.Array(attrs, signature="s")}})
+        pkg, = changes["removed"]
+        print(sorted(map(str, pkg)), int(pkg["transaction_time"]))
+    """
+ Then the exit code is 0
+  And stdout is
+    """
+    ['name', 'transaction_time'] 60
+    ['transaction_time'] 60
+    ['evr', 'transaction_time'] 60
+    """
+
+
+@gh-dnf5-2536
+Scenario: recent_changes rejects an unknown attribute for removed packages
+ When I execute python libdnf5 dbus api script with history interface
+    """
+    iface_history.recent_changes({{"package_attrs": dbus.Array(["name", "unknown"], signature="s")}})
+    """
+ Then the exit code is 1
+  And stderr contains "Package attribute 'unknown' not supported"
