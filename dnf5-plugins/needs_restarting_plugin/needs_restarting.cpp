@@ -107,6 +107,16 @@ void NeedsRestartingCommand::set_argument_parser() {
         "as \"dnf5 needs-restarting\".");
     cmd.register_named_arg(reboothint_arg);
 
+    auto * source_arg = parser.add_new_named_arg("boottimesource");
+    source_arg->set_long_name("boottimesource");
+    source_arg->set_description(_("Select the boot time source for the reboot hint"));
+    source_arg->set_has_value(true);
+    source_arg->set_arg_value_help("auto|systemd|pid1|kernel");
+    source_arg->link_value(&boot_time_source);
+    source_arg->add_conflict_argument(*services_arg);
+    source_arg->add_conflict_argument(*processes_arg);
+    cmd.register_named_arg(source_arg);
+
     dnf5::create_json_option(*this);
 }
 
@@ -178,6 +188,28 @@ sdbus::IConnection & NeedsRestartingCommand::get_system_bus_connection() {
     return *system_bus_connection;
 }
 
+time_t NeedsRestartingCommand::get_systemd_boot_time(Context & ctx) {
+    const auto & logger = ctx.get_base().get_logger();
+    try {
+        auto proxy = sdbus::createProxy(get_system_bus_connection(), SYSTEMD_DESTINATION_NAME, SYSTEMD_OBJECT_PATH);
+
+        const auto systemd_boot_time_us =
+            uint64_t{proxy->getProperty("UnitsLoadStartTimestamp").onInterface(SYSTEMD_MANAGER_INTERFACE)};
+
+        const time_t systemd_boot_time = static_cast<time_t>(systemd_boot_time_us / 1000000);
+
+        if (systemd_boot_time != 0) {
+            logger->debug("Got boot time from systemd: {}", systemd_boot_time);
+            return systemd_boot_time;
+        }
+    } catch (const sdbus::Error & ex) {
+        // Some D-Bus error, maybe we're inside a container.
+        logger->debug("D-Bus error getting boot time from systemd: {}", ex.what());
+    }
+
+    return 0;
+}
+
 time_t NeedsRestartingCommand::get_boot_time(Context & ctx) {
     // We have three sources from which to derive the boot time. These values
     // vary depending on containerization, existing of a Real Time Clock, etc:
@@ -199,37 +231,25 @@ time_t NeedsRestartingCommand::get_boot_time(Context & ctx) {
     //      work on containers which share their kernel with the host---there,
     //      the host kernel uptime is returned.
 
-    const auto & logger = ctx.get_base().get_logger();
-
-    // First, ask systemd for the boot time. If systemd is available, this is
-    // the best option.
-    try {
-        auto proxy = sdbus::createProxy(get_system_bus_connection(), SYSTEMD_DESTINATION_NAME, SYSTEMD_OBJECT_PATH);
-
-        const auto systemd_boot_time_us =
-            uint64_t{proxy->getProperty("UnitsLoadStartTimestamp").onInterface(SYSTEMD_MANAGER_INTERFACE)};
-
-        const time_t systemd_boot_time = static_cast<long>(systemd_boot_time_us) / (1000L * 1000L);
-
-        if (systemd_boot_time != 0) {
-            logger->debug("Got boot time from systemd: {}", systemd_boot_time);
-            return systemd_boot_time;
+    const auto & source = boot_time_source.get_value();
+    time_t boot_time;
+    if (source == "kernel") {
+        boot_time = get_kernel_boot_time(ctx);
+    } else if (source == "pid1") {
+        boot_time = get_proc_1_boot_time(ctx);
+    } else {
+        boot_time = get_systemd_boot_time(ctx);
+        if (source == "auto" && boot_time == 0) {
+            const auto pid1 = get_proc_1_boot_time(ctx);
+            const auto kernel = get_kernel_boot_time(ctx);
+            boot_time = std::max(pid1, kernel);
+            ctx.get_base().get_logger()->debug(
+                "Systemd boot time unavailable, using {} (PID 1: {}, kernel: {}).", boot_time, pid1, kernel);
         }
-    } catch (const sdbus::Error & ex) {
-        // Some D-Bus error, maybe we're inside a container.
-        logger->debug("D-Bus error getting boot time from systemd: {}", ex.what());
     }
-
-    // Otherwise, take the maximum of the st_mtime of /proc/1 and the btime field of /proc/stat.
-    logger->debug(
-        "Couldn't get boot time from systemd, checking st_mtime of /proc/1 and the btime field of /proc/stat.");
-    time_t proc_1_boot_time = get_proc_1_boot_time(ctx);
-    time_t kernel_boot_time = get_kernel_boot_time(ctx);
-    const time_t boot_time = std::max(proc_1_boot_time, kernel_boot_time);
-
-    logger->debug("st_mtime of /proc/1: {}", proc_1_boot_time);
-    logger->debug("btime field of /proc/stat: {}", kernel_boot_time);
-    logger->debug("Using {} as the system boot time.", boot_time);
+    if (source != "auto" && boot_time <= 0) {
+        throw libdnf5::cli::CommandExitError(1, M_("Cannot determine boot time from source \"{}\"."), source);
+    }
     return boot_time;
 }
 
