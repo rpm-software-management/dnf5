@@ -3698,4 +3698,21 @@ BaseWeakPtr Goal::get_base() const {
     return p_impl->base->get_weak_ptr();
 }
 
+bool Goal::is_upgrade() const {
+    for (auto & [action, spec, settings] : p_impl->rpm_specs) {
+        switch (action) {
+            case GoalAction::UPGRADE:
+            case GoalAction::UPGRADE_MINIMAL:
+            case GoalAction::UPGRADE_ALL:
+            case GoalAction::UPGRADE_ALL_MINIMAL:
+            case GoalAction::DISTRO_SYNC:
+            case GoalAction::DISTRO_SYNC_ALL:
+                return true;
+            default:
+                return false;
+        }
+    }
+    return false;
+}
+
 }  // namespace libdnf5
