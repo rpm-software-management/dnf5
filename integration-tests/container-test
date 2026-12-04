@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+from __future__ import annotations
+
 import argparse
 import asyncio
 import os
@@ -9,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import NamedTuple, NoReturn
 
 PROGPATH = os.path.abspath(os.path.dirname(sys.argv[0]))
 
@@ -20,7 +23,47 @@ DESTRUCTIVE_TAGS = set(consts.DESTRUCTIVE_TAGS)
 DNF5DAEMON_TAGS = set(consts.DNF5DAEMON_TAGS)
 
 
-def command_line_parser():
+class CommandResult(NamedTuple):
+    returncode: int
+    stdout_lines: list[str]
+    stderr_lines: list[str]
+
+
+class DiscoveredFeature(NamedTuple):
+    path: str
+    scenario_lines: list[str]
+
+
+class TestUnit(NamedTuple):
+    feature: str
+    behave_args: list[str]
+
+
+class Arguments(argparse.Namespace):
+    command: str | None
+    suite: str
+    container: str
+    devel: bool
+    docker: bool
+    verbose: bool
+    docker_file: str
+    usecache: bool
+    type: str | None
+    base: str | None
+    container_args: list[str] | None
+    jobs: int | None
+    reserve: bool
+    reserveonfail: bool
+    tags: list[str]
+    noxfail: bool
+    dnf_command: str | None
+    junit_directory: str | None
+    enable_network: bool
+    no_destructive: bool
+    featurefiles: list[str]
+
+
+def command_line_parser() -> argparse.ArgumentParser:
     '''
     Initialize and return command line arguments parser.
     '''
@@ -116,37 +159,35 @@ def command_line_parser():
     return parser
 
 
-def error(msg):
+def error(msg: str) -> NoReturn:
     print('Error: ' + msg, file=sys.stderr)
     sys.exit(1)
 
 
-def execute(command):
+def execute(command: list[str]) -> CommandResult:
     '''
     Execute the `command` in a new process, wait for process to finish and
-    return (exit code, [captured sdout lines], [captured stderr lines])
+    return (exit code, [captured stdout lines], [captured stderr lines])
     '''
     # print('Running: ', ' '.join(command), file=sys.stderr)
     process = subprocess.Popen(
         command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     out_encoding = sys.stdout.encoding or 'utf-8'
     stdout, stderr = process.communicate()
-    return process.returncode, \
-        stdout.decode(out_encoding).split('\n'), \
-        stderr.decode(out_encoding).split('\n')
+    return CommandResult(process.returncode, stdout.decode(out_encoding).split('\n'), stderr.decode(out_encoding).split('\n'))
 
 
 class BehaveRunner(object):
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.command_line_parser = command_line_parser()
-        self.command_line_args = self.command_line_parser.parse_args()
-        self._docker_bin = None
-        self._volumes = None
+        self.command_line_args = self.command_line_parser.parse_args(namespace=Arguments())
+        self._docker_bin: list[str] | None = None
+        self._volumes: list[str] | None = None
 
-    def __call__(self):
+    def __call__(self) -> None:
         command = getattr(self, 'command_%s' % self.command_line_args.command, None)
-        if command == None:
+        if command is None:
             self.command_line_parser.print_help()
             error("No command specified")
         if not command:
@@ -156,7 +197,7 @@ class BehaveRunner(object):
         command()
 
     @property
-    def param_reserve(self):
+    def param_reserve(self) -> list[str]:
         if self.command_line_args.reserve:
             return ['-r']
         elif self.command_line_args.reserveonfail:
@@ -165,27 +206,27 @@ class BehaveRunner(object):
             return []
 
     @property
-    def param_tty(self):
+    def param_tty(self) -> list[str]:
         retval = []
         if self.param_reserve:
             retval.append('-it')
         return retval
 
     @property
-    def param_cache(self):
+    def param_cache(self) -> list[str]:
         retval = []
         if not self.command_line_args.usecache:
             retval.append('--no-cache')
         return retval
 
     @property
-    def docker_bin(self):
+    def docker_bin(self) -> list[str]:
         '''
         Autodetection whether podman (default) or docker is gonna be used
         '''
         if self._docker_bin is None:
-            docker_available = not execute(["bash", "-c", "command -v docker"])[0]
-            podman_available = not execute(["bash", "-c", "command -v podman"])[0]
+            docker_available = execute(["bash", "-c", "command -v docker"]).returncode == 0
+            podman_available = execute(["bash", "-c", "command -v podman"]).returncode == 0
             if self.command_line_args.docker:
                 if not docker_available:
                     error("Docker is not installed.")
@@ -200,7 +241,7 @@ class BehaveRunner(object):
         return self._docker_bin
 
     @property
-    def volumes(self):
+    def volumes(self) -> list[str]:
         if self._volumes is None:
             self._volumes = []
             if self.command_line_args.devel:
@@ -215,11 +256,11 @@ class BehaveRunner(object):
         return self._volumes
 
     @property
-    def capabilities(self):
+    def capabilities(self) -> list[str]:
         return ['--cap-add', 'CAP_SYS_CHROOT']
 
     @property
-    def tags(self):
+    def tags(self) -> list[str]:
         if hasattr(self.command_line_args, 'tags'):
             tags = self.command_line_args.tags.copy()
         else:
@@ -233,27 +274,27 @@ class BehaveRunner(object):
             tags.remove("dnf5")
         return tags
 
-    def parse_behave_dry_run(self, output):
+    def parse_behave_dry_run(self, output: list[str]) -> list[DiscoveredFeature]:
         '''
         Parsing of the `behave --dry-run` output.
         Returns feature paths and the selected scenario line numbers.
         '''
         re_feature = re.compile(r'^ *Feature:.*# +(?P<file>.*):.*$')
         re_scenario = re.compile(r'^ *Scenario(?: Outline)?: .*# +.*:(\d+)\s*$')
-        tests = []
+        tests: list[DiscoveredFeature] = []
         for line in output:
             # Feature
             match = re_feature.match(line)
             if match:
-                tests.append((match.group('file'), []))
+                tests.append(DiscoveredFeature(match.group('file'), []))
                 continue
             # Scenario
             match = re_scenario.match(line)
             if match and tests:
-                tests[-1][1].append(match.group(1))
+                tests[-1].scenario_lines.append(match.group(1))
         return tests
 
-    def dry_run(self, tags=None):
+    def dry_run(self, tags: list[str] | None = None) -> list[DiscoveredFeature]:
         command = self.docker_bin + ['run', '--rm']
         command += self.volumes
         command += [self.command_line_args.container, 'behave', '--dry-run', '--no-skipped']
@@ -275,11 +316,11 @@ class BehaveRunner(object):
             error(msg)
         return self.parse_behave_dry_run(stdout)
 
-    def command_list(self):
+    def command_list(self) -> None:
         '''
         List all features available in the container.
         '''
-        def remove_prefix(text, prefix):
+        def remove_prefix(text: str, prefix: str) -> str:
             if text.startswith(prefix):
                 return text[len(prefix):]
             return text
@@ -287,7 +328,7 @@ class BehaveRunner(object):
         for (feature, scenarios) in self.dry_run():
             print(remove_prefix(feature, self.command_line_args.suite + "/"))
 
-    def command_shell(self):
+    def command_shell(self) -> None:
         '''
         Run shell inside the container.
         '''
@@ -297,7 +338,7 @@ class BehaveRunner(object):
         command += [self.command_line_args.container, 'bash']
         subprocess.call(command)
 
-    def command_run(self):
+    def command_run(self) -> None:
         '''
         Run specified tests in the container.
         '''
@@ -334,13 +375,14 @@ class BehaveRunner(object):
                 elif not args.no_destructive:
                     # if destructive tests are enabled (default), run each one separately
                     report += 1
-                    destructive.append((feature, ['-D', 'destructive=yes', f'--junit-directory=/junit/{feature}_{report}',
-                                                  f'{feature}:{line}']))
+                    destructive.append(TestUnit(feature, [
+                        '-D', 'destructive=yes', f'--junit-directory=/junit/{feature}_{report}', f'{feature}:{line}',
+                    ]))
             if locations:
-                regular.append((feature, [f'--junit-directory=/junit/{feature}_0', *locations]))
+                regular.append(TestUnit(feature, [f'--junit-directory=/junit/{feature}_0', *locations]))
 
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp = Path(tmp)
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp = Path(tmp_dir)
             try:
                 failed = asyncio.run(self.run_units(run, wrapper, destructive, regular, jobs, tmp))
             except KeyboardInterrupt:
@@ -352,12 +394,16 @@ class BehaveRunner(object):
         if failed:
             error('\n'.join(['Failed test(s):'] + sorted(failed)))
 
-    async def run_units(self, run, wrapper, destructive, regular, jobs, tmp):
+    async def run_units(
+        self, run: list[str], wrapper: list[str], destructive: list[TestUnit],
+        regular: list[TestUnit], jobs: int, tmp: Path,
+    ) -> set[str]:
         units = enumerate(destructive + regular)
         current = 0
-        done, failed = set(), set()
+        done: set[int] = set()
+        failed: set[str] = set()
 
-        def output(index, data):
+        def output(index: int, data: bytes) -> None:
             if index == current:
                 sys.stdout.buffer.write(data)
                 sys.stdout.buffer.flush()
@@ -365,20 +411,20 @@ class BehaveRunner(object):
                 with (tmp / str(index)).open('ab') as log:
                     log.write(data)
 
-        async def invoke(index, command, *, quiet=False, tty=False):
+        async def invoke(index: int, command: list[str], *, quiet: bool = False, tty: bool = False) -> int:
             if self.command_line_args.verbose:
                 output(index, ('Running command: ' + ' '.join(command) + '\n').encode())
-            pipes = {} if tty else dict(stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            stdout, stderr = (None, None) if tty else (subprocess.PIPE, subprocess.STDOUT)
             if quiet:
-                pipes = dict(stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-            process = await asyncio.create_subprocess_exec(*command, **pipes)
+                stdout, stderr = subprocess.DEVNULL, subprocess.PIPE
+            process = await asyncio.create_subprocess_exec(*command, stdout=stdout, stderr=stderr)
             stream = process.stderr if quiet else process.stdout
             if stream:
                 while data := await stream.read(65536):
                     output(index, data)
             return await process.wait()
 
-        async def worker():
+        async def worker() -> None:
             nonlocal current
             container = None
             for index, (feature, options) in units:
@@ -395,7 +441,7 @@ class BehaveRunner(object):
                         status = await invoke(index, start + ['-d', '--init', image, 'sleep', 'infinity'], quiet=True)
                         if not status:
                             container = cidfile.read_text().strip()
-                    if not status:
+                    if container is not None:
                         status = await invoke(index, self.docker_bin + ['exec', container, *wrapper, *options])
                 if status:
                     failed.add(feature)
@@ -413,7 +459,7 @@ class BehaveRunner(object):
         await asyncio.gather(*(worker() for _ in range(min(jobs, len(destructive) + len(regular)))))
         return failed
 
-    def command_build(self):
+    def command_build(self) -> None:
         '''
         Build container for testing
         '''
