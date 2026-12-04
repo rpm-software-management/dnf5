@@ -27,7 +27,7 @@ needs-restarting Command
 Synopsis
 ========
 
-``dnf5 needs-restarting [-p | --processes [-e | --exclude-services]] [-s | --services] [-r | --reboothint] [--json]``
+``dnf5 needs-restarting [-p | --processes [-e | --exclude-services]] [-s | --services] [-r | --reboothint] [--boottimesource=<source>] [--json]``
 
 
 Description
@@ -54,6 +54,10 @@ Options
 
 ``-r, --reboothint``
     | Has no effect, kept for compatibility with DNF 4. "dnf4 needs-restarting -r" provides the same functionality as "dnf5 needs-restarting".
+
+``--boottimesource=<source>``
+    | Select the boot timestamp used for the system reboot hint. The default, ``auto``, uses systemd when available, then falls back to the later of the PID 1 and kernel timestamps.
+    | Use ``systemd`` for the service manager's ``UnitsLoadStartTimestamp``, ``pid1`` for the modification time of ``/proc/1``, or ``kernel`` for the ``btime`` field in ``/proc/stat``. An unavailable explicit source raises an error. This option conflicts with ``--services`` and ``--processes``.
 
 ``--json``
     | Request JSON output format for machine-readable results.
