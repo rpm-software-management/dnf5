@@ -22,6 +22,7 @@
 #include "callbacks.hpp"
 #include "const.hpp"
 #include "dbus.hpp"
+#include "journal_logger.hpp"
 #include "services/advisory/advisory.hpp"
 #include "services/base/base.hpp"
 #include "services/comps/group.hpp"
@@ -33,7 +34,6 @@
 #include "utils.hpp"
 
 #include <libdnf5/conf/const.hpp>
-#include <libdnf5/logger/stream_logger.hpp>
 #include <libdnf5/repo/package_downloader.hpp>
 #include <libdnf5/transaction/offline.hpp>
 #include <libdnf5/utils/fs/file.hpp>
@@ -41,7 +41,6 @@
 
 #include <chrono>
 #include <filesystem>
-#include <iostream>
 #include <optional>
 #include <string>
 
@@ -78,7 +77,7 @@ static const std::unordered_set<std::string> ALLOWED_MAIN_CONF_OVERRIDES = {
 
 void Session::setup_base() {
     std::vector<std::unique_ptr<libdnf5::Logger>> loggers;
-    loggers.emplace_back(std::make_unique<libdnf5::StdCStreamLogger>(std::cerr));
+    loggers.emplace_back(std::make_unique<JournalLogger>());
     base = std::make_unique<libdnf5::Base>(std::move(loggers));
 
     auto & config = base->get_config();
