@@ -22,6 +22,8 @@
 #include "utils/string.hpp"
 
 #include <libdnf5/rpm/nevra.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+#include <libdnf5/utils/format.hpp>
 
 #include <cctype>
 #include <map>
@@ -108,31 +110,39 @@ std::string PkgColorizer::to_escape(const std::string & color) {
 }
 
 std::string PkgColorizer::get_coloring_description() {
-    std::ostringstream desc;
-
-    std::string separator("(");
+    const std::string reset{color_to_escape.at("reset")};
+    std::string desc;
+    std::string_view separator{"("};
 
     // [NOTE](mfocko) Is there a possibility of any other meaning?
     // Colorizer is written generically (with respect to the ordering against
     // the “base set” of packages), but currently it is only used in the meaning
     // as described below.
-    for (auto && [description, color] : {
-             std::make_pair("install", color_not_found),
-             std::make_pair("downgrade", color_lt),
-             std::make_pair("reinstall", color_eq),
-             std::make_pair("upgrade", color_gt),
-         }) {
+    const auto add = [&](const char * format, const std::string & color) {
         if (color.empty()) {
             // skip uncolored packages
-            continue;
+            return;
         }
-
-        desc << separator << "available for " << color << description << color_to_escape.at("reset");
+        desc += separator;
+        desc += libdnf5::utils::sformat(format, color, reset);
         separator = ", ";
-    }
-    desc << ")";
+    };
 
-    return desc.str();
+    // Note for translators: Item of the color legend printed after a section
+    // heading in the package list, e.g. "Available packages (available for
+    // reinstall, available for upgrade)". The first "{}" switches the terminal
+    // color on, the second "{}" resets it. Keep both and keep their order;
+    // the text between them is printed in the color used for such packages.
+    add(_("available for {}install{}"), color_not_found);
+    // Note for translators: See "available for {}install{}".
+    add(_("available for {}downgrade{}"), color_lt);
+    // Note for translators: See "available for {}install{}".
+    add(_("available for {}reinstall{}"), color_eq);
+    // Note for translators: See "available for {}install{}".
+    add(_("available for {}upgrade{}"), color_gt);
+
+    desc += ")";
+    return desc;
 }
 
 }  // namespace libdnf5::cli::output
