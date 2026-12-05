@@ -789,6 +789,73 @@ void ArgumentParser::Command::help() const noexcept {
         }
     }
 
+    // When named-arg inheritance is enabled every subcommand accepts the
+    // globals registered on its ancestors.  The usage line already advertises
+    // them as "[GLOBAL OPTIONS]" -- render them so `dnf <subcmd> --help` is
+    // discoverable.  Respects original grouping; deduplicates any arg that
+    // already appears locally by id.
+    if (owner.p_impl->inherit_named_args && parent) {
+        // Collect all inherited named args and groups.
+        std::vector<NamedArg *> inherited_args;
+        std::vector<Group *> inherited_groups;
+        std::set<std::string> seen_group_ids;
+        std::set<Argument *> seen_inherited_args;
+        for (auto * anc = parent; anc; anc = anc->parent) {
+            for (auto * na : anc->get_named_args()) {
+                if (seen_inherited_args.insert(na).second) {
+                    inherited_args.push_back(na);
+                }
+            }
+            for (auto * grp : anc->get_groups()) {
+                if (seen_group_ids.insert(grp->get_id()).second) {
+                    inherited_groups.push_back(grp);
+                }
+            }
+        }
+        if (!inherited_args.empty()) {
+            // Args already shown locally -- don't repeat.
+            std::set<std::string> local_arg_ids;
+            for (auto * na : named_args) {
+                local_arg_ids.insert(na->get_id());
+            }
+            const std::set<Argument *> inherited_args_set(inherited_args.begin(), inherited_args.end());
+
+            // Render grouped inherited args under their original group header.
+            for (auto * grp : inherited_groups) {
+                struct libscols_line * header{nullptr};
+                for (auto * arg : grp->get_arguments()) {
+                    auto * named_arg = dynamic_cast<NamedArg *>(arg);
+                    if (!named_arg || inherited_args_set.count(arg) == 0) {
+                        continue;
+                    }
+                    if (local_arg_ids.count(named_arg->get_id())) {
+                        continue;
+                    }
+                    if (!header) {
+                        help.add_newline();
+                        header = help.add_header(grp->get_header());
+                    }
+                    help.add_line(get_named_arg_names(named_arg), arg->get_description(), header);
+                    args_used_in_groups.insert(arg);
+                }
+            }
+            // Any inherited args not covered by a group: list ungrouped.
+            std::vector<NamedArg *> ungrouped_inherited;
+            for (auto * arg : inherited_args) {
+                if (args_used_in_groups.count(arg) == 0 && local_arg_ids.count(arg->get_id()) == 0) {
+                    ungrouped_inherited.push_back(arg);
+                }
+            }
+            if (!ungrouped_inherited.empty()) {
+                help.add_newline();
+                struct libscols_line * header = help.add_header(_("Global options:"));
+                for (const auto * arg : ungrouped_inherited) {
+                    help.add_line(get_named_arg_names(arg), arg->get_description(), header);
+                }
+            }
+        }
+    }
+
     if (!positional_args_help_header.empty() && !pos_args.empty()) {
         const std::set<Argument *> pos_args_set(pos_args.begin(), pos_args.end());
 
