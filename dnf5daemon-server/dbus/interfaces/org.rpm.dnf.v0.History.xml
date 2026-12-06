@@ -54,10 +54,9 @@ along with libdnf.  If not, see <https://www.gnu.org/licenses/>.
         option is set, advisories for all versions between the original and currently
         installed versions are also included.
 
-        For removed packages, only the requested subset of name, arch, and evr
-        is returned. Other recognized package attributes, such as summary, are
-        omitted. An unrecognized attribute name raises an error when converting
-        a package.
+        For removed packages, the default attributes are name, arch, and evr.
+        If package_attrs is specified and the result includes a removed package,
+        requesting any attribute outside this set raises an error.
 
         All packages in the output include a "transaction_time" attribute
         (uint64, unix timestamp) indicating when the transaction that caused
@@ -78,10 +77,11 @@ along with libdnf.  If not, see <https://www.gnu.org/licenses/>.
             - all_advisories: boolean, default "false"
                 Only make sense with include_advisory=true. Include also advisories
                 for all versions between the original and currently installed.
-            - package_attrs: list of strings, default ["name", "summary", "evr", "arch"]
+            - package_attrs: list of strings, default ["name", "summary", "evr", "arch"] for
+                installed, upgraded, and downgraded packages, ["name", "arch", "evr"] for removed packages
                 List of package attributes that are returned for each changed
-                package. Supported attributes are the same as in list() method of
-                the Rpm interface.
+                package. For installed, upgraded, and downgraded packages, supported
+                attributes are the same as in the list() method of the Rpm interface.
             - since: int64, unix timestamp
                 Get changes since a given point in time.
             - interactive: boolean, default false
