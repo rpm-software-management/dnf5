@@ -597,36 +597,3 @@ msgstr ""
 #: utils/userconfirm.cpp:60
 msgid "Is this ok [y/N]: "
 msgstr ""
-
-#: argument_parser.cpp:507
-#, c++-format
-msgid "Alias for {}"
-msgstr ""
-
-#: argument_parser.cpp:865
-msgid "Commands:"
-msgstr ""
-
-#: argument_parser.cpp:866
-msgid "Options:"
-msgstr ""
-
-#: argument_parser.cpp:867
-msgid "Arguments:"
-msgstr ""
-
-#: argument_parser.cpp:686
-msgid "[GLOBAL OPTIONS]"
-msgstr ""
-
-#: argument_parser.cpp:686
-msgid "[OPTIONS]"
-msgstr ""
-
-#: argument_parser.cpp:690
-msgid "[ARGUMENTS]"
-msgstr ""
-
-#: argument_parser.cpp:695
-msgid "<COMMAND> ..."
-msgstr ""

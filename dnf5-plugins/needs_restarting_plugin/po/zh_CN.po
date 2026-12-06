@@ -27,25 +27,3 @@ msgstr "无法连接到 D-Bus: {}"
 msgid ""
 "Warning: The following services should not be restarted but require a reboot:"
 msgstr ""
-
-#: needs_restarting.cpp:66
-msgid "Determine whether system or systemd services need restarting"
-msgstr "判断系统或 systemd 服务是否需要重启"
-
-#: needs_restarting.cpp:74
-msgid "List systemd services started before their dependencies were updated"
-msgstr "列出在其依赖项更新之前启动的 systemd 服务"
-
-#: needs_restarting.cpp:85
-msgid "List processes started before their dependencies were updated"
-msgstr "列出在其依赖项更新之前启动的进程"
-
-#: needs_restarting.cpp:96
-msgid "Exclude processes managed by systemd services (use with --processes)"
-msgstr "排除由 systemd 服务管理的进程（与 --processes 一起使用）"
-
-#: needs_restarting.cpp:105
-msgid ""
-"Has no effect, kept for compatibility with DNF 4. \"dnf4 needs-restarting "
-"-r\" provides the same functionality as \"dnf5 needs-restarting\"."
-msgstr "为兼容 DNF 4 而保留，此选项无实际效果。“dnf4 needs-restarting -r”与“dnf5 needs-restarting”功能相同。"

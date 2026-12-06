@@ -434,7 +434,7 @@ msgstr ""
 
 #: commands/clean/clean.cpp:76
 msgid "Remove or expire cached data"
-msgstr "删除缓存数据或将其标记为过期"
+msgstr ""
 
 #: commands/clean/clean.cpp:91
 #, c++-format
@@ -764,10 +764,12 @@ msgid ""
 msgstr "列出不被其他已安装软件包所依赖的已安装软件包组"
 
 #: commands/list/info.hpp:38
+#, fuzzy
+#| msgid "Lists packages depending on the packages' relation to the system"
 msgid ""
 "Lists packages depending on the packages' relation to the system with "
 "additional details"
-msgstr "按软件包与系统的关系列出软件包并显示详细信息"
+msgstr "根据软件包与系统的关系列出软件包"
 
 #: commands/list/list.cpp:49
 msgid "List of package-spec-NI to match (case insensitively)"
@@ -1257,8 +1259,10 @@ msgid "Add new entry to versionlock configuration"
 msgstr "在版本锁配置中添加新条目"
 
 #: commands/versionlock/versionlock_add.cpp:44
+#, fuzzy
+#| msgid "List of package specs to remove versionlock for"
 msgid "List of packages to lock to their current versions"
-msgstr "要锁定在当前版本的软件包列表"
+msgstr "列出要删除版本锁的软件包规格"
 
 #: commands/versionlock/versionlock_add.cpp:107
 #: commands/versionlock/versionlock_exclude.cpp:128
@@ -1300,7 +1304,7 @@ msgstr "在版本锁配置中添加新的排除条目"
 msgid ""
 "List of packages to exclude. If no version is specified, all available "
 "versions of the package will be excluded."
-msgstr "要排除的软件包列表。省略版本时会排除该软件包的所有可用版本。"
+msgstr ""
 
 #: commands/versionlock/versionlock_exclude.cpp:91
 #: commands/versionlock/versionlock_exclude.cpp:103
@@ -1730,46 +1734,66 @@ msgstr "不限制事务的最佳候选"
 
 #: main.cpp:355
 msgid "allow automatic package replacements from different vendors"
-msgstr "允许用其他供应商的软件包自动替换软件包"
+msgstr ""
 
 #: main.cpp:362
 msgid "do not allow automatic package replacements from different vendors"
-msgstr "禁止用其他供应商的软件包自动替换软件包"
+msgstr ""
 
 #: main.cpp:375
+#, fuzzy
+#| msgid ""
+#| "Enable additional repositories. List option. Supports globs, can be "
+#| "specified multiple times."
 msgid ""
 "Allow switching packages from any vendor to packages from VENDOR. Supports "
 "globs, can be specified multiple times."
-msgstr "允许将任意供应商的软件包替换为 VENDOR 提供的软件包。支持通配符，可多次指定。"
+msgstr "启用额外的仓库。列表选项。支持通配符，可以指定多次。"
 
 #: main.cpp:394
+#, fuzzy
+#| msgid ""
+#| "Disable repositories. List option. Supports globs, can be specified "
+#| "multiple times."
 msgid ""
 "Allow replacing packages from VENDOR to packages from any vendor. Supports "
 "globs, can be specified multiple times."
-msgstr "允许将 VENDOR 提供的软件包替换为任意供应商的软件包。支持通配符，可多次指定。"
+msgstr "禁用仓库。列表选项。支持通配符，可以被指定多次。"
 
 #: main.cpp:413
+#, fuzzy
+#| msgid ""
+#| "Enable libdnf5 plugins by name. List option. Supports globs, can be "
+#| "specified multiple times."
 msgid ""
 "Allow vendor changes for packages matching PKG_NAME (bidirectional). List "
 "option. Supports globs, can be specified multiple times."
-msgstr "允许匹配 PKG_NAME 的软件包双向更换供应商。此选项接受列表，支持通配符，可多次指定。"
+msgstr "通过名称启用 libdnf5 插件。列表选项。支持通配符，可以被指定多次。"
 
 #: main.cpp:442
+#, fuzzy
+#| msgid ""
+#| "Disable repositories. List option. Supports globs, can be specified "
+#| "multiple times."
 msgid ""
 "Add a vendor change policy for this run. Can be specified multiple times."
-msgstr "添加本次运行使用的供应商变更策略。可多次指定。"
+msgstr "禁用仓库。列表选项。支持通配符，可以被指定多次。"
 
 #: main.cpp:457
 #, c++-format
 msgid ""
 "Remove all vendor change policies. Can be combined with {} to replace them."
-msgstr "移除所有供应商变更策略。可与 {} 配合使用以替换这些策略。"
+msgstr ""
 
 #: main.cpp:476
+#, fuzzy
+#| msgid ""
+#| "Disable repositories. List option. Supports globs, can be specified "
+#| "multiple times."
 msgid ""
 "Disable vendor change policies whose source matches the specified pattern. "
 "Supports globs, can be specified multiple times."
-msgstr "禁用来源匹配指定模式的供应商变更策略。支持通配符，可多次指定。"
+msgstr "禁用仓库。列表选项。支持通配符，可以被指定多次。"
 
 #: main.cpp:493
 msgid ""
@@ -1844,12 +1868,16 @@ msgid "override the value of $releasever in config and repo files"
 msgstr "覆盖在配置文件和仓库文件中 $releasever 的值"
 
 #: main.cpp:689
+#, fuzzy
+#| msgid "override the value of $releasever in config and repo files"
 msgid "override the value of $releasever_major in config and repo files"
-msgstr "覆盖配置文件和仓库文件中的 $releasever_major 值"
+msgstr "覆盖在配置文件和仓库文件中 $releasever 的值"
 
 #: main.cpp:702
+#, fuzzy
+#| msgid "override the value of $releasever in config and repo files"
 msgid "override the value of $releasever_minor in config and repo files"
-msgstr "覆盖配置文件和仓库文件中的 $releasever_minor 值"
+msgstr "覆盖在配置文件和仓库文件中 $releasever 的值"
 
 #: main.cpp:715
 msgid ""
@@ -1875,8 +1903,10 @@ msgid "Print variable values to stdout"
 msgstr "打印变量值到标准输出"
 
 #: main.cpp:784
+#, fuzzy
+#| msgid "Print variable values to stdout"
 msgid "Print loaded vendor change policies to stdout"
-msgstr "将已加载的供应商变更策略输出到标准输出"
+msgstr "打印变量值到标准输出"
 
 #: main.cpp:798
 msgid "Show DNF5 version and exit"
@@ -1888,7 +1918,7 @@ msgstr "强制使用不同的系统架构。"
 
 #: main.cpp:844
 msgid "Skip acquiring file locks, such as the lock on the system repository"
-msgstr "跳过获取文件锁，例如系统仓库的文件锁"
+msgstr ""
 
 #: main.cpp:859
 msgid "Software Management Commands:"
@@ -2298,12 +2328,17 @@ msgstr "根据来源仓库的 ID 筛选已安装的软件包。"
 msgid "\"--installed-from_repo\" already defined with different value"
 msgstr "\"--installed-from_repo\" 已经被使用不同的值定义"
 
-#: shared_options.cpp:238
+#: shared_options.cpp:236
+#, fuzzy
+#| msgid ""
+#| "The following items can be selected only from the specified repositories. "
+#| "All enabled repositories will still be used to satisfy dependencies."
 msgid ""
 "The following items can be selected only from the specified vendors. The "
 "vendor is ignored or vendor change policies (if allow_vendor_change=0) will "
 "still be used for items that satisfy dependencies."
-msgstr "后续指定的项目只能从所列供应商中选取。用于满足依赖的项目将忽略此供应商限制，或在 allow_vendor_change=0 时继续应用供应商变更策略。"
+msgstr ""
+"以下项目只能从指定的存储库中选择。所有已启用的存储库仍将用于满足依赖项。"
 
 #: shared_options.cpp:239
 #, fuzzy
@@ -2334,559 +2369,3 @@ msgstr "\"--from_vendor\" 已经被使用不同的值定义"
 #~ msgstr ""
 #~ "警告: \"_execute\" 命令仅供内部使用且不允许用户直接使用。启动系统升级或离"
 #~ "线事务，应该使用 \"dnf5 offline reboot\" 命令。"
-
-#: commands/check-upgrade/check-upgrade.cpp:66
-msgid "Show changelogs before update."
-msgstr "更新前显示变更日志。"
-
-#: commands/check-upgrade/check-upgrade.cpp:73
-msgid "List of package-spec-N to check for upgrades"
-msgstr "要检查是否有升级的 package-spec-N 列表"
-
-#: commands/check/check.cpp:249
-msgid ""
-"Checks the local packagedb and produces information on any problems it "
-"finds.\n"
-"The set of checks performed can be specified with options."
-msgstr "检查本地软件包数据库并报告发现的问题。可通过选项指定检查项目。"
-
-#: commands/check/check.cpp:253
-msgid "Show missing dependencies and conflicts"
-msgstr "显示缺失的依赖和冲突"
-
-#: commands/check/check.cpp:254
-msgid "Show duplicated packages"
-msgstr "显示重复的软件包"
-
-#: commands/check/check.cpp:255
-msgid "Show obsoleted packages"
-msgstr "显示被取代的软件包"
-
-#: commands/debuginfo-install/debuginfo-install.cpp:58
-msgid ""
-"List of package-spec-NPFB to install the associated debuginfo packages for"
-msgstr "要安装对应 debuginfo 软件包的 package-spec-NPFB 列表"
-
-#: commands/distro-sync/distro-sync.cpp:50
-msgid "List of package-spec-NPFB specifying which packages will be synced"
-msgstr "指定要同步的软件包的 package-spec-NPFB 列表"
-
-#: commands/downgrade/downgrade.cpp:45
-msgid "List of packages to downgrade"
-msgstr "要降级的软件包列表"
-
-#: commands/download/download.cpp:53
-msgid "Download software to the current directory"
-msgstr "将软件包下载到当前目录"
-
-#: commands/download/download.cpp:61
-msgid "List of package-spec-NPFB to download"
-msgstr "要下载的 package-spec-NPFB 列表"
-
-#: commands/download/download.cpp:90
-msgid "Resolve and download needed dependencies"
-msgstr "解析并下载所需的依赖项"
-
-#: commands/download/download.cpp:97
-msgid ""
-"When running with --resolve, download all dependencies (do not exclude "
-"already installed ones)"
-msgstr "使用 --resolve 时下载所有依赖项，包括已安装的依赖项"
-
-#: commands/download/download.cpp:103
-msgid "When running with --resolve, resolve all specified packages together"
-msgstr "使用 --resolve 时一并解析所有指定的软件包"
-
-#: commands/download/download.cpp:109
-msgid "Download the src.rpm instead"
-msgstr "改为下载 src.rpm 软件包"
-
-#: commands/download/download.cpp:115
-msgid "Download the -debuginfo package instead"
-msgstr "改为下载 -debuginfo 软件包"
-
-#: commands/download/download.cpp:121
-msgid "Download the -debugsource package instead"
-msgstr "改为下载 -debugsource 软件包"
-
-#: commands/download/download.cpp:127
-msgid "Print a URL where the rpms can be downloaded instead of downloading"
-msgstr "仅输出 RPM 软件包的下载 URL"
-
-#: commands/download/download.cpp:141
-msgid "When running with --url, limit to specific protocols"
-msgstr "使用 --url 时，仅显示指定协议的 URL"
-
-#: commands/download/download.cpp:158
-msgid "Limit to packages of given architectures."
-msgstr "仅处理指定架构的软件包。"
-
-#: commands/environment/environment_info.cpp:39
-msgid "Print details about comps environments"
-msgstr "显示 comps 环境的详细信息"
-
-#: commands/environment/environment_list.cpp:37
-msgid "List comps environments"
-msgstr "列出 comps 环境"
-
-#: commands/group/group.cpp:41
-msgid "Manage comps groups"
-msgstr "管理 comps 软件包组"
-
-#: commands/group/group_install.cpp:36
-msgid "Install comp environments or groups, including their packages"
-msgstr "安装 comps 环境或软件包组及其中的软件包"
-
-#: commands/group/group_list.cpp:40
-msgid "List comps groups"
-msgstr "列出 comps 软件包组"
-
-#: commands/group/group_remove.cpp:34
-msgid "Remove comp environments or groups, including their packages"
-msgstr "移除 comps 环境或软件包组及其中的软件包"
-
-#: commands/group/group_upgrade.cpp:36
-msgid "Upgrade comp environments or groups, including their packages"
-msgstr "升级 comps 环境或软件包组及其中的软件包"
-
-#: commands/history/history_info.cpp:35
-msgid "Print details about transactions"
-msgstr "显示事务的详细信息"
-
-#: commands/history/history_list.cpp:34
-msgid "List transactions"
-msgstr "列出事务"
-
-#: commands/history/history_redo.cpp:33
-msgid "Repeat all actions from the specified transaction"
-msgstr "重复执行指定事务的所有操作"
-
-#: commands/history/history_rollback.cpp:35
-msgid "Undo all transactions performed after the specified transaction"
-msgstr "撤销在指定事务之后执行的所有事务"
-
-#: commands/history/history_store.cpp:36
-msgid "[experimental] Store transaction to a file"
-msgstr "[实验性] 将事务保存到文件"
-
-#: commands/history/history_store.cpp:45
-msgid ""
-"Path to a directory for storing the transaction, default is \"./transaction\""
-msgstr "保存事务的目录路径，默认为“./transaction”"
-
-#: commands/history/history_undo.cpp:34
-msgid "Revert all actions from the specified transaction"
-msgstr "撤销指定事务的所有操作"
-
-#: commands/install/install.cpp:45
-msgid ""
-"List of <package-spec-NPFB>|@<group-spec>|@<environment-spec> to install"
-msgstr "要安装的 <package-spec-NPFB>|@<group-spec>|@<environment-spec> 列表"
-
-#: commands/leaves/leaves.cpp:43
-msgid ""
-"The `leaves` command is used to list all leaf packages.\n"
-"\n"
-"Leaf packages are installed packages that are not required as a dependency\n"
-"of another installed package. However, two or more installed packages might\n"
-"depend on each other in a dependency cycle. Packages in such cycles that\n"
-"are not required by any other installed package are also leaf.\n"
-"Packages in such cycles form a group of leaf packages.\n"
-"\n"
-"Packages in the output list are sorted by group and the first package\n"
-"in the group is preceded by a '-' character."
-msgstr ""
-"`leaves` 命令列出所有叶节点软件包。\n"
-"\n"
-"叶节点软件包是其他已安装软件包不依赖的已安装软件包。"
-"两个或多个软件包可能相互依赖，形成依赖环。"
-"如果环外的已安装软件包都不依赖这个环中的软件包，则它们共同构成一组叶节点软件包。\n"
-"\n"
-"输出按组排序，每组第一个软件包前加上字符“-”。"
-
-#: commands/makecache/makecache.cpp:39
-msgid "Generate the metadata cache"
-msgstr "生成元数据缓存"
-
-#: commands/mark/mark.cpp:63
-msgid "Mark package as user-installed"
-msgstr "将软件包标记为由用户安装"
-
-#: commands/mark/mark.cpp:71
-msgid "List of package-spec-NPFB to mark"
-msgstr "要标记的 package-spec-NPFB 列表"
-
-#: commands/mark/mark.cpp:96
-msgid "Mark package as installed by a group"
-msgstr "将软件包标记为随软件包组安装"
-
-#: commands/mark/mark.cpp:99
-msgid "Id of group the packages belong to"
-msgstr "软件包所属组的 ID"
-
-#: commands/mark/mark.cpp:117
-msgid "List of package specs"
-msgstr "软件包规格列表"
-
-#: commands/mark/mark.hpp:68
-msgid "Mark package as a dependency"
-msgstr "将软件包标记为依赖项"
-
-#: commands/mark/mark.hpp:79
-msgid "Mark package as a weak dependency"
-msgstr "将软件包标记为弱依赖项"
-
-#: commands/module/module.cpp:62
-msgid "Stream Management Commands:"
-msgstr "模块流管理命令："
-
-#: commands/module/module_disable.cpp:35
-msgid "Disable modules including all their streams."
-msgstr "禁用模块及其所有模块流。"
-
-#: commands/module/module_disable.cpp:38
-msgid "List of module specs to disable"
-msgstr "要禁用的模块规格列表"
-
-#: commands/module/module_enable.cpp:34
-msgid "Enable module streams and make their packages available."
-msgstr "启用模块流，使其软件包可用。"
-
-#: commands/module/module_enable.cpp:37
-msgid "List of module specs to enable"
-msgstr "要启用的模块规格列表"
-
-#: commands/module/module_install.cpp:28
-msgid "Install module profiles, including their packages."
-msgstr "安装模块配置档及其中的软件包。"
-
-#: commands/module/module_list.cpp:35
-msgid "List module streams"
-msgstr "列出模块流"
-
-#: commands/module/module_provides.cpp:28
-msgid "Print module and module profile the specified packages come from."
-msgstr "显示指定软件包所属的模块及模块配置档。"
-
-#: commands/module/module_remove.cpp:28
-msgid "Remove installed module profiles including their packages."
-msgstr "移除已安装的模块配置档及其中的软件包。"
-
-#: commands/module/module_repoquery.cpp:30
-msgid "List packages that belong to specified modules."
-msgstr "列出指定模块中的软件包。"
-
-#: commands/module/module_reset.cpp:35
-msgid "Reset module state so it's no longer enabled or disabled."
-msgstr "重置模块状态，清除已启用或已禁用的状态。"
-
-#: commands/module/module_reset.cpp:38
-msgid "List of module specs to reset"
-msgstr "要重置的模块规格列表"
-
-#: commands/module/module_switch_to.cpp:29
-msgid ""
-"Enable different module streams, upgrade their profiles and distro-sync "
-"packages."
-msgstr "切换启用的模块流，升级其配置档并同步软件包。"
-
-#: commands/offline/offline.cpp:686
-msgid "Remove any stored offline transaction and delete cached package files."
-msgstr "移除已保存的离线事务，并删除缓存的软件包文件。"
-
-#: commands/provides/provides.cpp:54
-msgid "List of package-spec-PFB to query"
-msgstr "要查询的 package-spec-PFB 列表"
-
-#: commands/reinstall/reinstall.cpp:45
-msgid "List of packages to reinstall"
-msgstr "要重新安装的软件包列表"
-
-#: commands/remove/remove.cpp:55
-msgid "Disable removal of dependencies that are no longer used"
-msgstr "禁止移除已不再使用的依赖项"
-
-#: commands/remove/remove.cpp:64
-msgid "Remove old installonly packages"
-msgstr "移除仅安装类软件包的旧版本"
-
-#: commands/remove/remove.cpp:73
-msgid ""
-"Remove older versions of duplicate packages and reinstall the newest version"
-msgstr "移除重复软件包的旧版本，并重新安装最新版本"
-
-#: commands/remove/remove.cpp:87
-msgid ""
-"Limit the number of installonly package versions to keep (must be >=1, used "
-"with --oldinstallonly)"
-msgstr "限制仅安装类软件包所保留的版本数（至少为 1，与 --oldinstallonly 一起使用）"
-
-#: commands/remove/remove.cpp:94
-msgid "List of <package-spec-NF>|@<group-spec>|@<environment-spec> to remove"
-msgstr "要移除的 <package-spec-NF>|@<group-spec>|@<environment-spec> 列表"
-
-#: commands/replay/replay.cpp:45
-msgid ""
-"Path to a directory with stored transaction. Only a single path with one "
-"transaction is supported."
-msgstr "包含已保存事务的目录路径。仅支持一个路径和其中的一项事务。"
-
-#: commands/repo/repo_info.hpp:37
-msgid "Print details about repositories"
-msgstr "显示仓库的详细信息"
-
-#: commands/repo/repo_list.cpp:36
-msgid "List repositories"
-msgstr "列出仓库"
-
-#: commands/repoquery/repoquery.cpp:89
-msgid "Formatting:"
-msgstr "格式化选项："
-
-#: commands/repoquery/repoquery.cpp:103
-msgid "List of package-spec-NIF to match"
-msgstr "要匹配的 package-spec-NIF 列表"
-
-#: commands/repoquery/repoquery.cpp:126
-msgid "Query available packages (default)."
-msgstr "查询可用的软件包（默认）。"
-
-#: commands/repoquery/repoquery.cpp:135
-msgid "Query installed packages."
-msgstr "查询已安装的软件包。"
-
-#: commands/repoquery/repoquery.cpp:151
-msgid ""
-"Limit to groups of installed packages not required by other installed "
-"packages."
-msgstr "仅显示其他已安装软件包不依赖的已安装软件包组。"
-
-#: commands/repoquery/repoquery.cpp:162
-msgid ""
-"Limit to packages that are not installed as dependencies or weak "
-"dependencies."
-msgstr "仅显示安装理由既非依赖也非弱依赖的软件包。"
-
-#: commands/repoquery/repoquery.cpp:173
-msgid ""
-"Limit to installed duplicate packages (i.e. more package versions for  the  "
-"same  name and architecture). Installonly packages are excluded from this "
-"set."
-msgstr "仅显示已安装的重复软件包，即名称和架构相同但版本不同的软件包。仅安装类软件包除外。"
-
-#: commands/repoquery/repoquery.cpp:182
-msgid ""
-"Limit to unneeded installed packages (i.e. packages that were installed as "
-"dependencies but are no longer needed)."
-msgstr "仅显示已安装但不再需要的软件包，即原先作为依赖项安装、现已不再需要的软件包。"
-
-#: commands/repoquery/repoquery.cpp:188
-msgid "Limit to installed installonly packages."
-msgstr "仅显示已安装的仅安装类软件包。"
-
-#: commands/repoquery/repoquery.cpp:197
-msgid ""
-"Limit to installed packages that are not present in any available repository."
-msgstr "仅显示所有可用仓库中均不存在的已安装软件包。"
-
-#: commands/repoquery/repoquery.cpp:205
-msgid ""
-"Limit to available packages that provide an upgrade for some already "
-"installed package."
-msgstr "仅显示可用于升级已安装软件包的可用软件包。"
-
-#: commands/repoquery/repoquery.cpp:224
-msgid ""
-"Limit to N latest packages for a given name.arch (or all except N latest if "
-"N is negative)."
-msgstr "每个 name.arch 仅保留最新的 N 个软件包。N 为负数时，排除最新的 |N| 个软件包。"
-
-#: commands/repoquery/repoquery.cpp:234
-msgid ""
-"Limit to packages that require, enhance, recommend, suggest or supplement "
-"any of <capabilities>."
-msgstr "仅显示要求、增强、推荐、建议或补充任一 <capabilities> 的软件包。"
-
-#: commands/repoquery/repoquery.cpp:243
-msgid "Limit to packages that conflict with any of <capabilities>."
-msgstr "仅显示与任一 <capabilities> 冲突的软件包。"
-
-#: commands/repoquery/repoquery.cpp:252
-msgid ""
-"Limit to packages that enhance any of <capabilities>. Use --whatdepends if "
-"you want to list all depending packages."
-msgstr "仅显示增强任一 <capabilities> 的软件包。要列出所有依赖这些能力的软件包，请使用 --whatdepends。"
-
-#: commands/repoquery/repoquery.cpp:262
-msgid "Limit to packages that obsolete any of <capabilities>."
-msgstr "仅显示取代任一 <capabilities> 的软件包。"
-
-#: commands/repoquery/repoquery.cpp:271
-msgid "Limit to packages that provide any of <capabilities>."
-msgstr "仅显示提供任一 <capabilities> 的软件包。"
-
-#: commands/repoquery/repoquery.cpp:280
-msgid ""
-"Limit to packages that recommend any of <capabilities>. Use --whatdepends if "
-"you want to list all depending packages."
-msgstr "仅显示推荐任一 <capabilities> 的软件包。要列出所有依赖这些能力的软件包，请使用 --whatdepends。"
-
-#: commands/repoquery/repoquery.cpp:290
-msgid ""
-"Limit to packages that require any of <capabilities>. Use --whatdepends if "
-"you want to list all depending packages."
-msgstr "仅显示要求任一 <capabilities> 的软件包。要列出所有依赖这些能力的软件包，请使用 --whatdepends。"
-
-#: commands/repoquery/repoquery.cpp:300
-msgid ""
-"Limit to packages that supplement any of <capabilities>. Use --whatdepends "
-"if you want to list all depending packages."
-msgstr "仅显示补充任一 <capabilities> 的软件包。要列出所有依赖这些能力的软件包，请使用 --whatdepends。"
-
-#: commands/repoquery/repoquery.cpp:310
-msgid ""
-"Limit to packages that suggest any of <capabilities>. Use --whatdepends if "
-"you want to list all depending packages."
-msgstr "仅显示建议任一 <capabilities> 的软件包。要列出所有依赖这些能力的软件包，请使用 --whatdepends。"
-
-#: commands/repoquery/repoquery.cpp:318
-msgid "Limit to packages of these architectures."
-msgstr "仅显示指定架构的软件包。"
-
-#: commands/repoquery/repoquery.cpp:321
-msgid "Limit to packages that own these files."
-msgstr "仅显示拥有指定文件的软件包。"
-
-#: commands/repoquery/repoquery.cpp:327
-msgid ""
-"Limit to packages that require <capability> specified by --whatrequires. "
-"This option is stackable with --whatrequires or --whatdepends only."
-msgstr "仅显示要求 --whatrequires 指定的 <capability> 的软件包。此选项只能与 --whatrequires 或 --whatdepends 一起使用。"
-
-#: commands/repoquery/repoquery.cpp:332
-msgid "Limit to only recently changed packages."
-msgstr "仅显示最近变更的软件包。"
-
-#: commands/repoquery/repoquery.cpp:340
-msgid ""
-"After filtering is finished use packages' corresponding source RPMs for "
-"output (enables source repositories)."
-msgstr "筛选完毕后输出相应的源 RPM 软件包（会启用源码仓库）。"
-
-#: commands/repoquery/repoquery.cpp:345
-msgid "Include packages of inactive module streams."
-msgstr "包括未激活模块流中的软件包。"
-
-#: commands/repoquery/repoquery.cpp:370
-#, c++-format
-msgid ""
-"After filtering is finished get selected attribute of packages and output "
-"packages that provide it. Supports: {}"
-msgstr "筛选完毕后获取所选的软件包属性，并输出提供该属性的软件包。支持的属性如下：{}"
-
-#: commands/repoquery/repoquery.cpp:383
-msgid ""
-"Used with --whatrequires or --providers-of=requires options to query the "
-"packages recursively."
-msgstr "与 --whatrequires 或 --providers-of=requires 一起使用以递归查询软件包。"
-
-#: commands/repoquery/repoquery.cpp:393
-msgid "Show detailed information about the packages."
-msgstr "显示软件包的详细信息。"
-
-#: commands/repoquery/repoquery.cpp:404
-msgid "Display available tags for --queryformat."
-msgstr "显示 --queryformat 可用的标签。"
-
-#: commands/repoquery/repoquery.cpp:416
-msgid "Display format for packages. Default is \"%{full_nevra}\"."
-msgstr "设置软件包的显示格式。默认为“%{full_nevra}”。"
-
-#: commands/repoquery/repoquery.cpp:425
-msgid "Display package changelogs."
-msgstr "显示软件包的变更日志。"
-
-#: commands/repoquery/repoquery.cpp:439
-#, c++-format
-msgid "Like --queryformat=\"{}\" but deduplicated and sorted."
-msgstr "效果与 --queryformat=\"{}\" 类似，输出会去重并排序。"
-
-#: commands/search/search.cpp:58
-msgid "Limit the search to the Name field."
-msgstr "仅在名称字段中搜索。"
-
-#: commands/search/search.cpp:61
-msgid "Limit the search to the Summary field."
-msgstr "仅在摘要字段中搜索。"
-
-#: commands/status/status.cpp:37
-msgid ""
-"Display summary statistics about installed and available packages, groups "
-"and repositories"
-msgstr "显示已安装和可用的软件包、软件包组及仓库的统计摘要"
-
-#: commands/swap/swap.cpp:46
-msgid "The package-spec-NPFB that will be removed"
-msgstr "要移除的软件包的 package-spec-NPFB"
-
-#: commands/swap/swap.cpp:59
-msgid "The package-spec-NPFB that will be installed"
-msgstr "要安装的软件包的 package-spec-NPFB"
-
-#: commands/upgrade/upgrade.cpp:58
-msgid ""
-"List of [<package-spec-NPFB>|@<group-spec>|@<environment-spec>] to upgrade"
-msgstr "要升级的 [<package-spec-NPFB>|@<group-spec>|@<environment-spec>] 列表"
-
-#: commands/upgrade/upgrade.cpp:79
-#, c++-format
-msgid "{} Automatically sets the --downloadonly option."
-msgstr "{} 自动启用 --downloadonly 选项。"
-
-#: commands/versionlock/versionlock.cpp:45
-msgid "Versionlock Commands:"
-msgstr "版本锁定命令："
-
-#: commands/versionlock/versionlock_list.cpp:32
-msgid "List the current versionlock configuration"
-msgstr "列出当前的版本锁定配置"
-
-#: shared_options.cpp:63
-msgid "Solver Options:"
-msgstr "依赖解析选项："
-
-#: shared_options.cpp:70
-msgid "Allow downgrade of dependencies for resolve of requested operation"
-msgstr "允许降级依赖项以完成请求的操作"
-
-#: shared_options.cpp:77
-msgid "Disable downgrade of dependencies for resolve of requested operation"
-msgstr "禁止为完成请求的操作而降级依赖项"
-
-#: shared_options.cpp:90
-msgid ""
-"Set directory used for downloading packages to. Default location is to the "
-"current working directory."
-msgstr "设置软件包下载目录。默认为当前工作目录。"
-
-#: shared_options.cpp:101
-msgid "Only download packages for a transaction"
-msgstr "仅下载事务所需的软件包"
-
-#: shared_options.cpp:112
-msgid "Store the transaction to be performed offline"
-msgstr "保存事务以供离线执行"
-
-#: shared_options.cpp:131
-msgid ""
-"Store the current transaction in a directory at the specified path instead "
-"of running it."
-msgstr "将当前事务保存到指定路径的目录中，稍后即可执行。"
-
-#: shared_options.cpp:147
-msgid "Set up a transient overlay on /usr that will be discarded on reboot."
-msgstr "为 /usr 设置临时叠加层，重启后自动丢弃。"
-
-#: shared_options.cpp:158
-msgid "Request json output format"
-msgstr "以 JSON 格式输出"

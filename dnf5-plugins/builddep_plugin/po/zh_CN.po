@@ -32,38 +32,3 @@ msgstr "宏定义 \"{}\" 的值无效。应为 \"macro expr\" 格式。"
 #: builddep.cpp:359
 msgid "Failed to parse some inputs."
 msgstr "无法解析部分输入。"
-
-#: builddep.cpp:56
-msgid "Install build dependencies for package or spec file"
-msgstr "安装软件包或 spec 文件的构建依赖"
-
-#: builddep.cpp:59
-msgid ""
-"List of specifications. Accepts *.spec / *.src.rpm files or package name."
-msgstr "规格列表，接受 *.spec 或 *.src.rpm 文件或软件包名称。"
-
-#: builddep.cpp:77
-msgid ""
-"Define the RPM macro named \"macro\" to the value \"expr\" when parsing spec "
-"files. Does not apply for source rpm files."
-msgstr "解析 spec 文件时，将名为“macro”的 RPM 宏定义为“expr”。此选项不适用于源 RPM 文件。"
-
-#: builddep.cpp:98
-msgid ""
-"Enable conditional build OPTION when parsing spec files. Does not apply for "
-"source rpm files."
-msgstr "解析 spec 文件时启用条件构建选项 OPTION。此选项不适用于源 RPM 文件。"
-
-#: builddep.cpp:113
-msgid ""
-"Disable conditional build OPTION when parsing spec files. Does not apply for "
-"source rpm files."
-msgstr "解析 spec 文件时禁用条件构建选项 OPTION。此选项不适用于源 RPM 文件。"
-
-#: builddep.cpp:136
-msgid "Treat following commandline arguments as spec files"
-msgstr "将后续命令行参数视为 spec 文件"
-
-#: builddep.cpp:148
-msgid "Treat following commandline arguments as source rpm"
-msgstr "将后续命令行参数视为源 RPM 文件"

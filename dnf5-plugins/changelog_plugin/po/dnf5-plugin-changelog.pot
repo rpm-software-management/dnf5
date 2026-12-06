@@ -22,25 +22,3 @@ msgstr ""
 msgid ""
 "Invalid date passed: \"{}\". Dates in \"YYYY-MM-DD\" format are expected"
 msgstr ""
-
-#: changelog.cpp:50
-msgid "Show package changelogs"
-msgstr ""
-
-#: changelog.cpp:59
-msgid "Show changelog entries since date in the YYYY-MM-DD format"
-msgstr ""
-
-#: changelog.cpp:63
-msgid "Limit the number of changelog entries shown per package"
-msgstr ""
-
-#: changelog.cpp:70
-msgid ""
-"Show new changelog entries for packages that provide an upgrade for an "
-"already installed package"
-msgstr ""
-
-#: changelog.cpp:80
-msgid "List of package-spec-NI to show changelogs for"
-msgstr ""

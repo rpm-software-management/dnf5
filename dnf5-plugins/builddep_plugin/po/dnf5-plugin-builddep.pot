@@ -27,38 +27,3 @@ msgstr ""
 #: builddep.cpp:359
 msgid "Failed to parse some inputs."
 msgstr ""
-
-#: builddep.cpp:56
-msgid "Install build dependencies for package or spec file"
-msgstr ""
-
-#: builddep.cpp:59
-msgid ""
-"List of specifications. Accepts *.spec / *.src.rpm files or package name."
-msgstr ""
-
-#: builddep.cpp:77
-msgid ""
-"Define the RPM macro named \"macro\" to the value \"expr\" when parsing spec "
-"files. Does not apply for source rpm files."
-msgstr ""
-
-#: builddep.cpp:98
-msgid ""
-"Enable conditional build OPTION when parsing spec files. Does not apply for "
-"source rpm files."
-msgstr ""
-
-#: builddep.cpp:113
-msgid ""
-"Disable conditional build OPTION when parsing spec files. Does not apply for "
-"source rpm files."
-msgstr ""
-
-#: builddep.cpp:136
-msgid "Treat following commandline arguments as spec files"
-msgstr ""
-
-#: builddep.cpp:148
-msgid "Treat following commandline arguments as source rpm"
-msgstr ""
