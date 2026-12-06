@@ -36,6 +36,7 @@
 
 #include <cstddef>
 #include <limits>
+#include <stdexcept>
 #include <unordered_map>
 #include <utility>
 
@@ -120,8 +121,8 @@ dnfdaemon::KeyValueMap history_package_to_map(
                 dbus_package.emplace(attr, get_evr(trans_pkg));
                 break;
             default:
-                // Other recognized attributes are unavailable for removed packages.
-                break;
+                throw std::runtime_error(
+                    libdnf5::utils::sformat("Package attribute '{}' not supported for removed packages", attr));
         }
     }
     return dbus_package;
@@ -145,6 +146,8 @@ sdbus::MethodReply History::recent_changes(sdbus::MethodCall & call) {
     auto all_advisories = dnfdaemon::key_value_map_get<bool>(options, "all_advisories", false);
     auto pkg_attrs = dnfdaemon::key_value_map_get<std::vector<std::string>>(
         options, "package_attrs", std::vector<std::string>{"name", "summary", "evr", "arch"});
+    const std::vector<std::string> default_removed_attrs{"name", "arch", "evr"};
+    const auto & removed_attrs = options.contains("package_attrs") ? pkg_attrs : default_removed_attrs;
 
     auto & base = *session.get_base();
     libdnf5::transaction::TransactionHistory history(base);
@@ -288,7 +291,7 @@ sdbus::MethodReply History::recent_changes(sdbus::MethodCall & call) {
                     }
                 } else {
                     if (removed_requested) {
-                        auto removed_map = history_package_to_map(pkg, pkg_attrs);
+                        auto removed_map = history_package_to_map(pkg, removed_attrs);
                         removed_map.emplace("transaction_time", latest_trans_time[pkg_key]);
                         out_removed.push_back(std::move(removed_map));
                     }
