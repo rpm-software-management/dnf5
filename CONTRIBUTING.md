@@ -206,6 +206,20 @@ To reserve a shell session inside the container on test failure (useful for debu
 make test-integration ARGS="-R --command dnf5"
 ```
 
+The bootc suite is not part of `make test-integration`. It provisions a bootc
+system in a disposable VM and reboots it between test phases. To run the bootc
+tests, install TMT with virtual provisioning:
+
+```
+sudo dnf install tmt+all @virtualization
+```
+
+and use:
+
+```
+make test-integration-bootc
+```
+
 To build RPMs using Mock for a more reproducible build (or to target a
 different Fedora version):
 ```

@@ -1,0 +1,37 @@
+FROM localhost/dnf-bot/dnf-testing-bootc:latest
+
+# Import the default GPG key into the RPM database at build time.
+# After bootc install, /usr is read-only and keys can't be imported at runtime.
+RUN rpm --import /opt/ci/dnf-behave-tests/fixtures/gpgkeys/keys/default-key/default-key-public
+
+# Make /opt a symlink to /var/opt. /opt is read-only on bootc systems by default.
+RUN if ! [ /opt -ef /var/opt ]; then \
+        mkdir -p /var/opt && cp -a /opt/. /var/opt/ && rm -rf /opt && ln -s /var/opt /opt; \
+    fi
+
+RUN <<EORUN
+set -xeuo pipefail
+
+# For testing farm
+mkdir -p -m 0700 /var/roothome
+
+# Enable ttyS0 console
+mkdir -p /usr/lib/bootc/kargs.d/
+cat <<KARGEOF >> /usr/lib/bootc/kargs.d/20-console.toml
+kargs = ["console=ttyS0,115200n8"]
+KARGEOF
+
+# cloud-init and rsync are required by TMT
+dnf -y install cloud-init rsync
+ln -s ../cloud-init.target /usr/lib/systemd/system/default.target.wants
+dnf -y clean all
+
+rm -rf /var/cache /var/lib/dnf
+EORUN
+
+# Some rhts-*, rstrnt-* and tmt-* commands are in /usr/local/bin
+COPY bin /usr/local/bin
+
+# In Testing Farm, all ssh things should be reserved for ssh command run after reboot
+COPY .ssh /var/roothome/.ssh
+COPY var /var

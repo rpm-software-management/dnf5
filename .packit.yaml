@@ -100,6 +100,14 @@ jobs:
               id: https://copr.fedorainfracloud.org/coprs/rpmsoftwaremanagement/dnf-nightly/repo/fedora-rawhide/rpmsoftwaremanagement-dnf-nightly-fedora-rawhide.repo
   - job: tests
     trigger: pull_request
+    identifier: "dnf5-bootc-tests"
+    targets:
+      - fedora-all
+      - fedora-eln
+    tmt_plan: "^/plans/integration/behave-dnf5-bootc/"
+    packages: [dnf5]
+  - job: tests
+    trigger: pull_request
     identifier: "dnf5daemon-tests"
     targets:
       - fedora-all
