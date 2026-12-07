@@ -74,7 +74,7 @@ void SolvRepo::userdata_fill(SolvUserdata * userdata) {
     memcpy(userdata->checksum, checksum, CHKSUM_BYTES);
 }
 
-bool SolvRepo::can_use_solvfile_cache(solv::Pool & pool, fs::File & solvfile_cache) {
+bool SolvRepo::can_use_solvfile_cache(solv::Pool & pool, fs::File & solvfile_cache, unsigned char * cache_checksum) {
     auto & logger = *base->get_logger();
 
     if (!solvfile_cache) {
@@ -137,7 +137,11 @@ bool SolvRepo::can_use_solvfile_cache(solv::Pool & pool, fs::File & solvfile_cac
     }
 
     // check solvfile checksum
-    if (memcmp(solv_userdata->checksum, checksum, CHKSUM_BYTES) != 0) {
+    if (cache_checksum) {
+        // The caller decides for itself what a matching checksum is; hand over
+        // the one the cache was written with.
+        memcpy(cache_checksum, solv_userdata->checksum, CHKSUM_BYTES);
+    } else if (memcmp(solv_userdata->checksum, checksum, CHKSUM_BYTES) != 0) {
         logger.debug(
             "Solvfile's repomd checksum doesn't match, read: \"{}\" vs. expected repomd checksum: \"{}\" for: {}",
             pool_bin2hex(*pool, solv_userdata->checksum, sizeof solv_userdata->checksum),
@@ -148,6 +152,44 @@ bool SolvRepo::can_use_solvfile_cache(solv::Pool & pool, fs::File & solvfile_cac
 
     solvfile_cache.rewind();
     return true;
+}
+
+
+void SolvRepo::set_system_checksum(const std::string & cookie) {
+    // The system repo has no repomd to checksum. Combine the cookie libsolv
+    // recorded for the rpm database it has just read, which identifies the
+    // database file itself and the set of attributes taken from it, with dnf's
+    // own cookie over the installed packages. Either one moving on makes the
+    // cache out of date.
+    Id type = 0;
+    const unsigned char * rpmdb_cookie = repo_lookup_bin_checksum(repo, SOLVID_META, REPOSITORY_RPMDBCOOKIE, &type);
+
+    auto h = solv_chksum_create(CHKSUM_TYPE);
+    if (rpmdb_cookie) {
+        solv_chksum_add(h, rpmdb_cookie, solv_chksum_len(type));
+    }
+    solv_chksum_add(h, cookie.c_str(), static_cast<int>(cookie.size()));
+    solv_chksum_free(h, checksum);
+}
+
+
+fs::File SolvRepo::open_system_repo_cache(unsigned char * cache_checksum) {
+    auto & logger = *base->get_logger();
+    auto & pool = get_rpm_pool(base);
+
+    auto path = solv_file_path();
+
+    try {
+        fs::File cache_file(path, "r");
+        if (can_use_solvfile_cache(pool, cache_file, cache_checksum)) {
+            logger.debug("Using system repo cache file: \"{}\"", path.native());
+            return cache_file;
+        }
+    } catch (const FileSystemError & ex) {
+        logger.trace("System repo cache file \"{}\" cannot be opened: {}", path.native(), ex.what());
+    }
+
+    return {};
 }
 
 
@@ -450,7 +492,48 @@ void SolvRepo::load_system_repo(const std::string & rootdir) {
 
     // TODO(egoode) investigate performance hit of RPM_ADD_WITH_CHANGELOG, possibly make this configurable
     int flagsrpm = REPO_REUSE_REPODATA | RPM_ADD_WITH_HDRID | REPO_USE_ROOTDIR | RPM_ADD_WITH_CHANGELOG;
-    if (repo_add_rpmdb(repo, nullptr, flagsrpm) != 0) {
+
+    // Reading and parsing the rpm headers dominates the cost of loading the
+    // system repo, and it yields the same solvables for as long as no package
+    // is installed or removed. Offer libsolv the solv file left behind by an
+    // earlier load: for every rpmdb entry that is also in the reference it
+    // copies the solvable instead of reading the header. The rpmdb still
+    // decides which packages exist, so a reference that turns out to be
+    // unusable only costs the time spent opening it.
+    //
+    // Only the installroot has a cache of its own. While loading an extra root
+    // the cache describes a different system and is neither read nor written.
+    const bool use_cache = rootdir.empty();
+    unsigned char cache_checksum[CHKSUM_BYTES]{};
+    fs::File reference;
+    if (use_cache) {
+        reference = open_system_repo_cache(cache_checksum);
+    }
+    bool have_cache = static_cast<bool>(reference);
+
+    int res = repo_add_rpmdb_reffp(repo, reference ? reference.get() : nullptr, flagsrpm);
+
+    if (res != 0 && have_cache) {
+        // Offering a reference must never be able to make the load fail. Up to
+        // libsolv 0.7.41 offering one for an rpm database that has no packages
+        // in it, the state of a fresh installroot, is reported as an error.
+        // Read the database as if there were no cache, and drop the file so
+        // that the next load does not pay for it again.
+        logger.debug("Reading the rpmdb with the system repo cache as a reference failed, retrying without it");
+        reference.close();
+        have_cache = false;
+
+        std::error_code ec;
+        std::filesystem::remove(solv_file_path(), ec);
+
+        repo_empty(repo, 1);
+        solvables_start = pool->nsolvables;
+        repodata_start = repo->nrepodata;
+
+        res = repo_add_rpmdb(repo, nullptr, flagsrpm);
+    }
+
+    if (res != 0) {
         throw SolvError(
             M_("Failed to load system repo from root \"{}\": {}"),
             real_rootdir,
@@ -471,6 +554,25 @@ void SolvRepo::load_system_repo(const std::string & rootdir) {
 
     auto & system_state = base->p_impl->get_system_state();
     system_state_cookie = system_state.get_system_state_cookie();
+
+    if (!use_cache) {
+        return;
+    }
+
+    set_system_checksum(system_state_cookie);
+
+    // Leave a cache behind for the next load, unless the one just used already
+    // describes this rpmdb. Nothing depends on the cache, and an unwritable
+    // cache directory is normal for an unprivileged caller, so failing to write
+    // it must not fail the load.
+    if (config.get_build_cache_option().get_value() && main_solvables_end > main_solvables_start &&
+        (!have_cache || memcmp(cache_checksum, checksum, CHKSUM_BYTES) != 0)) {
+        try {
+            write_main(false);
+        } catch (const std::exception & ex) {
+            logger.debug("Failed to write system repo cache: {}", ex.what());
+        }
+    }
 }
 
 
@@ -586,7 +688,9 @@ void SolvRepo::write_main(bool load_after_write) {
     const auto solvfile_path = solv_file_path();
     const auto solvfile_parent_dir = solvfile_path.parent_path();
 
-    std::filesystem::create_directory(solvfile_parent_dir);
+    // The system repo has no downloaded metadata, so its cache directory need
+    // not exist yet when the solv file is written.
+    std::filesystem::create_directories(solvfile_parent_dir);
 
     auto cache_tmp_file = fs::TempFile(solvfile_parent_dir, solvfile_path.filename());
     auto & cache_file = cache_tmp_file.open_as_file("w+");
