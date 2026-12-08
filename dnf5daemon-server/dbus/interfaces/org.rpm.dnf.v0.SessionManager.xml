@@ -44,6 +44,15 @@ along with libdnf.  If not, see <https://www.gnu.org/licenses/>.
                 Override configuration options.
             - releasever: string
                 Override releasever variable used for substitutions in repository configurations.
+                The value must be non-empty and may contain only alphanumeric characters, ".",
+                "_", "-" and "+"; "." and ".." are not allowed. An invalid value makes
+                open_session() fail with an error.
+            - releasever_major: string, since 5.3.0.0
+                Override releasever_major variable. Derived from releasever if not set.
+                Same format restrictions as releasever.
+            - releasever_minor: string, since 5.3.0.0
+                Override releasever_minor variable. Derived from releasever if not set.
+                Same format restrictions as releasever.
             - locale: string
                 Override server locale for this session. Affects language used in various error messages.
 

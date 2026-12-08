@@ -137,13 +137,21 @@ DBUS_OPTION_PARSERS = {
 
 
 @behave.fixture
-def dbus_session_fixture(context, session_config=None):
+def dbus_session_fixture(context, session_config=None, expect_error=False):
     """Open a dnf5daemon session for the scenario; close it when the
-    scenario ends."""
-    context.dbus_session = DbusSession(context, session_config)
+    scenario ends. With expect_error, a D-Bus error raised while opening
+    the session is stored in context.dbus_session_error instead."""
+    context.dbus_session = None
+    context.dbus_session_error = None
+    try:
+        context.dbus_session = DbusSession(context, session_config)
+    except dbus.exceptions.DBusException as error:
+        if not expect_error:
+            raise
+        context.dbus_session_error = error
     yield context.dbus_session
     session = context.dbus_session
-    if not session.closed:
+    if session is not None and not session.closed:
         try:
             session.close()
         except dbus.exceptions.DBusException:
@@ -170,6 +178,15 @@ def open_dnf5daemon_session(context):
     behave.use_fixture(dbus_session_fixture, context)
 
 
+@behave.given("I attempt to open a dnf5daemon session with {option} set to \"{value}\"")
+def attempt_open_dnf5daemon_session_with_option(context, option, value):
+    """Try to open a dnf5daemon session with the given session option set.
+    A raised D-Bus error is stored instead of failing the step."""
+    session_config = DbusSession.default_config(context)
+    session_config[option] = value
+    behave.use_fixture(dbus_session_fixture, context, session_config, expect_error=True)
+
+
 @behave.step("I close the dnf5daemon session")
 def close_dnf5daemon_session(context):
     """Close the dnf5daemon session."""
@@ -186,6 +203,8 @@ def dnf5daemon_session_close_returns(context, result):
 
 @behave.step("the dnf5daemon session object path matches \"{regex}\"")
 def dnf5daemon_session_object_path_matches(context, regex):
+    assert context.dbus_session is not None, \
+        "No session was opened: %s" % getattr(context, "dbus_session_error", None)
     object_path = context.dbus_session.object_path
     assert re.match(regex, object_path), \
         "Session object path %r does not match %r" % (object_path, regex)
@@ -247,7 +266,8 @@ def attempt_dbus_transaction(context):
 
 @behave.step("a D-Bus error \"{name}\" is raised with message \"{message}\"")
 def dbus_error_is_raised(context, name, message):
-    error = context.dbus_session.error
+    session = getattr(context, "dbus_session", None)
+    error = session.error if session is not None else getattr(context, "dbus_session_error", None)
     assert error is not None, "No D-Bus error was raised"
     assert error.get_dbus_name() == name, \
         "Unexpected D-Bus error name: %r" % (error.get_dbus_name(),)
