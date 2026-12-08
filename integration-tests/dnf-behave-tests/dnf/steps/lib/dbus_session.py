@@ -60,6 +60,19 @@ class DbusSession(object):
     lifetime (which spans multiple behave steps of a scenario).
     """
 
+    @staticmethod
+    def default_config(context):
+        # default session configuration for the D-Bus API tests
+        return {
+            "config": {
+                "installroot": context.dnf.installroot,
+                "cachedir": os.path.join(context.dnf.installroot, "var/cache/dnf"),
+                # prevent loading plugins installed on the host
+                # (https://github.com/rpm-software-management/dnf5/issues/1316)
+                "plugins": "False",
+            }
+        }
+
     def __init__(self, context, session_config=None):
         self.bus = dbus.SystemBus()
         self.session_manager = dbus.Interface(
@@ -67,16 +80,7 @@ class DbusSession(object):
             dbus_interface=IFACE_SESSION_MANAGER)
 
         if session_config is None:
-            # default session configuration for the D-Bus API tests
-            session_config = {
-                "config": {
-                    "installroot": context.dnf.installroot,
-                    "cachedir": os.path.join(context.dnf.installroot, "var/cache/dnf"),
-                    # prevent loading plugins installed on the host
-                    # (https://github.com/rpm-software-management/dnf5/issues/1316)
-                    "plugins": "False",
-                }
-            }
+            session_config = self.default_config(context)
 
         self.object_path = self.session_manager.open_session(session_config)
         session_object = self.bus.get_object(DNFDAEMON_BUS_NAME, self.object_path)
