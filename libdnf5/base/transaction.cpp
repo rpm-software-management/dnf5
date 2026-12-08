@@ -26,6 +26,7 @@
 #include "module/module_db.hpp"
 #include "module/module_sack_impl.hpp"
 #endif
+#include "../comps/comps_id.hpp"
 #include "../repo/repo_sack_private.hpp"
 #include "repo/key_auto_import.hpp"
 #include "repo/temp_files_memory.hpp"
@@ -105,9 +106,7 @@ const std::map<base::ImportRepoKeysResult, BgettextMessage> IMPORT_REPO_KEYS_RES
 };
 
 std::filesystem::path build_comps_xml_path(std::filesystem::path path, const std::string & id) {
-    path = path / id;
-    path.replace_extension("xml");
-    return path;
+    return path / comps::id_to_xml_filename(id);
 }
 
 static std::vector<std::pair<ProblemRules, std::vector<std::string>>> get_removal_of_protected(
@@ -1431,7 +1430,7 @@ Transaction::TransactionRunResult Transaction::Impl::_run(
         std::filesystem::create_directories(comps_xml_dir_environments);
         for (const auto & tsgroup : groups) {
             auto group = tsgroup.get_group();
-            auto group_xml_path = comps_xml_dir_groups / (group.get_groupid() + ".xml");
+            auto group_xml_path = comps_xml_dir_groups / comps::id_to_xml_filename(group.get_groupid());
             if (transaction_item_action_is_inbound(tsgroup.get_action()) ||
                 tsgroup.get_action() == transaction::TransactionItemAction::REASON_CHANGE) {
                 libdnf5::system::GroupState state;
@@ -1473,7 +1472,8 @@ Transaction::TransactionRunResult Transaction::Impl::_run(
         // Set correct system state for environmental groups in the transaction
         for (const auto & tsenvironment : environments) {
             auto environment = tsenvironment.get_environment();
-            auto environment_xml_path = comps_xml_dir_environments / (environment.get_environmentid() + ".xml");
+            auto environment_xml_path =
+                comps_xml_dir_environments / comps::id_to_xml_filename(environment.get_environmentid());
             if (transaction_item_action_is_inbound(tsenvironment.get_action())) {
                 libdnf5::system::EnvironmentState state;
                 // Remember groups installed by this environmental group

@@ -27,6 +27,7 @@
 #ifdef WITH_MODULEMD
 #include "../module/module_sack_impl.hpp"
 #endif
+#include "comps/comps_id.hpp"
 #include "conf/config.h"
 #include "repo_cache_private.hpp"
 #include "repo_sack_private.hpp"
@@ -953,8 +954,8 @@ void RepoSack::Impl::fix_group_missing_xml() {
             for (const auto & group_id : group_missing_xml) {
                 bool group_loaded = false;
                 if (directory_exists) {
-                    auto xml_file_name = comps_xml_dir_groups / (group_id + ".xml");
-                    auto xml_file_name_in_comps_dir = comps_xml_dir / (group_id + ".xml");
+                    auto xml_file_name = comps_xml_dir_groups / libdnf5::comps::id_to_xml_filename(group_id);
+                    auto xml_file_name_in_comps_dir = comps_xml_dir / libdnf5::comps::id_to_xml_filename(group_id);
                     // Try to copy the xml file from the comps directory where it used to be stored.
                     if (solv_repo.read_group_solvable_from_xml(xml_file_name_in_comps_dir)) {
                         group_loaded = true;
@@ -1005,8 +1006,10 @@ void RepoSack::Impl::fix_group_missing_xml() {
             for (const auto & environment_id : environments_missing_xml) {
                 bool environment_loaded = false;
                 if (directory_exists) {
-                    auto xml_file_name = comps_xml_dir_groups / (environment_id + ".xml");
-                    auto xml_file_name_in_comps_dir = comps_xml_dir / (environment_id + ".xml");
+                    auto xml_file_name =
+                        comps_xml_dir_environments / libdnf5::comps::id_to_xml_filename(environment_id);
+                    auto xml_file_name_in_comps_dir =
+                        comps_xml_dir / libdnf5::comps::id_to_xml_filename(environment_id);
                     // Try to copy the xml file from the comps directory where it used to be stored.
                     if (solv_repo.read_group_solvable_from_xml(xml_file_name_in_comps_dir)) {
                         environment_loaded = true;
@@ -1024,7 +1027,8 @@ void RepoSack::Impl::fix_group_missing_xml() {
                         environment_query.filter_environmentid(environment_id);
                         if (environment_query.size() == 1) {
                             libdnf5::comps::Environment environment = environment_query.get();
-                            auto xml_file_name = comps_xml_dir_environments / (environment_id + ".xml");
+                            auto xml_file_name =
+                                comps_xml_dir_environments / libdnf5::comps::id_to_xml_filename(environment_id);
                             logger.debug(
                                 "Re-creating installed environmental group \"{}\" definition to file \"{}\".",
                                 environment_id,

@@ -21,6 +21,7 @@
 #include "test_group.hpp"
 
 #include "../shared/utils.hpp"
+#include "comps/comps_id.hpp"
 
 #include "libdnf5/utils/fs/file.hpp"
 
@@ -323,4 +324,18 @@ void CompsGroupTest::test_solvables() {
     q_groups.filter_groupid("core");
     auto core = q_groups.get();
     CPPUNIT_ASSERT_EQUAL(std::string("Smallest possible installation"), core.get_translated_description("ee"));
+}
+
+
+void CompsGroupTest::test_xml_filename() {
+    // safe ids map to unchanged file names
+    CPPUNIT_ASSERT_EQUAL(std::string("core.xml"), id_to_xml_filename("core"));
+    // ids from untrusted repository metadata are escaped into a single safe
+    // path component
+    CPPUNIT_ASSERT_EQUAL(
+        std::string("%2Fhome%2Fpoc%2Fdnf-comps-link.xml"), id_to_xml_filename("/home/poc/dnf-comps-link"));
+    CPPUNIT_ASSERT_EQUAL(std::string("..%2F..%2Fetc.xml"), id_to_xml_filename("../../etc"));
+    // '%' is encoded as well so that distinct ids map to distinct file names
+    CPPUNIT_ASSERT_EQUAL(std::string("a%252Fb.xml"), id_to_xml_filename("a%2Fb"));
+    CPPUNIT_ASSERT(id_to_xml_filename("a/b") != id_to_xml_filename("a%2Fb"));
 }

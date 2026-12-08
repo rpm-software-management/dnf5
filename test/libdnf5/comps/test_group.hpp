@@ -38,6 +38,7 @@ class CompsGroupTest : public BaseTestCase {
     CPPUNIT_TEST(test_merge_different_translations);
     CPPUNIT_TEST(test_serialize);
     CPPUNIT_TEST(test_solvables);
+    CPPUNIT_TEST(test_xml_filename);
     CPPUNIT_TEST_SUITE_END();
 
 public:
@@ -50,6 +51,7 @@ public:
     void test_merge_different_translations();
     void test_serialize();
     void test_solvables();
+    void test_xml_filename();
 };
 
 #endif
