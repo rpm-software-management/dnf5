@@ -95,6 +95,7 @@ along with libdnf.  If not, see <https://www.gnu.org/licenses/>.
                 Set to "true", when the operation is done by a user, thus user interaction like password prompts can be done.
             - downloadonly: boolean, default false, since 5.2.16
                 If true, only download the resolved package set without executing an RMP transaction. Along with the offline option, the offline transaction files are prepared, but the execution of the transaction is not initiated.
+                Download only without the offline option does not require authorization; preparing the offline transaction does.
 
         Unknown options are ignored.
     -->

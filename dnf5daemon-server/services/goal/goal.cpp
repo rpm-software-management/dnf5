@@ -396,11 +396,18 @@ sdbus::MethodReply Goal::do_transaction(sdbus::MethodCall & call) {
         call >> options;
         bool interactive = dnfdaemon::key_value_map_get<bool>(options, "interactive", true);
         bool downloadonly = dnfdaemon::key_value_map_get<bool>(options, "downloadonly", false);
-        if (!downloadonly && !session.check_authorization(
-                                 is_transaction_trusted(transaction) ? dnfdaemon::POLKIT_EXECUTE_RPM_TRUSTED_TRANSACTION
-                                                                     : dnfdaemon::POLKIT_EXECUTE_RPM_TRANSACTION,
-                                 call.getSender(),
-                                 interactive)) {
+        bool offline = dnfdaemon::key_value_map_get<bool>(options, "offline", false);
+        // Authorization is required to run the transaction and also to stage
+        // it as an offline transaction (even a download-only one) - the staged
+        // transaction is executed as root at the next boot once scheduled.
+        // Downloading packages to the cache only (download-only without
+        // offline staging) does not require authorization.
+        if ((!downloadonly || offline) &&
+            !session.check_authorization(
+                is_transaction_trusted(transaction) ? dnfdaemon::POLKIT_EXECUTE_RPM_TRUSTED_TRANSACTION
+                                                    : dnfdaemon::POLKIT_EXECUTE_RPM_TRANSACTION,
+                call.getSender(),
+                interactive)) {
             throw std::runtime_error("Not authorized");
         }
 
@@ -412,8 +419,6 @@ sdbus::MethodReply Goal::do_transaction(sdbus::MethodCall & call) {
         std::lock_guard<std::mutex> transaction_lock(transaction_mutex, std::adopt_lock);
 
         session.set_cancel_download(Session::CancelDownload::NOT_REQUESTED);
-
-        bool offline = dnfdaemon::key_value_map_get<bool>(options, "offline", false);
 
         if (offline) {
             session.store_transaction_offline(downloadonly);
