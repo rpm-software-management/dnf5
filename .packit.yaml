@@ -73,7 +73,9 @@ jobs:
     trigger: pull_request
     branch: main
     targets:
-      - fedora-rawhide-x86_64
+      # Packit looks up builds by chroot on retest. Keep this build separate
+      # from the x86_64 build used by the Rawhide integration tests.
+      - fedora-rawhide-aarch64
     actions:
       fix-spec-file:
       # disable modulemd in spec to verify the build is passing without it
