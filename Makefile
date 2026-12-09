@@ -33,6 +33,7 @@ help:
 	echo "Integration tests:"
 	echo "  make test-integration       - Build RPMs (if needed), container (if needed), and run tests"
 	echo "  make test-integration-daemon - Build RPMs (if needed), container (if needed), and run dnf5daemon tests"
+	echo "  make test-integration-bootc - Run bootc tests across reboots in a disposable Fedora VM"
 	echo "  make test-integration-build - Build RPMs and the test container (with change detection)"
 	echo "  make rpms                   - Build RPMs from local source"
 	echo "  make rpms-mock              - Build RPMs using Mock"
@@ -159,6 +160,18 @@ test-integration: $(STAMPS_DIR)/test-integration-build
 .PHONY: test-integration-daemon
 test-integration-daemon: $(STAMPS_DIR)/test-integration-build
 	$(CONTAINER_TEST) -d run $(ARGS) --tags dnf5daemon --command dnf5daemon-client
+
+.PHONY: test-integration-bootc
+test-integration-bootc: rpms-mock
+	@set -euo pipefail
+	# TMT excludes gitignored files, including integration-tests/rpms/*.rpm
+	# Copy just the test files, without the .gitignore, to a temporary directory
+	tree=$$(mktemp -d)
+	trap 'rm -rf "$$tree"' EXIT
+	git ls-files -co --exclude-standard -z -- .fmf plans tmt/tests integration-tests | rsync -a --ignore-missing-args --from0 --files-from=- ./ "$$tree/"
+	cp integration-tests/rpms/*.rpm "$$tree/integration-tests/rpms/"
+	tmt --root "$$tree" run --all plan --name '^/plans/integration/behave-dnf5-bootc/' \
+		provision --how virtual --update --disk 40 --image "fedora-$(FEDORA_VERSION)"
 
 .PHONY: clean
 clean:
