@@ -276,7 +276,7 @@ TransactionTable::Impl::Impl(ITransaction & transaction) {
     scols_table_enable_noheadings(*tb, 1);
     struct libscols_line * header_ln = scols_table_new_line(*tb, NULL);
 
-    auto column = scols_table_new_column(*tb, _("Package"), 0.3, 0);
+    auto column = scols_table_new_column(*tb, _("Package"), 0.25, SCOLS_FL_WRAP);
     auto header = scols_column_get_header(column);
     auto cell = scols_line_get_cell(header_ln, COL_NAME);
     scols_cell_set_data(cell, scols_cell_get_data(header));
@@ -288,13 +288,13 @@ TransactionTable::Impl::Impl(ITransaction & transaction) {
     scols_cell_set_data(cell, scols_cell_get_data(header));
     scols_cell_set_color(cell, "bold");
 
-    column = scols_table_new_column(*tb, _("Version"), 0.3, SCOLS_FL_TRUNC);
+    column = scols_table_new_column(*tb, _("Version"), 0.5, SCOLS_FL_WRAP);
     header = scols_column_get_header(column);
     cell = scols_line_get_cell(header_ln, COL_EVR);
     scols_cell_set_data(cell, scols_cell_get_data(header));
     scols_cell_set_color(cell, "bold");
 
-    column = scols_table_new_column(*tb, _("Repository"), 0.1, SCOLS_FL_TRUNC);
+    column = scols_table_new_column(*tb, _("Repository"), 0.1, SCOLS_FL_WRAP);
     header = scols_column_get_header(column);
     cell = scols_line_get_cell(header_ln, COL_REPO);
     scols_cell_set_data(cell, scols_cell_get_data(header));
@@ -338,13 +338,8 @@ TransactionTable::Impl::Impl(ITransaction & transaction) {
         // column. Thus adding a indentation manually.
         scols_line_set_data(ln, COL_NAME, (" " + pkg->get_name()).c_str());
         scols_line_set_data(ln, COL_ARCH, pkg->get_arch().c_str());
-        // Always show epoch in EVR (epoch:version-release)
-        std::string evr_with_epoch = pkg->get_epoch();
-        if (evr_with_epoch.empty()) {
-            evr_with_epoch = "0";
-        }
-        evr_with_epoch += ":" + pkg->get_version() + "-" + pkg->get_release();
-        scols_line_set_data(ln, COL_EVR, evr_with_epoch.c_str());
+        std::string new_evr = libdnf5::rpm::to_evr_string(*pkg);
+        scols_line_set_data(ln, COL_EVR, new_evr.c_str());
         if (tspkg->get_action() == libdnf5::transaction::TransactionItemAction::REMOVE) {
             scols_line_set_data(ln, COL_REPO, pkg->get_from_repo_id().c_str());
         } else {
@@ -369,47 +364,65 @@ TransactionTable::Impl::Impl(ITransaction & transaction) {
             scols_cell_set_color(scols_line_get_cell(ln_reason, COL_NAME), replaced_color);
             section.set_last_line(ln_reason);
         }
-        for (auto & replaced : tspkg->get_replaces()) {
-            // highlight incoming packages with epoch/version change
-            if (tspkg->get_package()->get_epoch() != replaced->get_epoch() ||
-                tspkg->get_package()->get_version() != replaced->get_version()) {
-                auto cl_evr = scols_line_get_cell(ln, COL_EVR);
-                scols_cell_set_color(cl_evr, "bold");
-            }
 
-            struct libscols_line * ln_replaced = scols_table_new_line(*tb, ln);
-            std::string name(libdnf5::utils::sformat(_("replacing {}"), replaced->get_name()));
-            scols_line_set_data(ln_replaced, COL_NAME, ("   " + name).c_str());
-            scols_line_set_data(ln_replaced, COL_ARCH, replaced->get_arch().c_str());
-            // Always show epoch in EVR (epoch:version-release) for consistency with main package lines
-            std::string replaced_evr_with_epoch = replaced->get_epoch();
-            if (replaced_evr_with_epoch.empty()) {
-                replaced_evr_with_epoch = "0";
-            }
-            replaced_evr_with_epoch += ":" + replaced->get_version() + "-" + replaced->get_release();
-            scols_line_set_data(ln_replaced, COL_EVR, replaced_evr_with_epoch.c_str());
-            scols_line_set_data(ln_replaced, COL_REPO, replaced->get_from_repo_id().c_str());
+        const auto & replaces = tspkg->get_replaces();
 
-            auto replaced_size = static_cast<int64_t>(replaced->get_install_size());
-            scols_line_set_data(
-                ln_replaced, COL_SIZE, libdnf5::cli::utils::units::format_size_aligned(replaced_size).c_str());
-            auto replaced_color = action_color(libdnf5::transaction::TransactionItemAction::REPLACED);
-            auto obsoleted_color = "brown";
+        bool suppress_replacing = false;
+        if (replaces.size() == 1 && replaces.front()->get_name() == pkg->get_name()) {
+            const auto & old_pkg = *replaces.front();
+            const std::string old_evr = libdnf5::rpm::to_evr_string(old_pkg);
+            const bool arch_changed = old_pkg.get_arch() != pkg->get_arch();
+            const bool evr_changed = old_evr != new_evr;
+            const bool repo_changed = old_pkg.get_from_repo_id() != pkg->get_repo_id();
 
-            scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_EVR), replaced_color);
-            if (pkg->get_arch() == replaced->get_arch()) {
-                scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_ARCH), replaced_color);
-            } else {
-                scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_ARCH), obsoleted_color);
+            // When only the EVR changes (same name, arch and repo) show the
+            // version transition inline as "old -> new" and suppress the
+            // redundant "replacing ..." sub-line. If the repository also changed
+            // keep the full "replacing ..." line so the source repo is not lost.
+            if (!arch_changed && !repo_changed) {
+                if (evr_changed) {
+                    scols_line_set_data(ln, COL_EVR, libdnf5::utils::sformat(_("{} -> {}"), old_evr, new_evr).c_str());
+                    scols_cell_set_color(scols_line_get_cell(ln, COL_EVR), "bold");
+                }
+                suppress_replacing = true;
             }
-            if (pkg->get_name() == replaced->get_name()) {
-                scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_NAME), replaced_color);
-            } else {
-                scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_NAME), obsoleted_color);
+        }
+
+        if (!suppress_replacing) {
+            for (auto & replaced : replaces) {
+                // highlight incoming packages with epoch/version change
+                if (pkg->get_epoch() != replaced->get_epoch() || pkg->get_version() != replaced->get_version()) {
+                    scols_cell_set_color(scols_line_get_cell(ln, COL_EVR), "bold");
+                }
+
+                struct libscols_line * ln_replaced = scols_table_new_line(*tb, ln);
+                std::string name(libdnf5::utils::sformat(_("replacing {}"), replaced->get_name()));
+                scols_line_set_data(ln_replaced, COL_NAME, ("   " + name).c_str());
+                scols_line_set_data(ln_replaced, COL_ARCH, replaced->get_arch().c_str());
+                scols_line_set_data(ln_replaced, COL_EVR, libdnf5::rpm::to_evr_string(*replaced).c_str());
+                scols_line_set_data(ln_replaced, COL_REPO, replaced->get_from_repo_id().c_str());
+
+                auto replaced_size = static_cast<int64_t>(replaced->get_install_size());
+                scols_line_set_data(
+                    ln_replaced, COL_SIZE, libdnf5::cli::utils::units::format_size_aligned(replaced_size).c_str());
+                const auto replaced_color = action_color(libdnf5::transaction::TransactionItemAction::REPLACED);
+                const auto obsoleted_color = "brown";
+
+                scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_EVR), replaced_color);
+                if (pkg->get_arch() == replaced->get_arch()) {
+                    scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_ARCH), replaced_color);
+                } else {
+                    scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_ARCH), obsoleted_color);
+                }
+                if (pkg->get_name() == replaced->get_name()) {
+                    scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_NAME), replaced_color);
+                } else {
+                    scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_NAME), obsoleted_color);
+                }
+                scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_REPO), replaced_color);
+                scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_SIZE), replaced_color);
+                section.set_last_line(ln_replaced);
             }
-            scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_REPO), replaced_color);
-            scols_cell_set_color(scols_line_get_cell(ln_replaced, COL_SIZE), replaced_color);
-            section.set_last_line(ln_replaced);
         }
     }
 
@@ -748,6 +761,36 @@ void TransactionTable::set_term_width(std::size_t width) {
 }
 
 
+void TransactionTable::set_unlimited_width() {
+    for (const int col : {COL_NAME, COL_ARCH, COL_EVR, COL_REPO, COL_SIZE}) {
+        scols_column_set_whint(scols_table_get_column(*p_impl->tb, static_cast<std::size_t>(col)), 0);
+    }
+    scols_table_enable_maxout(*p_impl->tb, 0);
+    scols_table_set_termwidth(*p_impl->tb, static_cast<std::size_t>(1) << 20);
+    scols_table_set_termforce(*p_impl->tb, SCOLS_TERMFORCE_ALWAYS);
+}
+
+
+bool TransactionTable::set_width_from_env() {
+    const char * columns = std::getenv("DNF5_FORCE_COLUMNS");
+    if (columns == nullptr) {
+        return false;
+    }
+    int forced = 1;
+    try {
+        forced = std::stoi(columns);
+    } catch (std::invalid_argument &) {
+    } catch (std::out_of_range &) {
+    }
+    if (forced <= 0) {
+        set_unlimited_width();
+    } else {
+        set_term_width(static_cast<std::size_t>(libdnf5::cli::tty::get_width()));
+    }
+    return true;
+}
+
+
 void TransactionTable::set_output_stream(FILE * fd) {
     scols_table_set_stream(*p_impl->tb, fd);
 }
@@ -799,13 +842,7 @@ bool print_transaction_table(ITransaction & transaction) {
 
     TransactionTable table(transaction);
 
-    // Only force a specific terminal width when the user explicitly requested one via
-    // DNF5_FORCE_COLUMNS. Otherwise let libsmartcols detect the width itself: it uses
-    // the real terminal width on a TTY and prints at full (untruncated) width when the
-    // output is not a TTY, which keeps long values readable in piped output.
-    if (std::getenv("DNF5_FORCE_COLUMNS") != nullptr) {
-        table.set_term_width(static_cast<std::size_t>(libdnf5::cli::tty::get_width()));
-    }
+    table.set_width_from_env();
     table.print_table();
 
     if (transaction.empty()) {
