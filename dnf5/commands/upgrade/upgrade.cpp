@@ -21,6 +21,8 @@
 
 #include <dnf5/shared_options.hpp>
 #include <libdnf5/conf/const.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+#include <libdnf5/utils/format.hpp>
 
 namespace dnf5 {
 
@@ -53,7 +55,7 @@ void UpgradeCommand::set_argument_parser() {
     cmd.register_named_arg(minimal_opt);
 
     auto keys = parser.add_new_positional_arg("specs", ArgumentParser::PositionalArg::UNLIMITED, nullptr, nullptr);
-    keys->set_description("List of [<package-spec-NPFB>|@<group-spec>|@<environment-spec>] to upgrade");
+    keys->set_description(_("List of [<package-spec-NPFB>|@<group-spec>|@<environment-spec>] to upgrade"));
     keys->set_parse_hook_func(
         [this]([[maybe_unused]] ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {
@@ -73,7 +75,8 @@ void UpgradeCommand::set_argument_parser() {
     create_destdir_option(*this);
     create_downloadonly_option(*this);
     auto & destdir = parser.get_named_arg("upgrade.destdir", false);
-    destdir.set_description(destdir.get_description() + " Automatically sets the --downloadonly option.");
+    destdir.set_description(
+        libdnf5::utils::sformat(_("{} Automatically sets the --downloadonly option."), destdir.get_description()));
     create_offline_option(*this);
 
     advisory_name = std::make_unique<AdvisoryOption>(*this);

@@ -22,6 +22,8 @@
 #include "context.hpp"
 #include "group_list.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+
 namespace dnfdaemon::client {
 
 using namespace libdnf5::cli;
@@ -42,7 +44,7 @@ void GroupCommand::set_argument_parser() {
 
     // query commands
     auto * query_commands_group = parser.add_new_group("group_query_commands");
-    query_commands_group->set_header("Query Commands:");
+    query_commands_group->set_header(_("Query Commands:"));
     cmd.register_group(query_commands_group);
     register_subcommand(std::make_unique<GroupListCommand>(context, "list"), query_commands_group);
     register_subcommand(std::make_unique<GroupListCommand>(context, "info"), query_commands_group);

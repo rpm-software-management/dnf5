@@ -27,6 +27,7 @@
 #include <libdnf5/rpm/package.hpp>
 #include <libdnf5/rpm/package_query.hpp>
 #include <libdnf5/rpm/package_set.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 #include <algorithm>
@@ -49,7 +50,7 @@ void DownloadCommand::set_argument_parser() {
     auto & parser = ctx.get_argument_parser();
 
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Download software to the current directory");
+    cmd.set_description(_("Download software to the current directory"));
 
     patterns_to_download_options = parser.add_new_values();
     auto keys = parser.add_new_positional_arg(
@@ -57,7 +58,7 @@ void DownloadCommand::set_argument_parser() {
         ArgumentParser::PositionalArg::AT_LEAST_ONE,
         parser.add_init_value(std::unique_ptr<libdnf5::Option>(new libdnf5::OptionString(nullptr))),
         patterns_to_download_options);
-    keys->set_description("List of package-spec-NPFB to download");
+    keys->set_description(_("List of package-spec-NPFB to download"));
     keys->set_complete_hook_func([&ctx](const char * arg) { return ctx.match_specs(arg, false, true, false, false); });
 
     resolve_option = dynamic_cast<libdnf5::OptionBool *>(
@@ -86,44 +87,44 @@ void DownloadCommand::set_argument_parser() {
 
     auto resolve = parser.add_new_named_arg("resolve");
     resolve->set_long_name("resolve");
-    resolve->set_description("Resolve and download needed dependencies");
+    resolve->set_description(_("Resolve and download needed dependencies"));
     resolve->set_const_value("true");
     resolve->link_value(resolve_option);
 
     auto alldeps = parser.add_new_named_arg("alldeps");
     alldeps->set_long_name("alldeps");
     alldeps->set_description(
-        "When running with --resolve, download all dependencies (do not exclude already installed ones)");
+        _("When running with --resolve, download all dependencies (do not exclude already installed ones)"));
     alldeps->set_const_value("true");
     alldeps->link_value(alldeps_option);
 
     auto together = parser.add_new_named_arg("together");
     together->set_long_name("together");
-    together->set_description("When running with --resolve, resolve all specified packages together");
+    together->set_description(_("When running with --resolve, resolve all specified packages together"));
     together->set_const_value("true");
     together->link_value(together_option);
 
     auto srpm = parser.add_new_named_arg("srpm");
     srpm->set_long_name("srpm");
-    srpm->set_description("Download the src.rpm instead");
+    srpm->set_description(_("Download the src.rpm instead"));
     srpm->set_const_value("true");
     srpm->link_value(srpm_option);
 
     auto debuginfo = parser.add_new_named_arg("debuginfo");
     debuginfo->set_long_name("debuginfo");
-    debuginfo->set_description("Download the -debuginfo package instead");
+    debuginfo->set_description(_("Download the -debuginfo package instead"));
     debuginfo->set_const_value("true");
     debuginfo->link_value(debuginfo_option);
 
     auto debugsource = parser.add_new_named_arg("debugsource");
     debugsource->set_long_name("debugsource");
-    debugsource->set_description("Download the -debugsource package instead");
+    debugsource->set_description(_("Download the -debugsource package instead"));
     debugsource->set_const_value("true");
     debugsource->link_value(debugsource_option);
 
     auto url = parser.add_new_named_arg("url");
     url->set_long_name("url");
-    url->set_description("Print a URL where the rpms can be downloaded instead of downloading");
+    url->set_description(_("Print a URL where the rpms can be downloaded instead of downloading"));
     url->set_const_value("true");
     url->link_value(url_option);
 
@@ -137,7 +138,7 @@ void DownloadCommand::set_argument_parser() {
     urlprotocol_option = {};
     auto urlprotocol = parser.add_new_named_arg("urlprotocol");
     urlprotocol->set_long_name("urlprotocol");
-    urlprotocol->set_description("When running with --url, limit to specific protocols");
+    urlprotocol->set_description(_("When running with --url, limit to specific protocols"));
     urlprotocol->set_has_value(true);
     urlprotocol->set_arg_value_help("{http|https|ftp|file},...");
     urlprotocol->set_parse_hook_func(
@@ -154,7 +155,7 @@ void DownloadCommand::set_argument_parser() {
     arch_option = {};
     auto arch = parser.add_new_named_arg("arch");
     arch->set_long_name("arch");
-    arch->set_description("Limit to packages of given architectures.");
+    arch->set_description(_("Limit to packages of given architectures."));
     arch->set_has_value(true);
     arch->set_arg_value_help("ARCH,...");
     arch->set_parse_hook_func(

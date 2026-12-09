@@ -68,21 +68,21 @@ void RootCommand::set_argument_parser() {
     auto & ctx = static_cast<Context &>(get_session());
     auto & cmd = *get_argument_parser_command();
 
-    cmd.set_description("Utility for packages maintaining");
-    cmd.set_long_description("Dnf5daemon-client is a program for maintaining packages.");
-    cmd.set_named_args_help_header("Global options:");
+    cmd.set_description(_("Utility for packages maintaining"));
+    cmd.set_long_description(_("Dnf5daemon-client is a program for maintaining packages."));
+    cmd.set_named_args_help_header(_("Global options:"));
 
     auto help = ctx.get_argument_parser().add_new_named_arg("help");
     help->set_long_name("help");
     help->set_short_name('h');
-    help->set_description("Print help");
+    help->set_description(_("Print help"));
     cmd.register_named_arg(help);
 
     // set ctx.verbose = true
     auto verbose = ctx.get_argument_parser().add_new_named_arg("verbose");
     verbose->set_short_name('v');
     verbose->set_long_name("verbose");
-    verbose->set_description("increase output verbosity");
+    verbose->set_description(_("increase output verbosity"));
     verbose->set_const_value("true");
     verbose->link_value(&ctx.verbose);
     cmd.register_named_arg(verbose);
@@ -90,21 +90,21 @@ void RootCommand::set_argument_parser() {
     auto assume_yes = ctx.get_argument_parser().add_new_named_arg("assumeyes");
     assume_yes->set_long_name("assumeyes");
     assume_yes->set_short_name('y');
-    assume_yes->set_description("automatically answer yes for all questions");
+    assume_yes->set_description(_("automatically answer yes for all questions"));
     assume_yes->set_const_value("true");
     assume_yes->link_value(&ctx.assume_yes);
     cmd.register_named_arg(assume_yes);
 
     auto assume_no = ctx.get_argument_parser().add_new_named_arg("assumeno");
     assume_no->set_long_name("assumeno");
-    assume_no->set_description("automatically answer no for all questions");
+    assume_no->set_description(_("automatically answer no for all questions"));
     assume_no->set_const_value("true");
     assume_no->link_value(&ctx.assume_no);
     cmd.register_named_arg(assume_no);
 
     auto allow_erasing = ctx.get_argument_parser().add_new_named_arg("allow_erasing");
     allow_erasing->set_long_name("allowerasing");
-    allow_erasing->set_description("installed package can be removed to resolve the transaction");
+    allow_erasing->set_description(_("installed package can be removed to resolve the transaction"));
     allow_erasing->set_const_value("true");
     allow_erasing->link_value(&ctx.allow_erasing);
     cmd.register_named_arg(allow_erasing);
@@ -113,7 +113,7 @@ void RootCommand::set_argument_parser() {
     installroot->set_long_name("installroot");
     installroot->set_has_value(true);
     installroot->set_arg_value_help("<absolute path>");
-    installroot->set_description("set install root");
+    installroot->set_description(_("set install root"));
     installroot->link_value(&ctx.installroot);
     installroot->set_parse_hook_func(
         [](libdnf5::cli::ArgumentParser::NamedArg * arg, [[maybe_unused]] const char * option, const char * value) {
@@ -127,21 +127,21 @@ void RootCommand::set_argument_parser() {
     auto releasever = ctx.get_argument_parser().add_new_named_arg("releasever");
     releasever->set_long_name("releasever");
     releasever->set_has_value(true);
-    releasever->set_description("override the $releasever variable value");
+    releasever->set_description(_("override the $releasever variable value"));
     releasever->link_value(&ctx.releasever);
     cmd.register_named_arg(releasever);
 
     auto releasever_major = ctx.get_argument_parser().add_new_named_arg("releasever-major");
     releasever_major->set_long_name("releasever-major");
     releasever_major->set_has_value(true);
-    releasever_major->set_description("override the $releasever_major variable value");
+    releasever_major->set_description(_("override the $releasever_major variable value"));
     releasever_major->link_value(&ctx.releasever_major);
     cmd.register_named_arg(releasever_major);
 
     auto releasever_minor = ctx.get_argument_parser().add_new_named_arg("releasever-minor");
     releasever_minor->set_long_name("releasever-minor");
     releasever_minor->set_has_value(true);
-    releasever_minor->set_description("override the $releasever_minor variable value");
+    releasever_minor->set_description(_("override the $releasever_minor variable value"));
     releasever_minor->link_value(&ctx.releasever_minor);
     cmd.register_named_arg(releasever_minor);
 
@@ -149,11 +149,11 @@ void RootCommand::set_argument_parser() {
     setopt->set_long_name("setopt");
     setopt->set_has_value(true);
     setopt->set_arg_value_help("KEY=VALUE");
-    setopt->set_description("set arbitrary config and repo options");
-    setopt->set_long_description(
+    setopt->set_description(_("set arbitrary config and repo options"));
+    setopt->set_long_description(_(
         R"**(Override a configuration option from the configuration file. To override configuration options for repositories, use repoid.option for  the
               <option>.  Values  for configuration options like excludepkgs, includepkgs, installonlypkgs and tsflags are appended to the original value,
-              they do not override it. However, specifying an empty value (e.g. --setopt=tsflags=) will clear the option.)**");
+              they do not override it. However, specifying an empty value (e.g. --setopt=tsflags=) will clear the option.)**"));
 
     // --setopt option support
     setopt->set_parse_hook_func([&ctx](
@@ -186,21 +186,21 @@ void RootCommand::set_argument_parser() {
     {
         auto * software_management_commands_group =
             ctx.get_argument_parser().add_new_group("software_management_commands");
-        software_management_commands_group->set_header("Software Management Commands:");
+        software_management_commands_group->set_header(_("Software Management Commands:"));
         cmd.register_group(software_management_commands_group);
     }
 
     // query commands
     {
         auto * query_commands_group = ctx.get_argument_parser().add_new_group("query_commands");
-        query_commands_group->set_header("Query Commands:");
+        query_commands_group->set_header(_("Query Commands:"));
         cmd.register_group(query_commands_group);
     }
 
     // subcommands
     {
         auto * subcommands_group = ctx.get_argument_parser().add_new_group("subcommands");
-        subcommands_group->set_header("Subcommands:");
+        subcommands_group->set_header(_("Subcommands:"));
         cmd.register_group(subcommands_group);
     }
 }

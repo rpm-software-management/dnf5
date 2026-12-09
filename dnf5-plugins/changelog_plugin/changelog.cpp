@@ -25,6 +25,7 @@
 #include <libdnf5/conf/option_string.hpp>
 #include <libdnf5/rpm/package.hpp>
 #include <libdnf5/rpm/package_query.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 #include <ctime>
@@ -46,7 +47,7 @@ void ChangelogCommand::set_argument_parser() {
     auto & parser = ctx.get_argument_parser();
 
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Show package changelogs");
+    cmd.set_description(_("Show package changelogs"));
 
     count_option = dynamic_cast<libdnf5::OptionNumber<std::int32_t> *>(
         parser.add_init_value(std::unique_ptr<libdnf5::OptionNumber<std::int32_t>>(new libdnf5::OptionNumber<int>(0))));
@@ -55,18 +56,18 @@ void ChangelogCommand::set_argument_parser() {
         parser.add_init_value(std::unique_ptr<libdnf5::OptionBool>(new libdnf5::OptionBool(false))));
 
     since_option = std::make_unique<libdnf5::cli::session::DateOption>(
-        *this, "since", 0, "Show changelog entries since date in the YYYY-MM-DD format", "YYYY-MM-DD");
+        *this, "since", 0, _("Show changelog entries since date in the YYYY-MM-DD format"), "YYYY-MM-DD");
 
     auto count = parser.add_new_named_arg("count");
     count->set_long_name("count");
-    count->set_description("Limit the number of changelog entries shown per package");
+    count->set_description(_("Limit the number of changelog entries shown per package"));
     count->set_has_value(true);
     count->link_value(count_option);
 
     auto upgrades = parser.add_new_named_arg("upgrades");
     upgrades->set_long_name("upgrades");
     upgrades->set_description(
-        "Show new changelog entries for packages that provide an upgrade for an already installed package");
+        _("Show new changelog entries for packages that provide an upgrade for an already installed package"));
     upgrades->set_const_value("true");
     upgrades->link_value(upgrades_option);
 
@@ -76,7 +77,7 @@ void ChangelogCommand::set_argument_parser() {
         ArgumentParser::PositionalArg::UNLIMITED,
         parser.add_init_value(std::unique_ptr<libdnf5::Option>(new libdnf5::OptionString(nullptr))),
         pkgs_spec_to_show_options);
-    keys->set_description("List of package-spec-NI to show changelogs for");
+    keys->set_description(_("List of package-spec-NI to show changelogs for"));
     keys->set_complete_hook_func([&ctx](const char * arg) { return ctx.match_specs(arg, false, true, false, false); });
 
     since_option->get_arg()->add_conflict_argument(*count);

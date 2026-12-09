@@ -23,6 +23,7 @@
 
 #include <dnf5/context.hpp>
 #include <libdnf5/transaction/transaction_item_reason.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <optional>
 #include <string>
@@ -64,7 +65,7 @@ public:
         : MarkUserCommand(context, "dependency", libdnf5::transaction::TransactionItemReason::DEPENDENCY) {}
     void set_argument_parser() override {
         MarkUserCommand::set_argument_parser();
-        get_argument_parser_command()->set_description("Mark package as a dependency");
+        get_argument_parser_command()->set_description(_("Mark package as a dependency"));
     }
 };
 
@@ -75,7 +76,7 @@ public:
         : MarkUserCommand(context, "weak", libdnf5::transaction::TransactionItemReason::WEAK_DEPENDENCY) {}
     void set_argument_parser() override {
         MarkUserCommand::set_argument_parser();
-        get_argument_parser_command()->set_description("Mark package as a weak dependency");
+        get_argument_parser_command()->set_description(_("Mark package as a weak dependency"));
     }
 };
 

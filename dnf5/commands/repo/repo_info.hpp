@@ -24,6 +24,7 @@
 #include "repo_list.hpp"
 
 #include <dnf5/context.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 namespace dnf5 {
 
@@ -33,7 +34,7 @@ public:
 
     void set_argument_parser() override {
         RepoListCommand::set_argument_parser();
-        get_argument_parser_command()->set_description("Print details about repositories");
+        get_argument_parser_command()->set_description(_("Print details about repositories"));
     }
 
     void configure() override;

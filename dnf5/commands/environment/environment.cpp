@@ -25,6 +25,8 @@
 #include "environment_remove.hpp"
 #include "environment_upgrade.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+
 namespace dnf5 {
 
 void EnvironmentCommand::set_parent_command() {
@@ -41,14 +43,14 @@ void EnvironmentCommand::set_argument_parser() {
 void EnvironmentCommand::register_subcommands() {
     // query commands
     auto * query_commands_environment = get_context().get_argument_parser().add_new_group("environment_query_commands");
-    query_commands_environment->set_header("Query Commands:");
+    query_commands_environment->set_header(_("Query Commands:"));
     get_argument_parser_command()->register_group(query_commands_environment);
     register_subcommand(std::make_unique<EnvironmentListCommand>(get_context()), query_commands_environment);
     register_subcommand(std::make_unique<EnvironmentInfoCommand>(get_context()), query_commands_environment);
     // software management commands
     auto * swm_commands_environment =
         get_context().get_argument_parser().add_new_group("environment_software_management_commands");
-    swm_commands_environment->set_header("Software Management Commands:");
+    swm_commands_environment->set_header(_("Software Management Commands:"));
     get_argument_parser_command()->register_group(swm_commands_environment);
     register_subcommand(std::make_unique<EnvironmentInstallCommand>(get_context()), swm_commands_environment);
     register_subcommand(std::make_unique<EnvironmentRemoveCommand>(get_context()), swm_commands_environment);

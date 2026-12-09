@@ -22,6 +22,7 @@
 #include "utils/url.hpp"
 
 #include <libdnf5-cli/argument_parser.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <filesystem>
 
@@ -62,7 +63,7 @@ libdnf5::cli::ArgumentParser::NamedArg * create_offline_option(
     libdnf5::cli::ArgumentParser & parser, libdnf5::Option * value) {
     auto offline = parser.add_new_named_arg("offline");
     offline->set_long_name("offline");
-    offline->set_description("Store the transaction to be performed offline");
+    offline->set_description(_("Store the transaction to be performed offline"));
     offline->set_const_value("true");
     offline->link_value(value);
     return offline;

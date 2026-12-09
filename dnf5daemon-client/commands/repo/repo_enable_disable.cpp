@@ -19,7 +19,7 @@
 
 #include "repo_enable_disable.hpp"
 
-#include <fmt/format.h>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 namespace dnfdaemon::client {
 
@@ -36,8 +36,9 @@ void RepoEnableDisableCommand::set_argument_parser() {
         parser.add_init_value(std::unique_ptr<libdnf5::Option>(new libdnf5::OptionString(nullptr))),
         patterns_options);
 
-    repos->set_description(fmt::format("List of repos to be {}d", command));
-    cmd.set_description(fmt::format("{} given repositories", command));
+    const bool enable = command == "enable";
+    repos->set_description(enable ? _("List of repos to be enabled") : _("List of repos to be disabled"));
+    cmd.set_description(enable ? _("enable given repositories") : _("disable given repositories"));
     cmd.register_positional_arg(repos);
 }
 

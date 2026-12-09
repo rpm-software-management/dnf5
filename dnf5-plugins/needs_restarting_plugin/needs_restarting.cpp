@@ -63,7 +63,7 @@ void NeedsRestartingCommand::set_argument_parser() {
     auto & parser = ctx.get_argument_parser();
 
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Determine whether system or systemd services need restarting");
+    cmd.set_description(_("Determine whether system or systemd services need restarting"));
 
     services_option =
         dynamic_cast<libdnf5::OptionBool *>(parser.add_init_value(std::make_unique<libdnf5::OptionBool>(false)));
@@ -71,7 +71,7 @@ void NeedsRestartingCommand::set_argument_parser() {
     auto * services_arg = parser.add_new_named_arg("services");
     services_arg->set_long_name("services");
     services_arg->set_short_name('s');
-    services_arg->set_description("List systemd services started before their dependencies were updated");
+    services_arg->set_description(_("List systemd services started before their dependencies were updated"));
     services_arg->set_const_value("true");
     services_arg->link_value(services_option);
     cmd.register_named_arg(services_arg);
@@ -82,7 +82,7 @@ void NeedsRestartingCommand::set_argument_parser() {
     auto * processes_arg = parser.add_new_named_arg("processes");
     processes_arg->set_long_name("processes");
     processes_arg->set_short_name('p');
-    processes_arg->set_description("List processes started before their dependencies were updated");
+    processes_arg->set_description(_("List processes started before their dependencies were updated"));
     processes_arg->set_const_value("true");
     processes_arg->link_value(processes_option);
     cmd.register_named_arg(processes_arg);
@@ -93,7 +93,7 @@ void NeedsRestartingCommand::set_argument_parser() {
     auto * exclude_services_arg = parser.add_new_named_arg("exclude-services");
     exclude_services_arg->set_long_name("exclude-services");
     exclude_services_arg->set_short_name('e');
-    exclude_services_arg->set_description("Exclude processes managed by systemd services (use with --processes)");
+    exclude_services_arg->set_description(_("Exclude processes managed by systemd services (use with --processes)"));
     exclude_services_arg->set_const_value("true");
     exclude_services_arg->link_value(exclude_services_option);
     cmd.register_named_arg(exclude_services_arg);
@@ -102,9 +102,9 @@ void NeedsRestartingCommand::set_argument_parser() {
     reboothint_arg->set_long_name("reboothint");
     reboothint_arg->set_short_name('r');
     reboothint_arg->set_description(
-        "Has no effect, kept for compatibility with DNF 4. \"dnf4 needs-restarting -r\" provides the same "
-        "functionality "
-        "as \"dnf5 needs-restarting\".");
+        _("Has no effect, kept for compatibility with DNF 4. \"dnf4 needs-restarting -r\" provides the same "
+          "functionality "
+          "as \"dnf5 needs-restarting\"."));
     cmd.register_named_arg(reboothint_arg);
 
     auto * source_arg = parser.add_new_named_arg("boottimesource");

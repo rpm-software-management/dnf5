@@ -22,6 +22,7 @@
 #include "commands/history/arguments.hpp"
 
 #include <dnf5/shared_options.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 namespace dnf5 {
@@ -41,7 +42,7 @@ void ReplayCommand::set_argument_parser() {
 
     auto * transaction_path_arg = parser.add_new_positional_arg("transaction-path", 1, nullptr, nullptr);
     transaction_path_arg->set_description(
-        "Path to a directory with stored transaction. Only a single path with one transaction is supported.");
+        _("Path to a directory with stored transaction. Only a single path with one transaction is supported."));
     transaction_path_arg->set_parse_hook_func([this](
                                                   [[maybe_unused]] libdnf5::cli::ArgumentParser::PositionalArg * arg,
                                                   [[maybe_unused]] int argc,
