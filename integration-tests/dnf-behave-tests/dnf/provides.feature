@@ -5,6 +5,13 @@ Background: use dnf-ci-fedora repository
   Given I use repository "dnf-ci-fedora"
 
 
+Scenario: Find the owner of a directory with trailing slashes
+   When I execute dnf with args "provides /var/db//"
+   Then the exit code is 0
+    And stdout contains "glibc-2.28-9.fc29"
+    And stdout contains "(?m)^Filename[ \t]+: /var/db$"
+
+
 Scenario: dnf provides webclient - installed package wget provides webclient
    When I execute dnf with args "install wget glibc"
    Then the exit code is 0

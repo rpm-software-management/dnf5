@@ -888,6 +888,25 @@ void RpmPackageQueryTest::test_filter_chain() {
 }
 
 
+void RpmPackageQueryTest::test_filter_file_trailing_slashes() {
+    using libdnf5::sack::QueryCmp;
+    add_repo_solv("solv-repo1");
+    const std::vector<Package> expected = {get_pkg("pkg-0:1.2-3.x86_64")};
+
+    PackageQuery exact(base);
+    exact.filter_file("/etc/pkg.conf.d///");
+    CPPUNIT_ASSERT_EQUAL(expected, to_vector(exact));
+
+    PackageQuery glob(base);
+    glob.filter_file("/etc/pkg.*/", QueryCmp::GLOB);
+    CPPUNIT_ASSERT(glob.empty());
+
+    PackageQuery substring(base);
+    substring.filter_file("/etc/pkg.conf.d/", QueryCmp::CONTAINS);
+    CPPUNIT_ASSERT(substring.empty());
+}
+
+
 void RpmPackageQueryTest::test_resolve_pkg_spec() {
     add_repo_solv("solv-repo1");
 

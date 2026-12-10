@@ -1505,11 +1505,15 @@ static void filter_dataiterator(
     int flags,
     libdnf5::solv::SolvMap & candidates,
     libdnf5::solv::SolvMap & filter_result,
-    const char * c_pattern) {
+    std::string pattern) {
     Dataiterator di;
 
+    // RPM file lists store directory names without trailing slashes.
+    if (keyname == SOLVABLE_FILELIST && (flags & SEARCH_STRINGMASK) == SEARCH_STRING && pattern.starts_with('/')) {
+        utils::string::strip_trailing_slashes(pattern);
+    }
     for (Id candidate_id : candidates) {
-        dataiterator_init(&di, pool, nullptr, candidate_id, keyname, c_pattern, flags);
+        dataiterator_init(&di, pool, nullptr, candidate_id, keyname, pattern.c_str(), flags);
         while (dataiterator_step(&di) != 0) {
             filter_result.add_unsafe(candidate_id);
             break;
@@ -1565,7 +1569,7 @@ static void filter_dataiterator_internal(
             default:
                 libdnf_throw_assert_unsupported_query_cmp_type(cmp_type);
         }
-        filter_dataiterator(pool, keyname, flags, candidates, filter_result, c_pattern);
+        filter_dataiterator(pool, keyname, flags, candidates, filter_result, pattern);
     }
 
     // Apply filter results to query
@@ -2866,7 +2870,7 @@ std::pair<bool, libdnf5::rpm::Nevra> PackageQuery::resolve_pkg_spec(
             SEARCH_FILES | SEARCH_COMPLETE_FILELIST | (glob ? SEARCH_GLOB : SEARCH_STRING),
             *p_impl,
             filter_result,
-            pkg_spec.c_str());
+            pkg_spec);
         if (!filter_result.empty()) {
             *p_impl &= filter_result;
             return {true, libdnf5::rpm::Nevra()};
@@ -2901,7 +2905,7 @@ std::pair<bool, libdnf5::rpm::Nevra> PackageQuery::resolve_pkg_spec(
                 SEARCH_FILES | SEARCH_COMPLETE_FILELIST | (glob ? SEARCH_GLOB : SEARCH_STRING),
                 *p_impl,
                 filter_result,
-                path.c_str());
+                path);
             if (!filter_result.empty()) {
                 *p_impl &= filter_result;
                 return {true, libdnf5::rpm::Nevra()};
