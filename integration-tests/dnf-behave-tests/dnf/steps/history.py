@@ -137,6 +137,7 @@ def step_impl(context, id):
 
 
 @behave.given("I adjust history database with query")
+@behave.when("I query the history database with")
 def step_impl(context):
     history_db_location = os.path.join(context.dnf.installroot, "usr/lib/sysimage/libdnf5/transaction_history.sqlite")
     cmd_list = ["sqlite3", history_db_location, context.text]
