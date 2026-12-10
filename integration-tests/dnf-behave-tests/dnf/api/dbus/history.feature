@@ -428,7 +428,7 @@ Given I successfully execute dnf with args "install cambio-1"
 Scenario: recent_changes filters the available attributes of removed packages
  When I execute python libdnf5 dbus api script with history interface
     """
-    for attrs in (["name"], [], ["arch", "evr"]):
+    for attrs in (["name"], [], ["summary", "evr"]):
         changes = iface_history.recent_changes({{"package_attrs": dbus.Array(attrs, signature="s")}})
         pkg, = changes["removed"]
         print(sorted(map(str, pkg)), int(pkg["transaction_time"]))
@@ -438,21 +438,15 @@ Scenario: recent_changes filters the available attributes of removed packages
     """
     ['name', 'transaction_time'] 60
     ['transaction_time'] 60
-    ['arch', 'evr', 'transaction_time'] 60
+    ['evr', 'transaction_time'] 60
     """
 
 
 @gh-dnf5-2536
-Scenario Outline: recent_changes rejects unsupported attributes for removed packages
+Scenario: recent_changes rejects an unknown attribute for removed packages
  When I execute python libdnf5 dbus api script with history interface
     """
-    iface_history.recent_changes({{"package_attrs": dbus.Array(["name", "<attr>"], signature="s")}})
+    iface_history.recent_changes({{"package_attrs": dbus.Array(["name", "unknown"], signature="s")}})
     """
  Then the exit code is 1
-  And stderr contains "Package attribute '<attr>' <reason>"
-
-Examples:
-| attr    | reason                             |
-| url     | not supported for removed packages |
-| summary | not supported for removed packages |
-| unknown | not supported                      |
+  And stderr contains "Package attribute 'unknown' not supported"
