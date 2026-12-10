@@ -61,6 +61,14 @@ const std::map<std::string, PackageAttribute> package_attributes{
     {"vendor", PackageAttribute::vendor},
     {"group", PackageAttribute::group}};
 
+PackageAttribute package_attribute_from_string(const std::string & name) {
+    const auto it = package_attributes.find(name);
+    if (it == package_attributes.end()) {
+        throw std::runtime_error(fmt::format("Package attribute '{}' not supported", name));
+    }
+    return it->second;
+}
+
 static std::vector<std::string> reldeplist_to_strings(const libdnf5::rpm::ReldepList & reldeps) {
     std::vector<std::string> lst;
     for (auto reldep : reldeps) {
@@ -86,11 +94,7 @@ dnfdaemon::KeyValueMap package_to_map(
     dbus_package.emplace(std::make_pair("id", libdnf_package.get_id().id));
     // attributes required by client
     for (auto & attr : attributes) {
-        auto it = package_attributes.find(attr);
-        if (it == package_attributes.end()) {
-            throw std::runtime_error(fmt::format("Package attribute '{}' not supported", attr));
-        }
-        switch (it->second) {
+        switch (package_attribute_from_string(attr)) {
             case PackageAttribute::name:
                 dbus_package.emplace(attr, libdnf_package.get_name());
                 break;
@@ -222,11 +226,7 @@ std::string package_to_json(const libdnf5::rpm::Package & libdnf_package, const 
     // attributes required by client
     for (const auto & attr : attributes) {
         const auto * const cattr = attr.c_str();
-        auto it = package_attributes.find(attr);
-        if (it == package_attributes.end()) {
-            throw std::runtime_error(fmt::format("Package attribute '{}' not supported", attr));
-        }
-        switch (it->second) {
+        switch (package_attribute_from_string(attr)) {
             case PackageAttribute::name:
                 json_object_object_add(json_pkg, cattr, json_object_new_string(libdnf_package.get_name().c_str()));
 
