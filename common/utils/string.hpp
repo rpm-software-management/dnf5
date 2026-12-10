@@ -92,6 +92,13 @@ inline void trim(std::string & str) {
               }));
 }
 
+/// Strip trailing slashes from a path, preserving the root directory.
+inline void strip_trailing_slashes(std::string & path) {
+    while (path.size() > 1 && path.back() == '/') {
+        path.pop_back();
+    }
+}
+
 
 /// Right-split `str` with a `delimiter` into a vector of strings.
 /// The `limit` argument determines maximum number of elements in the resulting vector.

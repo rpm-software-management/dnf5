@@ -798,15 +798,8 @@ void RepoqueryCommand::run() {
         result_query.filter_arch(arch->get_value(), libdnf5::sack::QueryCmp::GLOB);
     }
 
-    if (auto patterns = file->get_value(); !patterns.empty()) {
-        for (auto & pattern : patterns) {
-            if (pattern.starts_with('/') && !libdnf5::utils::is_glob_pattern(pattern.c_str())) {
-                while (pattern.size() > 1 && pattern.back() == '/') {
-                    pattern.pop_back();
-                }
-            }
-        }
-        result_query.filter_file(patterns, libdnf5::sack::QueryCmp::GLOB);
+    if (!file->get_value().empty()) {
+        result_query.filter_file(file->get_value(), libdnf5::sack::QueryCmp::GLOB);
     }
 
     if (recent->get_value()) {
