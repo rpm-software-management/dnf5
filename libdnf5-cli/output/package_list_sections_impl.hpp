@@ -31,7 +31,8 @@ public:
     std::vector<std::tuple<
         std::string,
         libdnf5::rpm::PackageSet,
-        std::map<libdnf5::rpm::PackageId, std::vector<libdnf5::rpm::Package>>>>
+        std::map<libdnf5::rpm::PackageId, std::vector<libdnf5::rpm::Package>>,
+        std::map<libdnf5::rpm::PackageId, libdnf5::rpm::Package>>>
         sections;
 };
 

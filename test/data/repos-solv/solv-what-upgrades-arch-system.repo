@@ -1,0 +1,15 @@
+=Ver: 3.0
+
+# System repository fixture for test_get_what_upgrades_architectures
+
+=Pkg: colored 1.0 1 x86_64
+=Prv: colored = 1.0-1
+
+=Pkg: to-noarch 1.0 1 x86_64
+=Prv: to-noarch = 1.0-1
+
+=Pkg: from-noarch 1.0 1 noarch
+=Prv: from-noarch = 1.0-1
+
+=Pkg: binpkg 1.0 1 noarch
+=Prv: binpkg = 1.0-1

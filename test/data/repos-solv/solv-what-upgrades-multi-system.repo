@@ -1,0 +1,18 @@
+=Ver: 3.0
+
+# System repository fixture for test_get_what_upgrades_multiple_installed
+
+=Pkg: kern 1.0 1 x86_64
+=Prv: kern = 1.0-1
+
+=Pkg: kern 1.0 2 x86_64
+=Prv: kern = 1.0-2
+
+=Pkg: held 1.0 1 x86_64
+=Prv: held = 1.0-1
+
+=Pkg: held 1.0 3 x86_64
+=Prv: held = 1.0-3
+
+=Pkg: same 1.0 2 x86_64
+=Prv: same = 1.0-2
