@@ -35,6 +35,33 @@ Scenario: Builddep with simple dependency (spec)
         | install       | lame-libs-0:3.100-4.fc29.x86_64   |
 
 
+Scenario: Builddep evaluates %ifarch using --forcearch
+  Given I use repository "dnf-ci-fedora"
+    And I create file "/pkg.spec" with
+    """
+    Name: pkg
+    Version: 1
+    Release: 1
+    Summary: summary
+    License: license
+
+    %ifarch aarch64
+    BuildRequires: setup
+    %endif
+
+    %description
+    desc
+    """
+   When I execute dnf with args "builddep --forcearch=x86_64 {context.dnf.installroot}/pkg.spec"
+   Then the exit code is 0
+    And Transaction is empty
+   When I execute dnf with args "builddep --forcearch=aarch64 {context.dnf.installroot}/pkg.spec"
+   Then the exit code is 0
+    And Transaction is following
+        | Action  | Package                      |
+        | install | setup-0:2.12.1-1.fc29.noarch |
+
+
 Scenario: Builddep with simple dependency (spec) + define
     Given I use repository "dnf-ci-fedora"
      When I execute dnf with args "builddep {context.dnf.fixturesdir}/specs/dnf-ci-thirdparty/SuperRipper-1.0-1.spec --define 'buildrequires flac'"
