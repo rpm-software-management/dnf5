@@ -79,7 +79,7 @@ Given I use repository "check-update"
       """
   And stdout is
       """
-      No security updates needed, but 1 update(s) available
+      No security updates needed, but 1 update available
       """
 
 
