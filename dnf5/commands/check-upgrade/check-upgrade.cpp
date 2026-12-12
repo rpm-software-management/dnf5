@@ -24,7 +24,9 @@
 #include <libdnf5-cli/output/package_list_sections.hpp>
 #include <libdnf5/conf/const.hpp>
 #include <libdnf5/rpm/package_query.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
+#include <libdnf5/utils/format.hpp>
 
 #include <iostream>
 
@@ -252,7 +254,12 @@ void CheckUpgradeCommand::run() {
         (!advisory_name->get_value().empty() || advisory_security->get_value() || advisory_bugfix->get_value() ||
          advisory_newpackage->get_value() || !advisory_severity->get_value().empty() ||
          !advisory_bz->get_value().empty() || !advisory_cve->get_value().empty())) {
-        std::cout << "No security updates needed, but " << size_before_filter_advisories << " update(s) available"
+        std::cout << libdnf5::utils::sformat(
+                         // Note for translators: The argument is the number of available updates.
+                         P_("No security updates needed, but {} update available",
+                            "No security updates needed, but {} updates available",
+                            size_before_filter_advisories),
+                         size_before_filter_advisories)
                   << std::endl;
     }
 }
