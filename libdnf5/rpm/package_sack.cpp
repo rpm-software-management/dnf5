@@ -607,6 +607,11 @@ rpm::PackageId PackageSack::Impl::get_running_kernel_id() {
     if (running_kernel.id != 0) {
         return running_kernel;
     }
+    const auto * installed = get_rpm_pool(base)->installed;
+    if (!installed || installed->nsolvables == 0) {
+        // Don't cache a miss if the system repository is not yet populated.
+        return PackageId{-1};
+    }
 
     struct utsname un;
 

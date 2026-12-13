@@ -33,8 +33,14 @@ namespace {
 create_private_getter_template;
 create_getter(priv_impl, &libdnf5::Base::p_impl);
 create_getter(add_rpm_package, &libdnf5::repo::Repo::add_rpm_package);
+create_getter(add_libsolv_testcase, &libdnf5::repo::Repo::add_libsolv_testcase);
 
 }  // namespace
+
+void LibdnfPrivateTestCase::add_system_repo_solv(const std::filesystem::path & filename) {
+    auto path = std::filesystem::path(PROJECT_SOURCE_DIR "/test/data/repos-solv") / filename;
+    (*(repo_sack->get_system_repo()).*get(add_libsolv_testcase{}))(path.native());
+}
 
 libdnf5::rpm::Package LibdnfPrivateTestCase::add_system_pkg(
     const std::string & relative_path, libdnf5::transaction::TransactionItemReason reason) {

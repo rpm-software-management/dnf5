@@ -25,6 +25,8 @@
 #include <libdnf5/base/goal.hpp>
 #include <libdnf5/base/transaction_package.hpp>
 #include <libdnf5/rpm/package_query.hpp>
+#include <libdnf5/utils/fs/file.hpp>
+#include <sys/utsname.h>
 
 
 CPPUNIT_TEST_SUITE_REGISTRATION(BaseGoalTest);
@@ -33,6 +35,22 @@ using namespace libdnf5::transaction;
 
 void BaseGoalTest::setUp() {
     BaseTestCase::setUp();
+}
+
+void BaseGoalTest::test_running_kernel_protection() {
+    CPPUNIT_ASSERT_EQUAL(-1, sack->get_running_kernel().get_id().id);
+    struct utsname host{};
+    CPPUNIT_ASSERT_EQUAL(0, uname(&host));
+    auto running_repo = temp_dir->get_path() / "running.repo";
+    libdnf5::utils::fs::File(running_repo, "w")
+        .write(fmt::format("=Ver: 3.0\n\n=Pkg: running-kernel 1 1 x86_64\n=Fls: /boot/vmlinuz-{}\n", host.release));
+    add_system_repo_solv(running_repo);
+    auto running = get_pkg("running-kernel-1-1.x86_64", true);
+    CPPUNIT_ASSERT_EQUAL(running.get_id().id, sack->get_running_kernel().get_id().id);
+
+    libdnf5::Goal remove_running(base);
+    remove_running.add_rpm_remove(running);
+    CPPUNIT_ASSERT_EQUAL(libdnf5::GoalProblem::SOLVER_ERROR, remove_running.resolve().get_problems());
 }
 
 void BaseGoalTest::test_install() {
