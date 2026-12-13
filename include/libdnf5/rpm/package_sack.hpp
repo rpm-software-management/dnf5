@@ -35,6 +35,7 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <vector>
 
 
 namespace libdnf5 {
@@ -177,6 +178,14 @@ public:
 
     rpm::Package get_running_kernel();
 
+    /// Add literal uname releases to protect in addition to the kernels DNF would normally keep.
+    /// Matching installed packages are protected when protect_running_kernel is enabled.
+    void add_bootable_kernel_releases(const std::vector<std::string> & releases);
+
+    /// Return the installed running kernel, if detected, together with installed kernels matching reported releases.
+    /// Package excludes are ignored.
+    PackageSet get_bootable_kernels() const;
+
 private:
     friend libdnf5::Goal;
     friend Package;
@@ -197,6 +206,8 @@ private:
     friend libdnf5::advisory::AdvisoryReference;
     friend libdnf5::base::Transaction;
     friend class libdnf5::module::ModuleSack;
+
+    LIBDNF_LOCAL PackageSet get_reported_bootable_kernels() const;
 
     class LIBDNF_LOCAL Impl;
     std::unique_ptr<Impl> p_impl;

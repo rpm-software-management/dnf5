@@ -35,6 +35,7 @@
 #include <solv/solver.h>
 
 #include <filesystem>
+#include <set>
 
 #define libdnf_assert_goal_resolved() \
     libdnf_assert(libsolv_solver.is_initialized(), "Performing an operation that requires Goal to be resolved");
@@ -128,6 +129,9 @@ public:
     /// PackageId.id == -1 => cannot be detected
     PackageId get_protect_running_kernel() { return protected_running_kernel; };
 
+    void add_bootable_kernels(const libdnf5::solv::SolvMap & kernels);
+    const std::set<Id> & get_bootable_kernels() const { return bootable_kernels; }
+
     // Get protected_packages. Running kernel is not included
     const libdnf5::solv::SolvMap * get_protected_packages() { return protected_packages.get(); };
     /// Add Ids of protected packages
@@ -205,6 +209,7 @@ private:
     std::unique_ptr<libdnf5::solv::SolvMap> protected_packages;
     std::unique_ptr<libdnf5::solv::SolvMap> removal_of_protected;
     PackageId protected_running_kernel{0};
+    std::set<Id> bootable_kernels;
     std::unique_ptr<libdnf5::solv::IdQueue> user_installed_packages;
 
     bool allow_downgrade{true};
@@ -243,6 +248,7 @@ inline GoalPrivate::GoalPrivate(const GoalPrivate & src)
       installonly(src.installonly),
       installonly_limit(src.installonly_limit),
       protected_running_kernel(src.protected_running_kernel),
+      bootable_kernels(src.bootable_kernels),
       allow_downgrade(src.allow_downgrade),
       allow_erasing(src.allow_erasing),
       allow_vendor_change(src.allow_vendor_change),
@@ -294,6 +300,7 @@ inline GoalPrivate & GoalPrivate::operator=(const GoalPrivate & src) {
             src.protected_packages ? new libdnf5::solv::SolvMap(*src.protected_packages) : nullptr);
         removal_of_protected.reset();
         protected_running_kernel = src.protected_running_kernel;
+        bootable_kernels = src.bootable_kernels;
         user_installed_packages.reset(
             src.user_installed_packages ? new libdnf5::solv::IdQueue(*src.user_installed_packages) : nullptr);
 

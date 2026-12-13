@@ -24,6 +24,7 @@
 #include <libdnf5/conf/option_bool.hpp>
 
 #include <memory>
+#include <set>
 #include <vector>
 
 namespace dnf5 {
@@ -45,6 +46,7 @@ private:
     libdnf5::OptionBool * duplicates{nullptr};
     bool running_kernel_skipped{false};
     std::string running_kernel_nevra;
+    std::set<std::string> skipped_bootable_kernels;
 };
 
 }  // namespace dnf5

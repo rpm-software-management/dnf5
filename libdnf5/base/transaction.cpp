@@ -115,6 +115,7 @@ static std::vector<std::pair<ProblemRules, std::vector<std::string>>> get_remova
     auto & pool = solved_goal.get_rpm_pool();
 
     auto protected_running_kernel = solved_goal.get_protect_running_kernel();
+    const auto & bootable_kernels = solved_goal.get_bootable_kernels();
     std::vector<std::pair<ProblemRules, std::vector<std::string>>> problem_output;
 
     std::set<std::string> names;
@@ -130,7 +131,9 @@ static std::vector<std::pair<ProblemRules, std::vector<std::string>>> get_remova
                 }
                 continue;
             }
-            names.emplace(pool.get_name(protected_id));
+            names.emplace(
+                bootable_kernels.contains(protected_id) ? pool.get_full_nevra(protected_id)
+                                                        : pool.get_name(protected_id));
         }
         if (!names.empty()) {
             std::vector<std::string> names_vector(names.begin(), names.end());
@@ -155,6 +158,8 @@ static std::vector<std::pair<ProblemRules, std::vector<std::string>>> get_remova
                 problem_output.push_back(
                     std::make_pair(ProblemRules::RULE_PKG_REMOVAL_OF_RUNNING_KERNEL, std::move(elements)));
             }
+        } else if (bootable_kernels.contains(broken_pkg.get_id().id)) {
+            names.emplace(broken_pkg.get_full_nevra());
         } else if (protected_packages && protected_packages->contains_unsafe(broken_pkg.get_id().id)) {
             names.emplace(broken_pkg.get_name());
         }

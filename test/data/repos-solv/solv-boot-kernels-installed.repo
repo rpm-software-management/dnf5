@@ -1,0 +1,25 @@
+=Ver: 3.0
+
+=Pkg: boot-kernel 1 1 x86_64
+=Prv: boot-kernel = 1-1
+=Prv: kernel-uname-r = 1-1.test
+
+=Pkg: boot-kernel 2 1 x86_64
+=Prv: boot-kernel = 2-1
+=Fls: /usr/lib/modules/2-1.test
+
+=Pkg: boot-kernel 3 1 x86_64
+=Prv: boot-kernel = 3-1
+=Fls: /boot/vmlinuz-1-1_test
+
+=Pkg: boot-modules 1 1 x86_64
+=Prv: boot-modules = 1-1
+=Req: boot-kernel = 1-1
+
+=Pkg: boot-modules 2 1 x86_64
+=Prv: boot-modules = 2-1
+=Req: boot-kernel = 2-1
+
+=Pkg: boot-modules 3 1 x86_64
+=Prv: boot-modules = 3-1
+=Req: boot-kernel = 3-1

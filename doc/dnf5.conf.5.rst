@@ -557,6 +557,8 @@ repository configuration file should aside from repo ID consists of baseurl, met
     :ref:`boolean <boolean-label>`
 
     Controls whether the package corresponding to the running version of kernel is protected from removal.
+    This also protects installed kernels whose releases a libdnf5 client or plugin reports as bootable.
+    An update can therefore leave more versions installed than the limit.
 
     Default: ``True``.
 

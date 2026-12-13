@@ -45,7 +45,8 @@ class BaseGoalTest : public LibdnfPrivateTestCase {
     CPPUNIT_TEST(test_reinstall_user);
     CPPUNIT_TEST(test_remove);
     CPPUNIT_TEST(test_remove_not_installed);
-    CPPUNIT_TEST(test_running_kernel_protection);
+    CPPUNIT_TEST(test_bootable_kernel_protection);
+    CPPUNIT_TEST(test_installonly_bootable_kernels);
     CPPUNIT_TEST(test_upgrade);
     CPPUNIT_TEST(test_upgrade_from_cmdline);
     CPPUNIT_TEST(test_upgrade_not_downgrade_from_cmdline);
@@ -82,7 +83,8 @@ public:
     void test_reinstall_user();
     void test_remove();
     void test_remove_not_installed();
-    void test_running_kernel_protection();
+    void test_bootable_kernel_protection();
+    void test_installonly_bootable_kernels();
     void test_upgrade();
     void test_upgrade_from_cmdline();
     void test_upgrade_not_downgrade_from_cmdline();

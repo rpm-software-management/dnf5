@@ -309,6 +309,11 @@ bool GoalPrivate::limit_installonly_packages(libdnf5::solv::IdQueue & job, Id ru
     installed_after_transaction_providers.sort(&installonly_cmp, &installonly_cmp_data);
     std::sort(available_unused_providers.begin(), available_unused_providers.end(), name_solvable_cmp_key);
 
+    auto kernels_to_keep = bootable_kernels;
+    if (!kernels_to_keep.empty() && running_kernel > 0) {
+        kernels_to_keep.insert(running_kernel);
+    }
+
     libdnf5::solv::IdQueue same_names;
     // For each set of `installed_after_transaction_providers` with the same name that are being installed in the transaction
     // ensure at most `installonly_limit` are installed.
@@ -348,14 +353,12 @@ bool GoalPrivate::limit_installonly_packages(libdnf5::solv::IdQueue & job, Id ru
         reresolve = true;
 
         int excluded_installed_count = 0;
-        for (int j = 0; j < same_names.size(); ++j) {
-            Id id = same_names[j];
+        for (Id id : same_names) {
             if (spool.is_installed(id) && spool.is_solvable_excluded(id)) {
-                excluded_installed_count++;
+                ++excluded_installed_count;
             }
         }
 
-        // We have to keep excluded installed packages
         int slots = static_cast<int>(installonly_limit) - excluded_installed_count;
         for (int j = 0; j < same_names.size(); ++j) {
             Id id = same_names[j];
@@ -366,6 +369,16 @@ bool GoalPrivate::limit_installonly_packages(libdnf5::solv::IdQueue & job, Id ru
             } else if (slots > 0) {
                 action = SOLVER_INSTALL;
                 slots -= 1;
+            } else if (!kernels_to_keep.empty() && spool.is_installed(id)) {
+                auto * pkg = spool.id2solvable(id);
+                const auto matches_kernel = [&](Id kernel_id) {
+                    auto * kernel = spool.id2solvable(kernel_id);
+                    return (pkg->evr == kernel->evr && pkg->arch == kernel->arch) ||
+                           can_depend_on(pool, pkg, kernel_id);
+                };
+                if (std::any_of(kernels_to_keep.begin(), kernels_to_keep.end(), matches_kernel)) {
+                    action = SOLVER_INSTALL;
+                }
             }
 
             job.push_back(action | SOLVER_SOLVABLE, id);
@@ -697,12 +710,11 @@ libdnf5::GoalProblem GoalPrivate::protected_in_removals() {
     }
     if (protected_running_kernel.id > 0) {
         protected_pkgs.add_unsafe(protected_running_kernel.id);
-        // Special case: consider the obsoletion of the running kernel as a
-        // removal. Obsoletion of other protected packages should be allowed.
-        for (const auto & obsolete : obsoleted) {
-            if (obsolete == protected_running_kernel.id) {
-                pkg_remove_list.add_unsafe(obsolete);
-            }
+    }
+    // Unlike ordinary protected packages, kernels needed to boot must not be obsoleted.
+    for (Id obsolete : obsoleted) {
+        if (obsolete == protected_running_kernel.id || bootable_kernels.contains(obsolete)) {
+            pkg_remove_list.add_unsafe(obsolete);
         }
     }
 
@@ -715,6 +727,13 @@ libdnf5::GoalProblem GoalPrivate::protected_in_removals() {
         }
     }
     return ret;
+}
+
+void GoalPrivate::add_bootable_kernels(const libdnf5::solv::SolvMap & kernels) {
+    if (!kernels.empty()) {
+        bootable_kernels.insert(kernels.begin(), kernels.end());
+        add_protected_packages(kernels);
+    }
 }
 
 void GoalPrivate::add_protected_packages(const libdnf5::solv::SolvMap & map) {

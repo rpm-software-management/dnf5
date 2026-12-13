@@ -45,8 +45,9 @@ set the ``clean_requirements_on_remove`` configuration option to ``False``.
 
 When the ``--oldinstallonly`` option is used, the command removes old installonly packages
 (e.g. kernels) that exceed the configured ``installonly_limit``. The currently running kernel
-is never removed. If package specs are provided, only matching installonly packages are
-considered for removal.
+is never removed. With :ref:`protect_running_kernel <protect_running_kernel_options-label>` enabled,
+kernels reported as bootable by a libdnf5 client or plugin are also skipped. If package specs
+are provided, only matching installonly packages are considered for removal.
 
 When the ``--duplicates`` option is used, the command removes older versions of duplicate
 packages. Duplicate packages are packages with the same name and architecture but different
