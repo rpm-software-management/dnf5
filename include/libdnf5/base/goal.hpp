@@ -415,6 +415,9 @@ public:
     /// @since 5.0
     libdnf5::BaseWeakPtr get_base() const;
 
+    /// @return Whether the Goal is an upgrade.
+    bool is_upgrade() const;
+
 private:
     LIBDNF_LOCAL rpm::PackageId get_running_kernel_internal();
     class LIBDNF_LOCAL Impl;

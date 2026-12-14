@@ -391,16 +391,17 @@ sdbus::MethodReply Goal::do_transaction(sdbus::MethodCall & call) {
     transaction_resolved_assert();
     auto * transaction = session.get_transaction();
     if (!transaction->empty()) {
+        std::string actionid = dnfdaemon::POLKIT_EXECUTE_RPM_TRANSACTION;
+        if (session.get_goal().is_upgrade())
+            actionid = dnfdaemon::POLKIT_EXECUTE_RPM_UPDATE_TRANSACTION;
+        else if (is_transaction_trusted(transaction))
+            actionid = dnfdaemon::POLKIT_EXECUTE_RPM_TRUSTED_TRANSACTION;
         // read options from dbus call
         dnfdaemon::KeyValueMap options;
         call >> options;
         bool interactive = dnfdaemon::key_value_map_get<bool>(options, "interactive", true);
         bool downloadonly = dnfdaemon::key_value_map_get<bool>(options, "downloadonly", false);
-        if (!downloadonly && !session.check_authorization(
-                                 is_transaction_trusted(transaction) ? dnfdaemon::POLKIT_EXECUTE_RPM_TRUSTED_TRANSACTION
-                                                                     : dnfdaemon::POLKIT_EXECUTE_RPM_TRANSACTION,
-                                 call.getSender(),
-                                 interactive)) {
+        if (!downloadonly && !session.check_authorization(actionid, call.getSender(), interactive)) {
             throw std::runtime_error("Not authorized");
         }
 

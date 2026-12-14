@@ -6,3 +6,10 @@ polkit.addRule(function(action, subject) {
             return polkit.Result.YES;
     }
 });
+
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.rpm.dnf.v0.rpm.execute_update_transaction" &&
+        subject.active == true && subject.local == true) {
+            return polkit.Result.YES;
+    }
+});
