@@ -473,6 +473,50 @@ Scenario: Reposync does not stop downloading packages on the first error
     And file "//{context.dnf.tempdir}/simple-base/x86_64/vagare-1.0-1.fc29.x86_64.rpm" exists
 
 
+Scenario: Reposync continues after package download failures in multiple repositories
+  Given I copy repository "reposync" for modification
+    And I copy repository "simple-base" for modification
+    And I use repository "reposync"
+    And I use repository "simple-base"
+    And I use repository "reposync-gpg"
+    And I delete file "//{context.dnf.tempdir}/repos/reposync/src/wget-1.0-1.fc29.src.rpm"
+    And I delete file "//{context.dnf.tempdir}/repos/simple-base/src/labirinto-1.0-1.fc29.src.rpm"
+    And I create file "//{context.dnf.tempdir}/mirror/reposync/old.rpm" with
+        """
+        cached package
+        """
+   When I execute dnf with args "reposync --destdir={context.dnf.tempdir}/mirror --delete"
+   Then the exit code is 1
+    And stderr contains "Failed to download package: wget-0:1.0-1.fc29.src"
+    And stderr contains "Failed to download package: labirinto-0:1.0-1.fc29.src"
+    And file "//{context.dnf.tempdir}/mirror/reposync/x86_64/wget-1.0-1.fc29.x86_64.rpm" exists
+    And file "//{context.dnf.tempdir}/mirror/simple-base/x86_64/labirinto-1.0-1.fc29.x86_64.rpm" exists
+    And file "//{context.dnf.tempdir}/mirror/reposync-gpg/x86_64/dedalo-unsigned-1.0-1.fc29.x86_64.rpm" exists
+    And file "//{context.dnf.tempdir}/mirror/reposync/old.rpm" exists
+
+
+Scenario: Reposync continues after OpenPGP check failures in multiple repositories
+  Given I use repository "reposync-gpg"
+    And I use repository "unsigned"
+   When I execute dnf with args "reposync --destdir={context.dnf.tempdir}/mirror --arch=x86_64 --gpgcheck"
+   Then the exit code is 1
+    And stderr contains "Removing '.*/reposync-gpg/x86_64/dedalo-unsigned-1.0-1.fc29.x86_64.rpm' with failing OpenPGP check"
+    And stderr contains "Removing '.*/unsigned/x86_64/sarcina-1.0-1.fc29.x86_64.rpm' with failing OpenPGP check"
+    And file "//{context.dnf.tempdir}/mirror/reposync-gpg/x86_64/dedalo-unsigned-1.0-1.fc29.x86_64.rpm" does not exist
+    And file "//{context.dnf.tempdir}/mirror/unsigned/x86_64/sarcina-1.0-1.fc29.x86_64.rpm" does not exist
+
+
+Scenario: Reposync reports a cleanup failure for a repository with no matching packages
+  Given I use repository "reposync"
+    And I create file "//{context.dnf.tempdir}/mirror/reposync" with
+        """
+        not a directory
+        """
+   When I execute dnf with args "reposync --destdir={context.dnf.tempdir}/mirror --arch=noarch --delete"
+   Then the exit code is 1
+    And stderr contains "Failed to iterate directory '.*/mirror/reposync'"
+
+
 # https://issues.redhat.com/browse/RHEL-64320
 Scenario: Reposync doesn't download duplicit nevra multiple times
   # create a repository containing a duplicated NEVRA

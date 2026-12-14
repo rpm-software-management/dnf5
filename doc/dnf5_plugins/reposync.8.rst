@@ -37,6 +37,8 @@ The ``reposync`` command creates local copies of remote repositories. It avoids 
 
 By default, ``reposync`` synchronizes all enabled repositories. However, you can customize the set of repositories to be synchronized using standard DNF5 options such as ``--repo``, ``--enable-repo``, or ``--disable-repo``.
 
+If synchronizing a repository fails, ``reposync`` reports the error and continues with the remaining repositories. It exits with code ``1`` if any repository failed.
+
 
 Options
 =======
