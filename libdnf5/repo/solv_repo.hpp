@@ -78,7 +78,6 @@ public:
     /// Loads system repository into the pool.
     ///
     /// @param rootdir If empty, loads the installroot rpmdb, if not loads rpmdb from this root path
-    /// TODO(jrohel): Performance: Implement libsolv cache ("build_cache" argument) of system repo in future.
     void load_system_repo(const std::string & rootdir = "");
 
     /// Loads additional system repo metadata (comps, modules)
@@ -153,8 +152,21 @@ private:
     int updateinfo_solvables_start{0};
     int updateinfo_solvables_end{0};
 
-    bool can_use_solvfile_cache(solv::Pool & pool, utils::fs::File & solvfile_cache);
+    /// @param cache_checksum If set, the checksum the cache was written with is
+    ///                       stored here instead of being compared, leaving the
+    ///                       decision to the caller.
+    bool can_use_solvfile_cache(
+        solv::Pool & pool, utils::fs::File & solvfile_cache, unsigned char * cache_checksum = nullptr);
     void userdata_fill(SolvUserdata * userdata);
+
+    /// Sets the checksum identifying the rpm database the system repo was just
+    /// loaded from, the system repo having no repomd to checksum.
+    void set_system_checksum(const std::string & cookie);
+
+    /// Opens the system repo cache for use as a reference while reading the
+    /// rpmdb, and stores the checksum it was written with in @p cache_checksum.
+    /// Returns a closed file if there is no usable cache.
+    utils::fs::File open_system_repo_cache(unsigned char * cache_checksum);
 
     /// List of system repo groups without valid file with xml definition
     std::vector<std::string> groups_missing_xml;
