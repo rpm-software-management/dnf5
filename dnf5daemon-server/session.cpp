@@ -85,9 +85,8 @@ static void check_releasever_option(const std::string & option, const std::strin
     auto valid = !value.empty() && value != "." && value != "..";
     for (const char c : value) {
         const auto byte = static_cast<unsigned char>(c);
-        const bool allowed =
-            (byte >= 'A' && byte <= 'Z') || (byte >= 'a' && byte <= 'z') || (byte >= '0' && byte <= '9') ||
-            byte == '.' || byte == '_' || byte == '-' || byte == '+';
+        const bool allowed = (byte >= 'A' && byte <= 'Z') || (byte >= 'a' && byte <= 'z') ||
+                             (byte >= '0' && byte <= '9') || byte == '.' || byte == '_' || byte == '-' || byte == '+';
         if (!allowed) {
             valid = false;
             break;
