@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 
+from __future__ import annotations
+
 import argparse
+import asyncio
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
+from pathlib import Path
+from typing import NamedTuple, NoReturn
 
 PROGPATH = os.path.abspath(os.path.dirname(sys.argv[0]))
 
@@ -16,7 +23,47 @@ DESTRUCTIVE_TAGS = set(consts.DESTRUCTIVE_TAGS)
 DNF5DAEMON_TAGS = set(consts.DNF5DAEMON_TAGS)
 
 
-def command_line_parser():
+class CommandResult(NamedTuple):
+    returncode: int
+    stdout_lines: list[str]
+    stderr_lines: list[str]
+
+
+class DiscoveredFeature(NamedTuple):
+    path: str
+    scenario_lines: list[str]
+
+
+class TestUnit(NamedTuple):
+    feature: str
+    behave_args: list[str]
+
+
+class Arguments(argparse.Namespace):
+    command: str | None
+    suite: str
+    container: str
+    devel: bool
+    docker: bool
+    verbose: bool
+    docker_file: str
+    usecache: bool
+    type: str | None
+    base: str | None
+    container_args: list[str] | None
+    jobs: int | None
+    reserve: bool
+    reserveonfail: bool
+    tags: list[str]
+    noxfail: bool
+    dnf_command: str | None
+    junit_directory: str | None
+    enable_network: bool
+    no_destructive: bool
+    featurefiles: list[str]
+
+
+def command_line_parser() -> argparse.ArgumentParser:
     '''
     Initialize and return command line arguments parser.
     '''
@@ -68,6 +115,9 @@ def command_line_parser():
         'run',
         help="Run the tests, the set of tests can be optionally specified.")
     run_parser.add_argument(
+        "-j", "--jobs", type=int, metavar="N",
+        help="Maximum concurrent test containers (default: nproc, or 1 with -r/-R)")
+    run_parser.add_argument(
         "-r", "--reserve", action="store_true", default=False,
         help="Keep bash shell session open after every single test executed")
     run_parser.add_argument(
@@ -109,37 +159,35 @@ def command_line_parser():
     return parser
 
 
-def error(msg):
+def error(msg: str) -> NoReturn:
     print('Error: ' + msg, file=sys.stderr)
     sys.exit(1)
 
 
-def execute(command):
+def execute(command: list[str]) -> CommandResult:
     '''
     Execute the `command` in a new process, wait for process to finish and
-    return (exit code, [captured sdout lines], [captured stderr lines])
+    return (exit code, [captured stdout lines], [captured stderr lines])
     '''
     # print('Running: ', ' '.join(command), file=sys.stderr)
     process = subprocess.Popen(
         command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     out_encoding = sys.stdout.encoding or 'utf-8'
     stdout, stderr = process.communicate()
-    return process.returncode, \
-        stdout.decode(out_encoding).split('\n'), \
-        stderr.decode(out_encoding).split('\n')
+    return CommandResult(process.returncode, stdout.decode(out_encoding).split('\n'), stderr.decode(out_encoding).split('\n'))
 
 
 class BehaveRunner(object):
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.command_line_parser = command_line_parser()
-        self.command_line_args = self.command_line_parser.parse_args()
-        self._docker_bin = None
-        self._volumes = None
+        self.command_line_args = self.command_line_parser.parse_args(namespace=Arguments())
+        self._docker_bin: list[str] | None = None
+        self._volumes: list[str] | None = None
 
-    def __call__(self):
+    def __call__(self) -> None:
         command = getattr(self, 'command_%s' % self.command_line_args.command, None)
-        if command == None:
+        if command is None:
             self.command_line_parser.print_help()
             error("No command specified")
         if not command:
@@ -149,7 +197,7 @@ class BehaveRunner(object):
         command()
 
     @property
-    def param_reserve(self):
+    def param_reserve(self) -> list[str]:
         if self.command_line_args.reserve:
             return ['-r']
         elif self.command_line_args.reserveonfail:
@@ -158,27 +206,27 @@ class BehaveRunner(object):
             return []
 
     @property
-    def param_tty(self):
+    def param_tty(self) -> list[str]:
         retval = []
         if self.param_reserve:
             retval.append('-it')
         return retval
 
     @property
-    def param_cache(self):
+    def param_cache(self) -> list[str]:
         retval = []
         if not self.command_line_args.usecache:
             retval.append('--no-cache')
         return retval
 
     @property
-    def docker_bin(self):
+    def docker_bin(self) -> list[str]:
         '''
         Autodetection whether podman (default) or docker is gonna be used
         '''
         if self._docker_bin is None:
-            docker_available = not execute(["bash", "-c", "command -v docker"])[0]
-            podman_available = not execute(["bash", "-c", "command -v podman"])[0]
+            docker_available = execute(["bash", "-c", "command -v docker"]).returncode == 0
+            podman_available = execute(["bash", "-c", "command -v podman"]).returncode == 0
             if self.command_line_args.docker:
                 if not docker_available:
                     error("Docker is not installed.")
@@ -193,11 +241,11 @@ class BehaveRunner(object):
         return self._docker_bin
 
     @property
-    def volumes(self):
+    def volumes(self) -> list[str]:
         if self._volumes is None:
             self._volumes = []
             if self.command_line_args.devel:
-                self._volumes.extend(['--volume', '{}:{}:Z'.format(
+                self._volumes.extend(['--volume', '{}:{}:z'.format(
                     os.path.join(PROGPATH, 'dnf-behave-tests',
                                  self.command_line_args.suite),
                     os.path.join('/opt/ci/dnf-behave-tests', self.command_line_args.suite))])
@@ -208,13 +256,13 @@ class BehaveRunner(object):
         return self._volumes
 
     @property
-    def capabilities(self):
+    def capabilities(self) -> list[str]:
         return ['--cap-add', 'CAP_SYS_CHROOT']
 
     @property
-    def tags(self):
+    def tags(self) -> list[str]:
         if hasattr(self.command_line_args, 'tags'):
-            tags = self.command_line_args.tags
+            tags = self.command_line_args.tags.copy()
         else:
             tags = []
         if hasattr(self.command_line_args, 'noxfail') and self.command_line_args.noxfail:
@@ -226,52 +274,27 @@ class BehaveRunner(object):
             tags.remove("dnf5")
         return tags
 
-    def parse_behave_dry_run(self, output):
+    def parse_behave_dry_run(self, output: list[str]) -> list[DiscoveredFeature]:
         '''
         Parsing of the `behave --dry-run` output.
-        Returns list of (feature, [scenarios]) tuples where feature is
-        tuple (feature file name, set(feature tags)) and scenario is
-        tuple (scenario name, set( scenario tags))
+        Returns feature paths and the selected scenario line numbers.
         '''
         re_feature = re.compile(r'^ *Feature:.*# +(?P<file>.*):.*$')
-        re_scenario = re.compile(r'^ *Scenario(?: Outline)?: +(?P<name>.*)# +(?P<file>.*):.*$')
-        re_tag = re.compile(r'^ *(?P<tags>@.*)')
-        tests = []
-        feature = None
-        scenarios = []
-        tags = set()
+        re_scenario = re.compile(r'^ *Scenario(?: Outline)?: .*# +.*:(\d+)\s*$')
+        tests: list[DiscoveredFeature] = []
         for line in output:
-            # tags
-            match = re_tag.match(line)
-            if match:
-                tags.update([t.strip()
-                             for t in match.group('tags').split('@')
-                             if t])
-                continue
-
             # Feature
             match = re_feature.match(line)
             if match:
-                if feature:
-                    tests.append((feature, scenarios))
-                feature = (match.group('file'), tags)
-                scenarios = []
-                tags = set()
+                tests.append(DiscoveredFeature(match.group('file'), []))
                 continue
-
             # Scenario
             match = re_scenario.match(line)
-            if match:
-                scenarios.append((match.group('name').strip(), tags))
-                tags = set()
-                continue
-
-        if feature:
-            tests.append((feature, scenarios))
-
+            if match and tests:
+                tests[-1].scenario_lines.append(match.group(1))
         return tests
 
-    def dry_run(self):
+    def dry_run(self, tags: list[str] | None = None) -> list[DiscoveredFeature]:
         command = self.docker_bin + ['run', '--rm']
         command += self.volumes
         command += [self.command_line_args.container, 'behave', '--dry-run', '--no-skipped']
@@ -279,10 +302,10 @@ class BehaveRunner(object):
             command += [os.path.join(self.command_line_args.suite, a) for a in self.command_line_args.featurefiles]
         else:
             command += [self.command_line_args.suite]
-        for tag in self.tags:
+        for tag in self.tags if tags is None else tags:
             command += ['--tags', tag]
         returncode, stdout, stderr = execute(command)
-        if returncode > 0:
+        if returncode:
             msg = 'Command "{}" failed with {}'.format(' '.join(command), returncode)
             stdout = [l for l in stdout if l]
             stderr = [l for l in stderr if l]
@@ -293,19 +316,19 @@ class BehaveRunner(object):
             error(msg)
         return self.parse_behave_dry_run(stdout)
 
-    def command_list(self):
+    def command_list(self) -> None:
         '''
         List all features available in the container.
         '''
-        def remove_prefix(text, prefix):
+        def remove_prefix(text: str, prefix: str) -> str:
             if text.startswith(prefix):
                 return text[len(prefix):]
             return text
 
         for (feature, scenarios) in self.dry_run():
-            print(remove_prefix(feature[0], self.command_line_args.suite + "/"))
+            print(remove_prefix(feature, self.command_line_args.suite + "/"))
 
-    def command_shell(self):
+    def command_shell(self) -> None:
         '''
         Run shell inside the container.
         '''
@@ -315,101 +338,128 @@ class BehaveRunner(object):
         command += [self.command_line_args.container, 'bash']
         subprocess.call(command)
 
-    def command_run(self):
+    def command_run(self) -> None:
         '''
         Run specified tests in the container.
         '''
-        do_destructive = not self.command_line_args.no_destructive
+        args = self.command_line_args
+        jobs = args.jobs
+        if jobs is None:
+            jobs = 1 if self.param_reserve else int(subprocess.check_output(['nproc']))
+        if jobs < 1 or (self.param_reserve and jobs != 1):
+            self.command_line_parser.error('--jobs must be positive and must be 1 with -r/-R')
 
-        def process_feature(feature, scenarios):
-            '''
-            Processes scenarios in a feature file and splits them according to
-            the destructive tags. Each destructive scenario is yielded
-            separately. If there are non-destructive scenarios, a single pair
-            (feature_name, None) is returned to run them in bulk.
-
-            feature: tuple (feature file name, set(feature tags))
-            scenarios: list of tuples [(scenario name, set(scenario tags))]
-            yields (feature_name, scenario_name)
-            '''
-            feature_name, feature_tags = feature
-            nondestructive_tests = False
-
-            # if destructive tests are enabled (default), run each one separately
-            #
-            # NOTE: dnf5daemon tests are destructive but are considered so only if
-            # tag dnf5daemon is used, otherwise the tag and the destructive behavior
-            # should be ignored.
-            for scenario_name, scenario_tags in scenarios:
-                # If dnf5daemon tag is present, ignore the destructive behavior and
-                # run each feature file in one container
-                if "dnf5daemon" in self.tags:
-                    nondestructive_tests = True
-                elif feature_tags.union(scenario_tags).intersection(DESTRUCTIVE_TAGS):
-                    if do_destructive:
-                        yield (feature_name, scenario_name)
-                else:
-                    nondestructive_tests = True
-
-            if nondestructive_tests:
-                yield (feature_name, None)
-
-        def param_junit(feature_name, i):
-            return ['--junit-directory="/junit/{}_{}"'.format(feature_name, i)]
-
-        command = self.docker_bin + ['run', '--rm'] + self.param_tty + self.volumes + self.capabilities
-
-        if self.command_line_args.container_args:
-            command += self.command_line_args.container_args
-
-        if not self.command_line_args.enable_network:
-            command += ['--net', 'none']
-
-        command += [self.command_line_args.container, './container-test-wrapper']
-        command += self.param_reserve
-
-        command += ['--', '--no-skipped', '--junit']
-
+        run = self.docker_bin + ['run', '--rm', '-e', 'PYTHONUNBUFFERED=1'] + self.volumes + self.capabilities
+        run += args.container_args or []
+        if not args.enable_network:
+            run += ['--net', 'none']
+        wrapper = ['./container-test-wrapper'] + self.param_reserve + ['--', '--no-skipped', '--junit']
         for tag in self.tags:
-            command += ['--tags', tag]
+            wrapper += ['--tags', tag]
+        if args.dnf_command:
+            wrapper += ['-D', 'dnf_command=' + args.dnf_command]
 
-        if self.command_line_args.dnf_command:
-            command.extend(['-D dnf_command={}'.format(self.command_line_args.dnf_command)])
+        # NOTE: dnf5daemon tests are destructive but are considered so only if
+        # tag dnf5daemon is used, otherwise the tag and the destructive behavior
+        # should be ignored.
+        destructive_tags = DESTRUCTIVE_TAGS | (DNF5DAEMON_TAGS & {tag.lstrip('@') for tag in self.tags})
+        isolated = {(feature, line) for feature, lines in self.dry_run([','.join(sorted(destructive_tags))])
+                    for line in lines}
+        destructive, regular = [], []
+        for feature, lines in self.dry_run():
+            locations = []
+            report = 0
+            for line in lines:
+                if (feature, line) not in isolated:
+                    locations.append(f'{feature}:{line}')
+                elif not args.no_destructive:
+                    # if destructive tests are enabled (default), run each one separately
+                    report += 1
+                    destructive.append(TestUnit(feature, [
+                        '-D', 'destructive=yes', f'--junit-directory=/junit/{feature}_{report}', f'{feature}:{line}',
+                    ]))
+            if locations:
+                regular.append(TestUnit(feature, [f'--junit-directory=/junit/{feature}_0', *locations]))
 
-        if do_destructive:
-            command.extend(['-D destructive=yes'])
-
-        failed = set()
-        for feature, scenarios in self.dry_run():
-            i = 1
-            for feature_name, scenario_name in process_feature(feature, scenarios):
-                if scenario_name is not None:
-                    run_args = ['-n', '^{} *$'.format(re.escape(scenario_name))] + param_junit(feature_name, i)
-                    i += 1
-                else:
-                    run_args = param_junit(feature_name, 0)
-                    # if -t dnf5daemon: skip @destructive and @dnf5daemon
-                    if ("dnf5daemon" in self.tags) and (not do_destructive):
-                        for tag in DESTRUCTIVE_TAGS.union(DNF5DAEMON_TAGS):
-                            run_args.extend(['--tags', '~{}'.format(tag)])
-                    # if not -t dnf5daemon: skip @destructive tags and run @dnf5daemon
-                    if "dnf5daemon" not in self.tags:
-                        for tag in DESTRUCTIVE_TAGS:
-                            run_args.extend(['--tags', '~{}'.format(tag)])
-
-                run_args.append(feature_name)
-
-                if self.command_line_args.verbose:
-                    print("Running command:", ' '.join(command + run_args), '\n')
-
-                returncode = subprocess.call(command + run_args)
-                if returncode > 0:
-                    failed.add(feature[0])
-
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp = Path(tmp_dir)
+            try:
+                failed = asyncio.run(self.run_units(run, wrapper, destructive, regular, jobs, tmp))
+            except KeyboardInterrupt:
+                sys.exit(130)
+            finally:
+                containers = [cid for path in tmp.glob('*.cid') if (cid := path.read_text().strip())]
+                if containers:
+                    subprocess.run(self.docker_bin + ['rm', '-f', *containers], stdout=subprocess.DEVNULL, check=True)
         if failed:
             error('\n'.join(['Failed test(s):'] + sorted(failed)))
 
-    def command_build(self):
+    async def run_units(
+        self, run: list[str], wrapper: list[str], destructive: list[TestUnit],
+        regular: list[TestUnit], jobs: int, tmp: Path,
+    ) -> set[str]:
+        units = enumerate(destructive + regular)
+        current = 0
+        done: set[int] = set()
+        failed: set[str] = set()
+
+        def output(index: int, data: bytes) -> None:
+            if index == current:
+                sys.stdout.buffer.write(data)
+                sys.stdout.buffer.flush()
+            else:
+                with (tmp / str(index)).open('ab') as log:
+                    log.write(data)
+
+        async def invoke(index: int, command: list[str], *, quiet: bool = False, tty: bool = False) -> int:
+            if self.command_line_args.verbose:
+                output(index, ('Running command: ' + ' '.join(command) + '\n').encode())
+            stdout, stderr = (None, None) if tty else (subprocess.PIPE, subprocess.STDOUT)
+            if quiet:
+                stdout, stderr = subprocess.DEVNULL, subprocess.PIPE
+            process = await asyncio.create_subprocess_exec(*command, stdout=stdout, stderr=stderr)
+            stream = process.stderr if quiet else process.stdout
+            if stream:
+                while data := await stream.read(65536):
+                    output(index, data)
+            return await process.wait()
+
+        async def worker() -> None:
+            nonlocal current
+            container = None
+            for index, (feature, options) in units:
+                image = self.command_line_args.container
+                cidfile = tmp / f'{index}.cid'
+                start = run + ['--cidfile', str(cidfile)]
+                if index < len(destructive) or self.param_reserve:
+                    command = start + self.param_tty + [image, *wrapper, *options]
+                    status = await invoke(index, command, tty=bool(self.param_reserve))
+                    cidfile.unlink(missing_ok=True)
+                else:
+                    status = 0
+                    if container is None:
+                        status = await invoke(index, start + ['-d', '--init', image, 'sleep', 'infinity'], quiet=True)
+                        if not status:
+                            container = cidfile.read_text().strip()
+                    if container is not None:
+                        status = await invoke(index, self.docker_bin + ['exec', container, *wrapper, *options])
+                if status:
+                    failed.add(feature)
+                done.add(index)
+                while current in done:
+                    done.remove(current)
+                    current += 1
+                    path = tmp / str(current)
+                    if path.exists():
+                        with path.open('rb') as log:
+                            shutil.copyfileobj(log, sys.stdout.buffer)
+                        sys.stdout.buffer.flush()
+                        path.unlink()
+
+        await asyncio.gather(*(worker() for _ in range(min(jobs, len(destructive) + len(regular)))))
+        return failed
+
+    def command_build(self) -> None:
         '''
         Build container for testing
         '''

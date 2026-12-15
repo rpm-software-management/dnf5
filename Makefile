@@ -146,7 +146,7 @@ $(STAMPS_DIR)/integration-tests: FORCE
 $(STAMPS_DIR)/test-integration-build: $(STAMPS_DIR)/rpms-mock $(STAMPS_DIR)/CI_BASE_IMAGE $(STAMPS_DIR)/integration-tests
 	set -e
 	mkdir -p "$(STAMPS_DIR)"
-	"$(CONTAINER_TEST)" build --base="$(CI_BASE_IMAGE)"
+	"$(CONTAINER_TEST)" build --base="$(CI_BASE_IMAGE)" $(TEST_INTEGRATION_BUILD_ARGS)
 	touch "$(STAMPS_DIR)/test-integration-build"
 
 .PHONY: test-integration-build
