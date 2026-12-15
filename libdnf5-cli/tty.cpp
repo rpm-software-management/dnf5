@@ -24,10 +24,20 @@
 #include <termios.h>
 #include <unistd.h>
 
+#include <atomic>
+#include <chrono>
 #include <cstdlib>
 
 
 namespace libdnf5::cli::tty {
+
+namespace {
+
+std::atomic<int> cached_width{0};
+std::atomic<std::chrono::steady_clock::rep> cached_width_time{0};
+constexpr auto WIDTH_CACHE_LIFETIME = std::chrono::seconds(1);
+
+}  // namespace
 
 
 int get_width() {
@@ -44,13 +54,26 @@ int get_width() {
         }
     }
 
+    const auto now = std::chrono::steady_clock::now().time_since_epoch();
+    const auto cached = cached_width.load(std::memory_order_relaxed);
+    if (cached > 0) {
+        const auto age = now - std::chrono::steady_clock::duration(cached_width_time.load(std::memory_order_relaxed));
+        if (age < WIDTH_CACHE_LIFETIME) {
+            return cached;
+        }
+    }
+
+    int width = 80;
     struct winsize size;
     if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &size) == 0) {
         if (size.ws_col > 0)
-            return size.ws_col;
+            width = size.ws_col;
     }
 
-    return 80;
+    cached_width_time.store(now.count(), std::memory_order_relaxed);
+    cached_width.store(width, std::memory_order_relaxed);
+
+    return width;
 }
 
 
@@ -67,7 +90,8 @@ bool is_interactive() {
         } catch (std::out_of_range & ex) {
         }
     }
-    return isatty(fileno(stdout)) == 1;
+    static const bool interactive = isatty(fileno(stdout)) == 1;
+    return interactive;
 }
 
 std::ostream & set_taskbar_progress(std::ostream & stream, TaskbarProgressState state, int percent) {

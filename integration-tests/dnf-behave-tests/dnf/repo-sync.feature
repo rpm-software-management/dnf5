@@ -219,6 +219,12 @@ Scenario: Mirrorlist with invalid mirrors and one good mirror
     """
 
 
+# The order of progress bars for different repositories is not guaranteed:
+# metadata for all repositories is downloaded in parallel. A repository whose
+# repomd.xml cannot be fetched currently reports its result before any other
+# repository finishes, but only because of how librepo sequences its download
+# phases, not because of any API guarantee. Accept the working repository's
+# bar either before the error (stripped by <REPOSYNC>) or after it.
 Scenario: working and unavailable repos together with skip_if_unavailable enabled
   Given I use repository "dnf-ci-fedora"
     And I use repository "dnf-ci-fedora-updates" with configuration
@@ -235,11 +241,12 @@ Scenario: working and unavailable repos together with skip_if_unavailable enable
     <REPOSYNC>
     >>> Curl error \(37\): (Couldn't|Could not) read a file:// file for file:///non/existent/repo/repodata/repomd.xml \[(Couldn't|Could not) open file /non/existent/repo/repodata/repomd.xml\] - file:///non/existent/repo/repodata/repomd.xml
     >>> Usable URL not found
-     dnf-ci-fedora test repository .*
+    ?dnf-ci-fedora test repository .*
     Repositories loaded.
     """
 
 
+# Progress bar order is not guaranteed, see the previous scenario.
 Scenario: working and unavailable repos together with skip_if_unavailable disabled
   Given I use repository "dnf-ci-fedora"
     And I use repository "dnf-ci-fedora-updates" with configuration
@@ -253,7 +260,7 @@ Scenario: working and unavailable repos together with skip_if_unavailable disabl
     <REPOSYNC>
     >>> Curl error \(37\): (Couldn't|Could not) read a file:// file for file:///non/existent/repo/repodata/repomd.xml \[(Couldn't|Could not) open file /non/existent/repo/repodata/repomd.xml\] - file:///non/existent/repo/repodata/repomd.xml
     >>> Usable URL not found
-     dnf-ci-fedora test repository .*
+    ?dnf-ci-fedora test repository .*
     Failed to download metadata \(baseurl: "/non/existent/repo"\) for repository "dnf-ci-fedora-updates": Usable URL not found
     """
 
