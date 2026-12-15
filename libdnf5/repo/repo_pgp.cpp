@@ -32,7 +32,9 @@
 namespace libdnf5::repo {
 
 bool is_signing_key_not_found_error(const char * msg) {
-    return msg && std::string_view(msg).ends_with("Signing key not found");
+    // Match as a substring: translated RepoDownloadError wrappers can append
+    // text after the librepo message (e.g. Dutch "... Signing key not found mislukt").
+    return msg && std::string_view(msg).find("Signing key not found") != std::string_view::npos;
 }
 
 Key::Key(const LrGpgKey * key, const LrGpgSubkey * subkey, const std::string & url, const std::string & path)
