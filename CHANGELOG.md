@@ -1,3 +1,34 @@
+# 5.4.10.0
+
+- Update translations from weblate
+- dnf5daemon-server: Require authorization for staging offline transactions
+- dnf5daemon-server: Validate releasever session options
+- comps: Escape group IDs used as file names
+- dnf5daemon: Skip unavailable attributes for removed packages
+- dnf5daemon: Reject unsupported attributes for removed packages
+- dnf5daemon: Filter package attributes for removed packages
+- dnf5daemon-server: Log with journald priorities
+- Base: always create parent dirs for system repo lock
+- clean: Do not follow repository cache symlinks
+- repo: skip countme gracefully when persistdir is not usable
+- needs-restarting: Allow selecting the reboot hint's boot time source
+- libdnf5-cli: Make the package list color legend translatable
+- ci: Stabilize Copr diagnostics and ABI test preparation
+- needs-restarting: Report each process started before a dependency update
+- automatic: Report mail delivery failures through the exit code
+- CI tests: Update copr tests for installroot support
+- fix dnf5 copr plugin: Respect installroot for the repo directory
+- ci: Keep Copr RPMs installed when resolving test dependencies
+- dnf5 copr plugin: Validate repository id
+- CI tests for dnf5 copr plugin vendor change support
+- doc: Document the copr plugin's --vendor-change option
+- dnf5 copr plugin: Add --vendor-change= opt and cfg default to 'auto'
+- dnf5 copr plugin: Allow a vendor change for enabled Copr repositories
+- dnf5 copr plugin: Use libdnf5::utils::fs::File to write the repo file
+- dnf5daemon: Use std::atomic for thread-shared variables
+- dnf5daemon: Synchronize access to sessions map
+- comps: Honor --no-packages when removing an environment
+
 # 5.4.9.0
 
 - Update translations from weblate
