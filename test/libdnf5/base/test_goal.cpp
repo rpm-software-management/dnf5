@@ -25,6 +25,8 @@
 #include <libdnf5/base/goal.hpp>
 #include <libdnf5/base/transaction_package.hpp>
 #include <libdnf5/rpm/package_query.hpp>
+#include <libdnf5/utils/fs/file.hpp>
+#include <sys/utsname.h>
 
 
 CPPUNIT_TEST_SUITE_REGISTRATION(BaseGoalTest);
@@ -33,6 +35,76 @@ using namespace libdnf5::transaction;
 
 void BaseGoalTest::setUp() {
     BaseTestCase::setUp();
+}
+
+void BaseGoalTest::test_bootable_kernel_protection() {
+    CPPUNIT_ASSERT(sack->get_bootable_kernels().empty());
+    struct utsname host{};
+    CPPUNIT_ASSERT_EQUAL(0, uname(&host));
+    auto running_repo = temp_dir->get_path() / "running.repo";
+    libdnf5::utils::fs::File(running_repo, "w")
+        .write(fmt::format("=Ver: 3.0\n\n=Pkg: running-kernel 1 1 x86_64\n=Fls: /boot/vmlinuz-{}\n", host.release));
+    add_system_repo_solv(running_repo);
+    add_system_repo_solv("solv-boot-kernels-installed.repo");
+    add_repo_solv("solv-boot-kernels");
+    auto running = get_pkg("running-kernel-1-1.x86_64", true);
+    CPPUNIT_ASSERT(sack->get_bootable_kernels().contains(running));
+    auto fallback = get_pkg("boot-kernel-2-1.x86_64", true);
+    // RPM compares '.' and '_' as equivalent separators, but uname releases are literal.
+    sack->add_bootable_kernel_releases({"1-1_test", "4-1.test"});
+    sack->add_bootable_kernel_releases({"2-1.test", "2-1.test"});
+    sack->add_bootable_kernel_releases({});
+    auto kernels = sack->get_bootable_kernels();
+    CPPUNIT_ASSERT_EQUAL(size_t{3}, kernels.size());
+    CPPUNIT_ASSERT(kernels.contains(running));
+    CPPUNIT_ASSERT(kernels.contains(get_pkg("boot-kernel-3-1.x86_64", true)));
+    CPPUNIT_ASSERT(kernels.contains(fallback));
+
+    libdnf5::Goal remove_running(base);
+    remove_running.add_rpm_remove(running);
+    CPPUNIT_ASSERT_EQUAL(libdnf5::GoalProblem::SOLVER_ERROR, remove_running.resolve().get_problems());
+    libdnf5::Goal remove(base);
+    remove.add_rpm_remove(fallback);
+    remove.set_allow_erasing(true);
+    CPPUNIT_ASSERT_EQUAL(libdnf5::GoalProblem::SOLVER_ERROR, remove.resolve().get_problems());
+    libdnf5::Goal obsolete(base);
+    obsolete.add_rpm_install("kernel-replacement");
+    obsolete.set_allow_erasing(true);
+    CPPUNIT_ASSERT_EQUAL(libdnf5::GoalProblem::SOLVER_ERROR, obsolete.resolve().get_problems());
+
+    base.get_config().get_protect_running_kernel_option().set(false);
+    CPPUNIT_ASSERT_EQUAL(libdnf5::GoalProblem::NO_PROBLEM, remove.resolve().get_problems());
+    CPPUNIT_ASSERT_EQUAL(libdnf5::GoalProblem::NO_PROBLEM, obsolete.resolve().get_problems());
+}
+
+void BaseGoalTest::test_installonly_bootable_kernels() {
+    add_system_repo_solv("solv-boot-kernels-installed.repo");
+    add_repo_solv("solv-boot-kernels");
+    base.get_config().get_installonlypkgs_option().set("boot-kernel,boot-modules");
+    base.get_config().get_installonly_limit_option().set(2);
+
+    libdnf5::Goal goal(base);
+    goal.add_rpm_install("boot-modules-4-1.x86_64");
+    auto check_upgrade = [&](const std::vector<std::string> & removed_versions) {
+        auto transaction = goal.resolve();
+        CPPUNIT_ASSERT_EQUAL(libdnf5::GoalProblem::NO_PROBLEM, transaction.get_problems());
+        std::set<std::string> actions;
+        for (const auto & item : transaction.get_transaction_packages()) {
+            actions.insert(transaction_item_action_to_string(item.get_action()) + " " + item.get_package().get_nevra());
+        }
+        std::set<std::string> expected{"Install boot-kernel-4-1.x86_64", "Install boot-modules-4-1.x86_64"};
+        for (const auto & version : removed_versions) {
+            expected.insert("Remove boot-kernel-" + version + "-1.x86_64");
+            expected.insert("Remove boot-modules-" + version + "-1.x86_64");
+        }
+        CPPUNIT_ASSERT_EQUAL(expected, actions);
+    };
+
+    check_upgrade({"1", "2"});
+    sack->add_bootable_kernel_releases({"1-1.test"});
+    check_upgrade({"2"});
+    sack->add_bootable_kernel_releases({"2-1.test"});
+    check_upgrade({});
 }
 
 void BaseGoalTest::test_install() {

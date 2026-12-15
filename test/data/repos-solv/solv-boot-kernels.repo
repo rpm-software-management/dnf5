@@ -1,0 +1,13 @@
+=Ver: 3.0
+
+=Pkg: boot-kernel 4 1 x86_64
+=Prv: boot-kernel = 4-1
+=Prv: kernel-uname-r = 4-1.test
+
+=Pkg: boot-modules 4 1 x86_64
+=Prv: boot-modules = 4-1
+=Req: boot-kernel = 4-1
+
+=Pkg: kernel-replacement 1 1 x86_64
+=Prv: kernel-replacement = 1-1
+=Obs: boot-kernel = 2-1

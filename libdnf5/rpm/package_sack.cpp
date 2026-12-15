@@ -43,6 +43,7 @@ extern "C" {
 }
 
 #include <algorithm>
+#include <string_view>
 
 
 using LibsolvRepo = Repo;
@@ -590,22 +591,30 @@ void PackageSack::clear_versionlock_excludes() {
     p_impl->clear_versionlock_excludes();
 }
 
-static libdnf5::rpm::PackageQuery running_kernel_check_path(const libdnf5::BaseWeakPtr & base, const std::string & fn) {
+static PackageQuery installed_file_owners(const BaseWeakPtr & base, const std::vector<std::string> & paths) {
+    PackageQuery owners(base, PackageQuery::ExcludeFlags::IGNORE_EXCLUDES);
+    owners.filter_installed();
+    owners.filter_file(paths);
+    return owners;
+}
+
+static PackageQuery running_kernel_check_path(const BaseWeakPtr & base, const std::string & fn) {
     auto & logger = *base->get_logger();
     if (access(fn.c_str(), F_OK)) {
         logger.debug("Cannot find \"{}\" to verify running kernel", fn);
     }
-    libdnf5::rpm::PackageQuery q(base, libdnf5::rpm::PackageQuery::ExcludeFlags::IGNORE_EXCLUDES);
-
-    q.filter_installed();
-    q.filter_file({fn});
-    return q;
+    return installed_file_owners(base, {fn});
 }
 
 rpm::PackageId PackageSack::Impl::get_running_kernel_id() {
     auto & logger = *base->get_logger();
     if (running_kernel.id != 0) {
         return running_kernel;
+    }
+    const auto * installed = get_rpm_pool(base)->installed;
+    if (!installed || installed->nsolvables == 0) {
+        // Don't cache a miss if the system repository is not yet populated.
+        return PackageId{-1};
     }
 
     struct utsname un;
@@ -641,6 +650,50 @@ rpm::PackageId PackageSack::Impl::get_running_kernel_id() {
 
 rpm::Package PackageSack::get_running_kernel() {
     return rpm::Package(p_impl->base, p_impl->get_running_kernel_id());
+}
+
+void PackageSack::add_bootable_kernel_releases(const std::vector<std::string> & releases) {
+    p_impl->bootable_kernel_releases.insert(releases.begin(), releases.end());
+}
+
+PackageSet PackageSack::get_bootable_kernels() const {
+    auto kernels = get_reported_bootable_kernels();
+    auto running = p_impl->get_running_kernel_id();
+    if (running.id > 0) {
+        kernels.add(Package(p_impl->base, running));
+    }
+    return kernels;
+}
+
+PackageSet PackageSack::get_reported_bootable_kernels() const {
+    PackageSet kernels(p_impl->base);
+    const auto & releases = p_impl->bootable_kernel_releases;
+    if (releases.empty()) {
+        return kernels;
+    }
+
+    PackageQuery providers(p_impl->base, PackageQuery::ExcludeFlags::IGNORE_EXCLUDES);
+    providers.filter_installed();
+    providers.filter_provides("kernel-uname-r");
+    auto without_provider = releases;
+    for (const auto & pkg : providers) {
+        // A uname release is a literal string, not an RPM version comparison.
+        for (const auto & dep : pkg.get_provides()) {
+            if (std::string_view(dep.get_name()) == "kernel-uname-r" &&
+                dep.get_operator() == Reldep::ReldepOperator::EQ && releases.contains(dep.get_version())) {
+                kernels.add(pkg);
+                without_provider.erase(dep.get_version());
+            }
+        }
+    }
+    for (const auto & release : without_provider) {
+        auto owners = installed_file_owners(p_impl->base, {"/boot/vmlinuz-" + release});
+        if (owners.empty()) {
+            owners = installed_file_owners(p_impl->base, {"/lib/modules/" + release, "/usr/lib/modules/" + release});
+        }
+        kernels |= owners;
+    }
+    return kernels;
 }
 
 }  // namespace libdnf5::rpm

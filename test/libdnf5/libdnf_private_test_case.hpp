@@ -26,10 +26,13 @@
 #include <libdnf5/rpm/package.hpp>
 #include <libdnf5/transaction/transaction_item_reason.hpp>
 
+#include <filesystem>
 #include <string>
 
 class LibdnfPrivateTestCase : public BaseTestCase {
 public:
+    /// Load a testtags file into the system repo. Relative paths refer to test/data/repos-solv.
+    void add_system_repo_solv(const std::filesystem::path & filename);
     libdnf5::rpm::Package add_system_pkg(
         const std::string & relative_path, libdnf5::transaction::TransactionItemReason reason);
 };

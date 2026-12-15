@@ -148,19 +148,19 @@ void RemoveCommand::run() {
             installed_installonly = filtered_query;
         }
 
-        // Detect the running kernel so we can skip it instead of causing an error.
-        auto running_kernel = base.get_rpm_package_sack()->get_running_kernel();
-        auto running_kernel_id = running_kernel.get_id();
-        std::string running_kernel_epoch;
-        std::string running_kernel_version;
-        std::string running_kernel_release;
-        std::string running_kernel_arch;
-        if (running_kernel_id.id > 0) {
-            running_kernel_epoch = running_kernel.get_epoch();
-            running_kernel_version = running_kernel.get_version();
-            running_kernel_release = running_kernel.get_release();
-            running_kernel_arch = running_kernel.get_arch();
-            running_kernel_nevra = running_kernel_version + "-" + running_kernel_release + "." + running_kernel_arch;
+        auto sack = base.get_rpm_package_sack();
+        auto running_kernel = sack->get_running_kernel();
+        std::pair<std::string, std::string> running_evr_arch;
+        if (running_kernel.get_id().id > 0) {
+            running_evr_arch = {running_kernel.get_evr(), running_kernel.get_arch()};
+            running_kernel_nevra =
+                running_kernel.get_version() + "-" + running_kernel.get_release() + "." + running_kernel.get_arch();
+        }
+        std::set<std::pair<std::string, std::string>> bootable_evr_arch;
+        if (cfg_main.get_protect_running_kernel_option().get_value()) {
+            for (const auto & kernel : sack->get_bootable_kernels()) {
+                bootable_evr_arch.emplace(kernel.get_evr(), kernel.get_arch());
+            }
         }
 
         std::map<std::string, std::vector<libdnf5::rpm::Package>> packages_by_name;
@@ -179,11 +179,13 @@ void RemoveCommand::run() {
 
                 // Keep the first installonly_limit packages (newest), remove the rest (oldest)
                 for (size_t i = static_cast<size_t>(installonly_limit); i < packages.size(); ++i) {
-                    if (!running_kernel_version.empty() && packages[i].get_epoch() == running_kernel_epoch &&
-                        packages[i].get_version() == running_kernel_version &&
-                        packages[i].get_release() == running_kernel_release &&
-                        packages[i].get_arch() == running_kernel_arch) {
+                    const auto evr_arch = std::make_pair(packages[i].get_evr(), packages[i].get_arch());
+                    if (evr_arch == running_evr_arch) {
                         running_kernel_skipped = true;
+                        continue;
+                    }
+                    if (bootable_evr_arch.contains(evr_arch)) {
+                        skipped_bootable_kernels.insert(evr_arch.first + "." + evr_arch.second);
                         continue;
                     }
                     goal->add_rpm_remove(packages[i]);
@@ -263,12 +265,15 @@ void RemoveCommand::run() {
 void RemoveCommand::goal_resolved() {
     Command::goal_resolved();
 
+    auto & ctx = get_context();
     if (running_kernel_skipped) {
-        auto & ctx = get_context();
         ctx.print_info(libdnf5::utils::sformat(
             _("Warning: The currently running kernel '{}' is not the latest installed version and was not removed. "
               "Please reboot into the latest kernel and run this command again to complete the cleanup."),
             running_kernel_nevra));
+    }
+    for (const auto & kernel : skipped_bootable_kernels) {
+        ctx.print_info(libdnf5::utils::sformat(_("Keeping kernel '{}'."), kernel));
     }
 }
 

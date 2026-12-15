@@ -33,6 +33,7 @@ extern "C" {
 }
 
 #include <optional>
+#include <set>
 #include <vector>
 
 
@@ -164,6 +165,7 @@ private:
     libdnf5::solv::SolvMap cached_solvables{0};
     int cached_solvables_size{0};
     PackageId running_kernel;
+    std::set<std::string> bootable_kernel_releases;
 
     friend PackageSack;
     friend Package;

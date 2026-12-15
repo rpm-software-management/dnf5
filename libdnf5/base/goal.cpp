@@ -3561,6 +3561,8 @@ base::Transaction Goal::resolve() {
 
     if (cfg_main.get_protect_running_kernel_option().get_value()) {
         p_impl->rpm_goal.set_protected_running_kernel(sack->p_impl->get_running_kernel_id());
+        auto bootable_kernels = sack->get_reported_bootable_kernels();
+        p_impl->rpm_goal.add_bootable_kernels(*bootable_kernels.p_impl);
     }
 
     // Set user-installed packages (installed packages with reason USER or GROUP)
