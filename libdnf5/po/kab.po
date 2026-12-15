@@ -8,9 +8,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-03 09:44+0000\n"
-"Last-Translator: Massii Aqvayli <massiin@proton.me>\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-08 13:41+0000\n"
+"Last-Translator: ButterflyOfFire "
+"<butterflyoffire@users.noreply.translate.fedoraproject.org>\n"
 "Language-Team: Kabyle <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5/kab/>\n"
 "Language: kab\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: advisory/advisory.cpp:81
 #, c++-format
@@ -1213,7 +1214,7 @@ msgstr ""
 msgid "Failed to load RPM \"{}\": {}"
 msgstr ""
 
-#: repo/repo_cache.cpp:255
+#: repo/repo_cache.cpp:265
 msgid "Unable to determine id of the repository in the cache."
 msgstr ""
 
@@ -1874,11 +1875,11 @@ msgstr ""
 
 #: transaction/transaction.cpp:89
 msgid "Ok"
-msgstr ""
+msgstr "Ih"
 
 #: transaction/transaction.cpp:91
 msgid "Error"
-msgstr ""
+msgstr "Tuccḍa"
 
 #: transaction/transaction.cpp:110
 #, c++-format
@@ -1917,7 +1918,7 @@ msgstr ""
 
 #: transaction/transaction_item_reason.cpp:60
 msgid "User"
-msgstr ""
+msgstr "Aseqdac"
 
 #: transaction/transaction_item_reason.cpp:62
 msgid "Clean"

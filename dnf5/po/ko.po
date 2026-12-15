@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-25 14:18+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-12 11:09+0000\n"
 "Last-Translator: 김인수 <simmon@nplob.com>\n"
 "Language-Team: Korean <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5/ko/>\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
 #: main.cpp:1617
@@ -929,7 +929,7 @@ msgstr ""
 #: commands/offline/offline.cpp:293
 #, c++-format
 msgid "Couldn't connect to D-Bus: {}"
-msgstr "D-Bus에 연결할 수 없습니다: {}"
+msgstr "D-Bus로 연결 할 수 없습니다: {}"
 
 #: commands/offline/offline.cpp:333
 #, c++-format

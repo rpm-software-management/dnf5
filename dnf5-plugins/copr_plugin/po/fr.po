@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
 "PO-Revision-Date: 2026-11-01 18:18+0000\n"
 "Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-"
 "memory@weblate.org>\n"
@@ -50,6 +50,13 @@ msgstr ""
 #, c++-format
 msgid "Invalid PROJECT_SPEC format '{}'"
 msgstr "Format PROJECT_SPEC '{}' invalide"
+
+#: copr_config.cpp:134
+#, c++-format
+msgid ""
+"vendor_change config: Invalid value \"{}\" (expected \"auto\", \"to-repo\", "
+"\"from-repo\", or a boolean value)"
+msgstr ""
 
 #: copr_constants.hpp:27
 msgid ""
@@ -129,7 +136,96 @@ msgstr ""
 "désactiver le dépôt Copr spécifié (s'il existe), garder les fichiers {}/"
 "*.repo et définir enabled=0"
 
-#: copr_enable.cpp:38
+#: copr_enable.cpp:70
+#, c++-format
+msgid "Failed to save vendor policy file '{}': {}"
+msgstr ""
+
+#: copr_enable.cpp:73
+#, c++-format
+msgid "Saved vendor policy file: {}\n"
+msgstr ""
+
+#: copr_enable.cpp:83
+msgid ""
+"allow packages from these repositories to replace an already installed "
+"package from a different vendor"
+msgstr ""
+
+#: copr_enable.cpp:87
+msgid ""
+"allow a package installed from these repositories to be replaced by a "
+"package from a different vendor"
+msgstr ""
+
+#: copr_enable.cpp:90
+msgid "allow a vendor change in both directions"
+msgstr ""
+
+#: copr_enable.cpp:92
+msgid "do not allow a vendor change in either direction"
+msgstr ""
+
+#: copr_enable.cpp:143
+#, c++-format
+msgid ""
+"Using --vendor-change for the repositories enabled by this command: {}\n"
+msgstr ""
+
+#: copr_enable.cpp:148
+#, c++-format
+msgid ""
+"Using the vendor change setting from the Copr configuration (or its default) "
+"for the\n"
+"repositories enabled by this command: {}\n"
+msgstr ""
+
+#: copr_enable.cpp:154
+msgid ""
+"Packages from the repositories enabled by this command can be allowed to\n"
+"replace, or be replaced by, packages from a different vendor during package\n"
+"replacement (upgrade/downgrade/reinstall) operations:\n"
+msgstr ""
+
+#: copr_enable.cpp:157
+msgid "  1. Do not allow a vendor change in either direction\n"
+msgstr ""
+
+#: copr_enable.cpp:159
+msgid ""
+"  2. Allow packages from the repositories enabled by this command to\n"
+"     replace an already installed package from a different vendor\n"
+msgstr ""
+
+#: copr_enable.cpp:162
+msgid ""
+"  3. Allow a package installed from the repositories enabled by this\n"
+"     command to be replaced by a package from a different vendor\n"
+msgstr ""
+
+#: copr_enable.cpp:164
+msgid ""
+"  4. Allow both of the above (vendor change allowed in both directions)\n"
+msgstr ""
+
+#: copr_enable.cpp:176
+#, c++-format
+msgid "Enter your choice [1-4, default {}]: "
+msgstr ""
+
+#: copr_enable.cpp:193
+msgid "Invalid choice, please enter a number between 1 and 4.\n"
+msgstr ""
+
+#: copr_enable.cpp:202
+msgid ""
+"Warning: allow_vendor_change is currently set to true, allowing all vendor "
+"changes.\n"
+"The vendor change policy is saved, but will only be enforced once this "
+"option is changed to false.\n"
+msgstr ""
+
+#: copr_enable.cpp:230
 #, c++-format
 msgid ""
 "download the repository info from a Copr server and install it as a {}/"
@@ -138,7 +234,7 @@ msgstr ""
 "télécharger les infos sur le dépôt d'un serveur Copr et l'installer sous la "
 "forme d'un fichier {}/*.repo"
 
-#: copr_enable.cpp:46
+#: copr_enable.cpp:238
 msgid ""
 "Chroot specified in the NAME-RELEASE-ARCH format, e.g. 'fedora-rawhide-"
 "ppc64le'.  When not specified, the 'dnf copr' command attempts to detect it."
@@ -146,6 +242,24 @@ msgstr ""
 "Chroot spécifié au format NOM-RELEASE-ARCH, ex. 'fedora-rawhide-ppc64le'. "
 "Lorsque l'option n'est pas spécifiée, la commande 'dnf copr' effectue une "
 "détection automatique."
+
+#: copr_enable.cpp:255
+msgid ""
+"Allow a vendor change for packages of the repositories enabled by this "
+"command, without asking interactively. \"to-repo\" allows packages from "
+"these repositories to replace an already installed package from a different "
+"vendor; \"from-repo\" allows a package installed from these repositories to "
+"be replaced by a package from a different vendor; \"true\" allows both; "
+"\"false\" allows neither; \"auto\" (the default) follows the global "
+"allow_vendor_change setting."
+msgstr ""
+
+#: copr_enable.cpp:270
+#, c++-format
+msgid ""
+"--vendor-change: Invalid value \"{}\" (expected \"auto\", \"to-repo\", "
+"\"from-repo\", or a boolean value)"
+msgstr ""
 
 #: copr_list.cpp:53
 msgid "list Copr repositories"
@@ -167,60 +281,65 @@ msgid ""
 msgstr ""
 "retirer le dépôt Copr spécifié du système (supprime les fichiers {}/*.repo)"
 
-#: copr_repo.cpp:91
+#: copr_repo.cpp:98
 #, c++-format
 msgid "Directory '{}' not found in '{}' Copr project."
 msgstr "Répertoire '{}' introuvable dans le projet Copr '{}'."
 
-#: copr_repo.cpp:97
+#: copr_repo.cpp:104
 msgid "You can use one of these available directories:"
 msgstr "Vous pouvez utiliser l'un de ces répertoires :"
 
-#: copr_repo.cpp:113
+#: copr_repo.cpp:120
 msgid "Chroot not found in the given Copr project"
 msgstr "Chroot introuvable dans le projet Copr spécifié"
 
-#: copr_repo.cpp:115
+#: copr_repo.cpp:122
 msgid "Unable to detect chroot, specify it explicitly."
 msgstr "Impossible de détecter le chroot, spécifiez-le explicitement."
 
-#: copr_repo.cpp:121
+#: copr_repo.cpp:128
 msgid "We tried to find these repos without a success:"
 msgstr "Nous avons essayé de trouver ces dépôts, en vain :"
 
-#: copr_repo.cpp:126
+#: copr_repo.cpp:133
 msgid "You can choose one of the available chroots explicitly:"
 msgstr "Vous pouvez choisir explicitement l'un des chroot disponibles :"
 
-#: copr_repo.cpp:200
+#: copr_repo.cpp:212
 msgid "Can't parse Copr repo spec: "
 msgstr "Impossible d'analyser les spécifications du dépôt Copr : "
 
-#: copr_repo.cpp:344
+#: copr_repo.cpp:372
 #, c++-format
 msgid "Can't remove the {} repo file"
 msgstr "Impossible de supprimer le fichier de dépôt {}"
 
-#: copr_repo.cpp:347
+#: copr_repo.cpp:375
 #, c++-format
 msgid "Repo file {} successfully removed"
 msgstr "Fichier de dépôt {} supprimé avec succès"
 
-#: copr_repo.cpp:393
+#: copr_repo.cpp:421
 #, c++-format
 msgid "Can't find item {} in {}"
 msgstr "Impossible de trouver l'élément {} dans {}"
 
-#: copr_repo.cpp:449
+#: copr_repo.cpp:478
 #, c++-format
 msgid "Removing old config file '{}'"
 msgstr "Suppression de l'ancien fichier de configuration '{}'"
 
-#: copr_repo.cpp:452
+#: copr_repo.cpp:481
 msgid "Can't remove"
 msgstr "Suppression impossible"
 
-#: copr_repo.cpp:526
+#: copr_repo.cpp:518
+#, c++-format
+msgid "copr: Invalid repository id \"{}\": unexpected character '{}'"
+msgstr ""
+
+#: copr_repo.cpp:561
 #, c++-format
 msgid ""
 "Copr repofile '{}' has an old format, fix by re-enabling it $ {} copr enable "
@@ -229,22 +348,43 @@ msgstr ""
 "Le repofile Copr '{}' est dans un ancien format, corrigez-le en le "
 "réactivant : $ {} copr enable {}"
 
-#: copr_repo.cpp:560
+#: copr_repo.cpp:595
 #, c++-format
 msgid "Repo id '{}' in '{}' is suspicious"
 msgstr "L'ID de dépôt '{}' dans '{}' est suspect"
 
-#: copr_repo.cpp:567
+#: copr_repo.cpp:602
 #, c++-format
 msgid "Repo id '{}' doesn't belong to '{}' repofile"
 msgstr "L'ID de dépôt '{}' ne devrait pas être dans le repofile '{}'"
 
-#: copr_repo.cpp:618
+#: copr_repo.cpp:650
+#, c++-format
+msgid "Failed to update vendor policy file '{}': {}"
+msgstr ""
+
+#: copr_repo.cpp:653
+#, c++-format
+msgid "Vendor policy file updated: {}"
+msgstr ""
+
+#: copr_repo.cpp:672
+#, c++-format
+msgid "Failed to remove vendor policy file '{}': {}"
+msgstr ""
+
+#: copr_repo.cpp:675
+#, fuzzy, c++-format
+#| msgid "Removing old config file '{}'"
+msgid "Removed vendor policy file: {}"
+msgstr "Suppression de l'ancien fichier de configuration '{}'"
+
+#: copr_repo.cpp:699
 #, c++-format
 msgid "Copr repository '{}' in '{}' disabled."
 msgstr "Dépôt Copr '{}' dans '{}' désactivé."
 
-#: copr_repo.cpp:632 copr_repo.cpp:657
+#: copr_repo.cpp:719 copr_repo.cpp:751
 #, c++-format
 msgid "Repository '{}' not found on this system"
 msgstr "Dépôt '{}' introuvable sur ce système"

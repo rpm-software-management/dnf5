@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-09-02 07:20+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-09 09:31+0000\n"
 "Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>\n"
 "Language-Team: Romanian <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-needs-restarting/ro/>\n"
@@ -17,16 +17,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
-#: needs_restarting.cpp:385
+#: needs_restarting.cpp:112
+msgid "Select the boot time source for the reboot hint"
+msgstr "Selectează sursa de timp de pornire pentru indicația de repornire"
+
+#: needs_restarting.cpp:251
+#, c++-format
+msgid "Cannot determine boot time from source \"{}\"."
+msgstr "Nu se poate determina timpul de pornire din sursa „{}”."
+
+#: needs_restarting.cpp:405
 #, c++-format
 msgid "Couldn't connect to D-Bus: {}"
 msgstr "Nu s-a putut realiza conectarea la D-Bus: {}"
 
-#: needs_restarting.cpp:496
+#: needs_restarting.cpp:516
 msgid ""
 "Warning: The following services should not be restarted but require a reboot:"
 msgstr ""
 "Atenție: Următoarele servicii nu trebuie să fie repornite, ci necesită o "
 "repornire a sistemului:"
+
+#: needs_restarting.cpp:562
+msgid "Cannot determine the kernel boot time or clock tick rate."
+msgstr ""
+"Nu se poate determina timpul de pornire al nucleului sau frecvența tic-"
+"tacului ceasului."

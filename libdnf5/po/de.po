@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
 "PO-Revision-Date: 2026-11-30 12:19+0000\n"
 "Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-"
 "memory@weblate.org>\n"
@@ -1320,7 +1320,7 @@ msgstr "Laden der XML-Comps „{}“ fehlgeschlagen: {}"
 msgid "Failed to load RPM \"{}\": {}"
 msgstr "Laden von RPM „{}“ fehlgeschlagen: {}"
 
-#: repo/repo_cache.cpp:255
+#: repo/repo_cache.cpp:265
 msgid "Unable to determine id of the repository in the cache."
 msgstr "Bestimmung der ID der Paketquelle im Cache nicht möglich."
 

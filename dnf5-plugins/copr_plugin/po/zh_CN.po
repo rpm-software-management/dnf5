@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
 "PO-Revision-Date: 2026-11-03 09:49+0000\n"
 "Last-Translator: Jean-Baptiste Holcroft <jean-baptiste@holcroft.fr>\n"
 "Language-Team: Chinese (Simplified) <https://translate.fedoraproject.org/"
@@ -48,6 +48,13 @@ msgstr ""
 #, c++-format
 msgid "Invalid PROJECT_SPEC format '{}'"
 msgstr "无效的 PROJECT_SPEC 格式 '{}'"
+
+#: copr_config.cpp:134
+#, c++-format
+msgid ""
+"vendor_change config: Invalid value \"{}\" (expected \"auto\", \"to-repo\", "
+"\"from-repo\", or a boolean value)"
+msgstr ""
 
 #: copr_constants.hpp:27
 msgid ""
@@ -133,20 +140,127 @@ msgid ""
 msgstr ""
 "禁用指定的 Copr 版本库（如果存在），保留 {}/*.repo 文件 - 仅标记 enabled=0"
 
-#: copr_enable.cpp:38
+#: copr_enable.cpp:70
+#, c++-format
+msgid "Failed to save vendor policy file '{}': {}"
+msgstr ""
+
+#: copr_enable.cpp:73
+#, c++-format
+msgid "Saved vendor policy file: {}\n"
+msgstr ""
+
+#: copr_enable.cpp:83
+msgid ""
+"allow packages from these repositories to replace an already installed "
+"package from a different vendor"
+msgstr ""
+
+#: copr_enable.cpp:87
+msgid ""
+"allow a package installed from these repositories to be replaced by a "
+"package from a different vendor"
+msgstr ""
+
+#: copr_enable.cpp:90
+msgid "allow a vendor change in both directions"
+msgstr ""
+
+#: copr_enable.cpp:92
+msgid "do not allow a vendor change in either direction"
+msgstr ""
+
+#: copr_enable.cpp:143
+#, c++-format
+msgid ""
+"Using --vendor-change for the repositories enabled by this command: {}\n"
+msgstr ""
+
+#: copr_enable.cpp:148
+#, c++-format
+msgid ""
+"Using the vendor change setting from the Copr configuration (or its default) "
+"for the\n"
+"repositories enabled by this command: {}\n"
+msgstr ""
+
+#: copr_enable.cpp:154
+msgid ""
+"Packages from the repositories enabled by this command can be allowed to\n"
+"replace, or be replaced by, packages from a different vendor during package\n"
+"replacement (upgrade/downgrade/reinstall) operations:\n"
+msgstr ""
+
+#: copr_enable.cpp:157
+msgid "  1. Do not allow a vendor change in either direction\n"
+msgstr ""
+
+#: copr_enable.cpp:159
+msgid ""
+"  2. Allow packages from the repositories enabled by this command to\n"
+"     replace an already installed package from a different vendor\n"
+msgstr ""
+
+#: copr_enable.cpp:162
+msgid ""
+"  3. Allow a package installed from the repositories enabled by this\n"
+"     command to be replaced by a package from a different vendor\n"
+msgstr ""
+
+#: copr_enable.cpp:164
+msgid ""
+"  4. Allow both of the above (vendor change allowed in both directions)\n"
+msgstr ""
+
+#: copr_enable.cpp:176
+#, c++-format
+msgid "Enter your choice [1-4, default {}]: "
+msgstr ""
+
+#: copr_enable.cpp:193
+msgid "Invalid choice, please enter a number between 1 and 4.\n"
+msgstr ""
+
+#: copr_enable.cpp:202
+msgid ""
+"Warning: allow_vendor_change is currently set to true, allowing all vendor "
+"changes.\n"
+"The vendor change policy is saved, but will only be enforced once this "
+"option is changed to false.\n"
+msgstr ""
+
+#: copr_enable.cpp:230
 #, c++-format
 msgid ""
 "download the repository info from a Copr server and install it as a {}/"
 "*.repo file"
 msgstr "从 Copr 服务器下载版本库信息，并将其安装为 {}/*.repo 文件"
 
-#: copr_enable.cpp:46
+#: copr_enable.cpp:238
 msgid ""
 "Chroot specified in the NAME-RELEASE-ARCH format, e.g. 'fedora-rawhide-"
 "ppc64le'.  When not specified, the 'dnf copr' command attempts to detect it."
 msgstr ""
 "以 NAME-RELEASE-ARCH 格式指定的 Chroot，例如 \"fedora-rawhide-ppc64le\"。  未"
 "指定时，\"dnf copr \"命令会尝试检测。"
+
+#: copr_enable.cpp:255
+msgid ""
+"Allow a vendor change for packages of the repositories enabled by this "
+"command, without asking interactively. \"to-repo\" allows packages from "
+"these repositories to replace an already installed package from a different "
+"vendor; \"from-repo\" allows a package installed from these repositories to "
+"be replaced by a package from a different vendor; \"true\" allows both; "
+"\"false\" allows neither; \"auto\" (the default) follows the global "
+"allow_vendor_change setting."
+msgstr ""
+
+#: copr_enable.cpp:270
+#, c++-format
+msgid ""
+"--vendor-change: Invalid value \"{}\" (expected \"auto\", \"to-repo\", "
+"\"from-repo\", or a boolean value)"
+msgstr ""
 
 #: copr_list.cpp:53
 msgid "list Copr repositories"
@@ -164,82 +278,108 @@ msgid ""
 "remove specified Copr repository from the system (removes the {}/*.repo file)"
 msgstr "从系统中移除指定的 Copr 版本库（移除 {}/*.repo 文件）"
 
-#: copr_repo.cpp:91
+#: copr_repo.cpp:98
 #, c++-format
 msgid "Directory '{}' not found in '{}' Copr project."
 msgstr "目录 '{}' 不在 '{}' Copr 项目中。"
 
-#: copr_repo.cpp:97
+#: copr_repo.cpp:104
 msgid "You can use one of these available directories:"
 msgstr "您可以使用其中一个可用的目录："
 
-#: copr_repo.cpp:113
+#: copr_repo.cpp:120
 msgid "Chroot not found in the given Copr project"
 msgstr "在给定的 Copr 项目中未发现 Chroot"
 
-#: copr_repo.cpp:115
+#: copr_repo.cpp:122
 msgid "Unable to detect chroot, specify it explicitly."
 msgstr "无法检测到 chroot，请明确指定。"
 
-#: copr_repo.cpp:121
+#: copr_repo.cpp:128
 msgid "We tried to find these repos without a success:"
 msgstr "我们试图找到这些 repos，但没有成功："
 
-#: copr_repo.cpp:126
+#: copr_repo.cpp:133
 msgid "You can choose one of the available chroots explicitly:"
 msgstr "您可以从可用的 chroots 中明确选择一个："
 
-#: copr_repo.cpp:200
+#: copr_repo.cpp:212
 msgid "Can't parse Copr repo spec: "
 msgstr "无法解析 Copr 仓库配置： "
 
-#: copr_repo.cpp:344
+#: copr_repo.cpp:372
 #, c++-format
 msgid "Can't remove the {} repo file"
 msgstr "无法删除 {} repo 文件"
 
-#: copr_repo.cpp:347
+#: copr_repo.cpp:375
 #, c++-format
 msgid "Repo file {} successfully removed"
 msgstr "成功删除仓库文件 {}"
 
-#: copr_repo.cpp:393
+#: copr_repo.cpp:421
 #, c++-format
 msgid "Can't find item {} in {}"
 msgstr "项目 {} 在 {} 中找不到"
 
-#: copr_repo.cpp:449
+#: copr_repo.cpp:478
 #, c++-format
 msgid "Removing old config file '{}'"
 msgstr "删除旧的配置文件 '{}'"
 
-#: copr_repo.cpp:452
+#: copr_repo.cpp:481
 msgid "Can't remove"
 msgstr "无法移除"
 
-#: copr_repo.cpp:526
+#: copr_repo.cpp:518
+#, c++-format
+msgid "copr: Invalid repository id \"{}\": unexpected character '{}'"
+msgstr ""
+
+#: copr_repo.cpp:561
 #, c++-format
 msgid ""
 "Copr repofile '{}' has an old format, fix by re-enabling it $ {} copr enable "
 "{}"
 msgstr "Copr repofile '{}' 的格式已过时，重新启用即可修复 $ {} copr enable {}"
 
-#: copr_repo.cpp:560
+#: copr_repo.cpp:595
 #, c++-format
 msgid "Repo id '{}' in '{}' is suspicious"
 msgstr "仓库 ID '{}' （'{}'中）有些可疑"
 
-#: copr_repo.cpp:567
+#: copr_repo.cpp:602
 #, c++-format
 msgid "Repo id '{}' doesn't belong to '{}' repofile"
 msgstr "仓库 ID '{}' 不属于 '{}' 仓库配置文件"
 
-#: copr_repo.cpp:618
+#: copr_repo.cpp:650
+#, c++-format
+msgid "Failed to update vendor policy file '{}': {}"
+msgstr ""
+
+#: copr_repo.cpp:653
+#, c++-format
+msgid "Vendor policy file updated: {}"
+msgstr ""
+
+#: copr_repo.cpp:672
+#, c++-format
+msgid "Failed to remove vendor policy file '{}': {}"
+msgstr ""
+
+#: copr_repo.cpp:675
+#, fuzzy, c++-format
+#| msgid "Removing old config file '{}'"
+msgid "Removed vendor policy file: {}"
+msgstr "删除旧的配置文件 '{}'"
+
+#: copr_repo.cpp:699
 #, c++-format
 msgid "Copr repository '{}' in '{}' disabled."
 msgstr "Copr 存储库 '{}' （位于 '{}' ） 已禁用。"
 
-#: copr_repo.cpp:632 copr_repo.cpp:657
+#: copr_repo.cpp:719 copr_repo.cpp:751
 #, c++-format
 msgid "Repository '{}' not found on this system"
 msgstr "本系统未找到存储库 '{}'"

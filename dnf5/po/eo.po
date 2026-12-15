@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-23 02:45+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-05 08:08+0000\n"
 "Last-Translator: Keith Bowes <zooplah@gmail.com>\n"
 "Language-Team: Esperanto <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5/eo/>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
 #: main.cpp:1617
@@ -433,29 +433,28 @@ msgstr "Kontrolo malkovris {} problemo(j)n en {} pako(j)"
 
 #: commands/clean/clean.cpp:52
 msgid "Delete all cached data from the repositories cache"
-msgstr ""
+msgstr "Forigi ĉiujn datumojn el la kaŝmemoro de la deponeja kaŝmemoro"
 
 #: commands/clean/clean.cpp:53
-#, fuzzy
-#| msgid "List packages recently added into the repositories."
 msgid "Delete packages from the repositories cache"
-msgstr "Listoj de pakoj ĵuse aldonitaj al la deponejoj."
+msgstr "Forigi pakojn de la deponeja kaŝmemoro"
 
 #: commands/clean/clean.cpp:55
 msgid "Delete the metadata and dbcache from the repositories cache"
 msgstr ""
+"Forigi la datumdatumojn kaj datumbazan kaŝmemoron de la deponeja kaŝmemoro"
 
 #: commands/clean/clean.cpp:57
 msgid "Delete dbcache from the repositories cache"
-msgstr ""
+msgstr "Forigi la datumbazan kaŝmemoron de la deponeja kaŝmemoro"
 
 #: commands/clean/clean.cpp:58
 msgid "Mark the repositories cache as expired"
-msgstr ""
+msgstr "Marki la deponejan kaŝmemoron kiel eksvalidiĝintan"
 
 #: commands/clean/clean.cpp:76
 msgid "Remove or expire cached data"
-msgstr ""
+msgstr "Forigi aŭ eksvalidigi datumojn de la kaŝmemoro"
 
 #: commands/clean/clean.cpp:91
 #, c++-format
@@ -471,7 +470,7 @@ msgstr "Nekonata kaŝmemora tipo \"{0}\". Konataj tipoj: {1}"
 #: commands/clean/clean.cpp:123
 #, c++-format
 msgid "{:15} ({})"
-msgstr ""
+msgstr "{:15} ({})"
 
 #: commands/clean/clean.cpp:167
 #, c++-format
@@ -493,16 +492,16 @@ msgstr "Ne eblas iteracii kaŝmemoran dosierujon \"{}\": {}"
 #, c++-format
 msgid "{} file"
 msgid_plural "{} files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} dosieron"
+msgstr[1] "{} dosierojn"
 
 #. Note for translators: The argument is a counter.
 #: commands/clean/clean.cpp:193
 #, c++-format
 msgid "{} directory"
 msgid_plural "{} directories"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} dosierujon"
+msgstr[1] "{} dosierujojn"
 
 #. Note for translators: The first two arguments are "{} files" and
 #. "{} directories" translated above. The third and forth arguments are
@@ -512,8 +511,8 @@ msgstr[1] ""
 #, c++-format
 msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
 msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Forigis {}, {} (ĉiome {:.0f} {:s}). {} eraro okazis."
+msgstr[1] "Forigis {}, {} (ĉiome {:.0f} {:s}). {} eraroj okazis."
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -2061,8 +2060,7 @@ msgstr ""
 msgid ""
 "Total size of inbound packages is {:.0f} {:s}. Need to download {:.0f} {:s}."
 msgstr ""
-"Totala grando de ricevantaj pakoj estas {:.0f} {:s}. Devas elŝuti {:.0f} "
-"{:s}."
+"Ĉioma grando de ricevontaj pakoj estas {:.0f} {:s}. Devas elŝuti {:.0f} {:s}."
 
 #: main.cpp:1074
 #, c++-format

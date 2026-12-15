@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-21 13:19+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-10 09:02+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-needs-restarting/lv/>\n"
@@ -17,16 +17,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
-#: needs_restarting.cpp:385
+#: needs_restarting.cpp:112
+msgid "Select the boot time source for the reboot hint"
+msgstr ""
+"Izvēlēties avotu, no kura ņemt sāknēšanas laiku ieteikumam par pārstartēšanu"
+
+#: needs_restarting.cpp:251
+#, c++-format
+msgid "Cannot determine boot time from source \"{}\"."
+msgstr "Nevar noteikt sāknēšanas laiku no avota „{}”."
+
+#: needs_restarting.cpp:405
 #, c++-format
 msgid "Couldn't connect to D-Bus: {}"
 msgstr "Neizdevās savienoties ar D-Bus: {}"
 
-#: needs_restarting.cpp:496
+#: needs_restarting.cpp:516
 msgid ""
 "Warning: The following services should not be restarted but require a reboot:"
 msgstr ""
 "Brīdinājums: šos pakalpojumus nevajadzētu pārstartēt, bet tiem nepieciešama "
 "sistēmas pārstartēšana:"
+
+#: needs_restarting.cpp:562
+msgid "Cannot determine the kernel boot time or clock tick rate."
+msgstr "Nevar noteikt kodola sāknēšanas laiku vai pulksteņa tikšķu frekvenci."

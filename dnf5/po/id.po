@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-03 09:51+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-14 21:20+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5/id/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
 #: main.cpp:1617
@@ -454,29 +454,27 @@ msgstr "Ditemukan masalah {} dalam paket {}"
 
 #: commands/clean/clean.cpp:52
 msgid "Delete all cached data from the repositories cache"
-msgstr ""
+msgstr "Hapus semua data cache dari cache repositori"
 
 #: commands/clean/clean.cpp:53
-#, fuzzy
-#| msgid "List packages recently added into the repositories."
 msgid "Delete packages from the repositories cache"
-msgstr "Daftar paket yang baru saja ditambahkan ke repositori."
+msgstr "Hapus paket dari cache repositori"
 
 #: commands/clean/clean.cpp:55
 msgid "Delete the metadata and dbcache from the repositories cache"
-msgstr ""
+msgstr "Hapus metadata dan dbcache dari cache repositori"
 
 #: commands/clean/clean.cpp:57
 msgid "Delete dbcache from the repositories cache"
-msgstr ""
+msgstr "Hapus dbcache dari cache repositori"
 
 #: commands/clean/clean.cpp:58
 msgid "Mark the repositories cache as expired"
-msgstr ""
+msgstr "Tandai cache repositori sebagai kedaluwarsa"
 
 #: commands/clean/clean.cpp:76
 msgid "Remove or expire cached data"
-msgstr ""
+msgstr "Hapus atau kedaluwarsakan data cache"
 
 #: commands/clean/clean.cpp:91
 #, c++-format
@@ -492,7 +490,7 @@ msgstr "Jenis cache yang tidak dikenal \"{0}\". Jenis yang didukung: {1}"
 #: commands/clean/clean.cpp:123
 #, c++-format
 msgid "{:15} ({})"
-msgstr ""
+msgstr "{:15} ({})"
 
 #: commands/clean/clean.cpp:167
 #, c++-format
@@ -514,14 +512,14 @@ msgstr "Tidak dapat mengiterasi direktori cache \"{}\": {}"
 #, c++-format
 msgid "{} file"
 msgid_plural "{} files"
-msgstr[0] ""
+msgstr[0] "{} file"
 
 #. Note for translators: The argument is a counter.
 #: commands/clean/clean.cpp:193
 #, c++-format
 msgid "{} directory"
 msgid_plural "{} directories"
-msgstr[0] ""
+msgstr[0] "{} direktori"
 
 #. Note for translators: The first two arguments are "{} files" and
 #. "{} directories" translated above. The third and forth arguments are
@@ -531,7 +529,7 @@ msgstr[0] ""
 #, c++-format
 msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
 msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
-msgstr[0] ""
+msgstr[0] "Menghapus {}, {} (total {:.0f} {:s}). Terjadi {} kesalahan."
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -617,10 +615,8 @@ msgstr ""
 "Arsitektur yang tidak didukung \"{0}\". Silakan pilih salah satu dari {1}"
 
 #: commands/download/download.cpp:214
-#, fuzzy
-#| msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgid "Option \"--together\" should be used with \"--resolve\""
-msgstr "Opsi \"--alldeps\" harus digunakan bersama dengan \"--resolve\""
+msgstr "Opsi \"--together\" harus digunakan bersama \"--resolve\""
 
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
 #: commands/download/download.cpp:221
@@ -950,7 +946,7 @@ msgid ""
 "and repositories of the host system, pass --use-host-config."
 msgstr ""
 "Tidak ada repositori yang dimuat dari installroot. Untuk menggunakan "
-"konfigurasi dan repositori sistem host, gunakan opsi --use-host-config."
+"konfigurasi dan repositori sistem host, gunakan --use-host-config."
 
 #: commands/no_matches.cpp:78 commands/no_matches.hpp:45
 msgid "No matches found."
@@ -993,13 +989,15 @@ msgstr "Tidak dapat terhubung ke D-Bus: {}"
 #, c++-format
 msgid "Waiting for {0} process blocking shutdown ({1}/{2}s)"
 msgid_plural "Waiting for {0} processes blocking shutdown ({1}/{2}s)"
-msgstr[0] ""
+msgstr[0] "Menunggu {0} proses yang menghalangi shutdown ({1}/{2}d)"
 
 #: commands/offline/offline.cpp:348
 msgid ""
 "Timed out waiting for processes blocking shutdown. Continuing shutdown "
 "request."
 msgstr ""
+"Waktu tunggu habis untuk proses yang menghalangi shutdown. Melanjutkan "
+"permintaan shutdown."
 
 #: commands/offline/offline.cpp:411
 msgid ""
@@ -2011,10 +2009,8 @@ msgid "Print variable values to stdout"
 msgstr "Cetak nilai variabel ke stdout"
 
 #: main.cpp:784
-#, fuzzy
-#| msgid "Print variable values to stdout"
 msgid "Print loaded vendor change policies to stdout"
-msgstr "Cetak nilai variabel ke stdout"
+msgstr "Cetak kebijakan vendor change yang dimuat ke stdout"
 
 #: main.cpp:798
 msgid "Show DNF5 version and exit"
@@ -2137,21 +2133,21 @@ msgid "======== Variables: ========"
 msgstr "======== Variabel: ========"
 
 #: main.cpp:1167
-#, fuzzy
-#| msgid "======== Variables: ========"
 msgid "======== Vendor Change Policies: ========"
-msgstr "======== Variabel: ========"
+msgstr "======== Kebijakan Vendor Change: ========"
 
 #: main.cpp:1171
 #, c++-format
 msgid "Policy #{}: source: {}"
-msgstr ""
+msgstr "Kebijakan #{}: sumber: {}"
 
 #: main.cpp:1177
 msgid ""
 "allow_vendor_change is enabled. Packages can be replaced by any vendor, and "
 "vendor change policies will be ignored."
 msgstr ""
+"allow_vendor_change diaktifkan. Paket dapat digantikan oleh vendor mana pun, "
+"dan kebijakan vendor change akan diabaikan."
 
 #: main.cpp:1215
 msgid "New leaves:"

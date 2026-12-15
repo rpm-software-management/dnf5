@@ -3,13 +3,15 @@
 # This file is distributed under the same license as the PACKAGE package.
 # Languages add-on <noreply-addon-languages@weblate.org>, 2026.
 # Massii Aqvayli <massiin@proton.me>, 2026.
+# ButterflyOfFire <butterflyoffire@users.noreply.translate.fedoraproject.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-03-05 02:22+0000\n"
-"Last-Translator: Massii Aqvayli <massiin@proton.me>\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-08 13:41+0000\n"
+"Last-Translator: ButterflyOfFire "
+"<butterflyoffire@users.noreply.translate.fedoraproject.org>\n"
 "Language-Team: Kabyle <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-config-manager/kab/>\n"
 "Language: kab\n"
@@ -17,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.16.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: addrepo.cpp:115
 #, c++-format
@@ -27,7 +29,7 @@ msgstr ""
 #: addrepo.cpp:118
 #, c++-format
 msgid "from-repofile: {}"
-msgstr ""
+msgstr "from-repofile: {}"
 
 #: addrepo.cpp:148 setopt.cpp:53 setvar.cpp:49
 #, c++-format
@@ -227,11 +229,11 @@ msgstr ""
 #. Add policy info
 #: listvendorpolicies.cpp:155
 msgid "Policy"
-msgstr ""
+msgstr "Tasertit"
 
 #: listvendorpolicies.cpp:156
 msgid "Source"
-msgstr ""
+msgstr "Aɣbalu"
 
 #: listvendorpolicies.cpp:157
 msgid "Distribution (read-only)"
@@ -243,7 +245,7 @@ msgstr ""
 
 #: listvendorpolicies.cpp:157
 msgid "Type"
-msgstr ""
+msgstr "Anaw"
 
 #: listvendorpolicies.cpp:160
 msgid "Masks"

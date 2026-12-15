@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-07 18:18+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-12 11:09+0000\n"
 "Last-Translator: 김인수 <simmon@nplob.com>\n"
 "Language-Team: Korean <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5-cli/ko/>\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: argument_parser.cpp:68
 #, c++-format
@@ -238,6 +238,34 @@ msgstr "설명"
 #: output/packageinfo.cpp:109
 msgid "Vendor"
 msgstr "제조사"
+
+#. Note for translators: Item of the color legend printed after a section
+#. heading in the package list, e.g. "Available packages (available for
+#. reinstall, available for upgrade)". The first "{}" switches the terminal
+#. color on, the second "{}" resets it. Keep both and keep their order;
+#. the text between them is printed in the color used for such packages.
+#: output/pkg_colorizer.cpp:136
+#, c++-format
+msgid "available for {}install{}"
+msgstr "{}설치{} 가능"
+
+#. Note for translators: See "available for {}install{}".
+#: output/pkg_colorizer.cpp:138
+#, c++-format
+msgid "available for {}downgrade{}"
+msgstr "{}하향{} 가능"
+
+#. Note for translators: See "available for {}install{}".
+#: output/pkg_colorizer.cpp:140
+#, c++-format
+msgid "available for {}reinstall{}"
+msgstr "{}재설치{} 가능"
+
+#. Note for translators: See "available for {}install{}".
+#: output/pkg_colorizer.cpp:142
+#, c++-format
+msgid "available for {}upgrade{}"
+msgstr "{}향상{} 가능"
 
 #: output/search.cpp:45
 msgid " (exact)"

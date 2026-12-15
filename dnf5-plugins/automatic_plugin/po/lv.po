@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-21 13:18+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-10 09:02+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-automatic/lv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: automatic.cpp:229
 msgid ""
@@ -53,7 +53,7 @@ msgid ""
 "Warning: Configuration file location \"{}\" for dnf automatic is deprecated. "
 "See dnf5-automatic(8) for details."
 msgstr ""
-"Brīdinājums: dnf automatic konfigurācijas faila atrašanās vieta „{}” ir "
+"Brīdinājums: dnf automatic konfigurācijas datnes atrašanās vieta „{}” ir "
 "novecojusi. Sīkāku informāciju skatiet dnf5-automatic(8)."
 
 #: automatic.cpp:382
@@ -89,48 +89,63 @@ msgstr "Transakcija pabeigta."
 msgid "Transaction failed: "
 msgstr "Transakcija neizdevās: "
 
-#: automatic.cpp:516
+#: automatic.cpp:517
 #, c++-format
 msgid "Unknown report emitter for dnf5 automatic: \"{}\"."
 msgstr "Nezināms dnf5 automatic atskaišu izvadītājs: „{}”."
 
-#: automatic.cpp:531
+#: automatic.cpp:523
+#, c++-format
+msgid "Failed to send email: {}"
+msgstr "Neizdevās nosūtīt e-pastu: {}"
+
+#: automatic.cpp:537
 #, c++-format
 msgid "Error: reboot command returned nonzero exit code: {}"
 msgstr "Kļūda: pārstartēšanas komanda atgrieza izejas kodu, kas nav nulle: {}"
 
-#: emitters.cpp:64
+#: emitters.cpp:69
 msgid "No new upgrades available."
 msgstr "Nav pieejamu jaunu jauninājumu."
 
-#: emitters.cpp:68
+#: emitters.cpp:73
 #, c++-format
 msgid "{} packages can be upgraded."
 msgstr "Jaunināmās pakotnes: {}."
 
-#: emitters.cpp:71
+#: emitters.cpp:76
 #, c++-format
 msgid "{} new upgrades have been downloaded."
 msgstr "Lejupielādētie jaunie jauninājumi: {}."
 
-#: emitters.cpp:74
+#: emitters.cpp:79
 #, c++-format
 msgid "{} new upgrades have been installed."
 msgstr "Instalētie jaunie jauninājumi: {}."
 
-#: emitters.cpp:82
+#: emitters.cpp:87
 msgid "Failed to check for upgrades."
 msgstr "Neizdevās pārbaudīt jauninājumus."
 
-#: emitters.cpp:85
+#: emitters.cpp:90
 msgid "Failed to download upgrades."
 msgstr "Neizdevās lejupielādēt jauninājumus."
 
-#: emitters.cpp:88
+#: emitters.cpp:93
 msgid "Failed to install upgrades."
 msgstr "Neizdevās instalēt jauninājumus."
 
-#: emitters.cpp:143 emitters.cpp:164
+#: emitters.cpp:148 emitters.cpp:198
 #, c++-format
 msgid "[{}] dnf5-automatic: {}"
 msgstr "[{}] dnf5-automatic: {}"
+
+#: emitters.cpp:188
+#, c++-format
+msgid "Mail command terminated by signal {}"
+msgstr "Pasta komandu pārtrauca signāls {}"
+
+#: emitters.cpp:191
+#, c++-format
+msgid "Mail command exited with status {}"
+msgstr "Pasta komanda beidza darbu ar statusu {}"

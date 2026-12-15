@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
 "PO-Revision-Date: 2026-11-03 09:51+0000\n"
 "Last-Translator: Sijmen Schoon <fedora@vijf.life>\n"
 "Language-Team: Dutch <https://translate.fedoraproject.org/projects/dnf5/"
@@ -243,6 +243,34 @@ msgstr "Beschrijving"
 #: output/packageinfo.cpp:109
 msgid "Vendor"
 msgstr "Leverancier"
+
+#. Note for translators: Item of the color legend printed after a section
+#. heading in the package list, e.g. "Available packages (available for
+#. reinstall, available for upgrade)". The first "{}" switches the terminal
+#. color on, the second "{}" resets it. Keep both and keep their order;
+#. the text between them is printed in the color used for such packages.
+#: output/pkg_colorizer.cpp:136
+#, c++-format
+msgid "available for {}install{}"
+msgstr ""
+
+#. Note for translators: See "available for {}install{}".
+#: output/pkg_colorizer.cpp:138
+#, c++-format
+msgid "available for {}downgrade{}"
+msgstr ""
+
+#. Note for translators: See "available for {}install{}".
+#: output/pkg_colorizer.cpp:140
+#, c++-format
+msgid "available for {}reinstall{}"
+msgstr ""
+
+#. Note for translators: See "available for {}install{}".
+#: output/pkg_colorizer.cpp:142
+#, c++-format
+msgid "available for {}upgrade{}"
+msgstr ""
 
 #: output/search.cpp:45
 msgid " (exact)"
