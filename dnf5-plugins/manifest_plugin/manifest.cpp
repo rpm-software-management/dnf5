@@ -311,7 +311,16 @@ std::unique_ptr<libdnf5::Base> ManifestSubcommand::create_base_for_arch(const st
     base->get_config().get_skip_broken_option().set(false);
     base->get_config().get_skip_unavailable_option().set(false);
 
-    base->get_vars()->set("arch", arch, libdnf5::Vars::Priority::RUNTIME);
+    auto vars = base->get_vars();
+    const auto & cli_vars = get_context().get_base().get_vars()->get_variables();
+    // Setting releasever derives both components, so apply their overrides last.
+    for (const auto * name : {"releasever", "releasever_major", "releasever_minor"}) {
+        auto it = cli_vars.find(name);
+        if (it != cli_vars.end() && it->second.priority == libdnf5::Vars::Priority::COMMANDLINE) {
+            vars->set(name, it->second.value, it->second.priority);
+        }
+    }
+    vars->set("arch", arch, libdnf5::Vars::Priority::RUNTIME);
 
     auto download_callbacks_uptr = std::make_unique<dnf5::DownloadCallbacks>();
     auto * download_callbacks = download_callbacks_uptr.get();
