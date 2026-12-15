@@ -71,7 +71,7 @@ void PackageListSections::print(const std::unique_ptr<PkgColorizer> & colorizer)
 
     enum { COL_NA, COL_EVR, COL_REPO };
 
-    for (const auto & [heading, pkg_set, obsoletes] : p_impl->sections) {
+    for (const auto & [heading, pkg_set, obsoletes, upgrades] : p_impl->sections) {
         if (pkg_set.empty()) {
             // skip empty sections
             continue;
@@ -91,7 +91,12 @@ void PackageListSections::print(const std::unique_ptr<PkgColorizer> & colorizer)
                 scols_line_set_color(ln, colorizer->get_pkg_color(PackageAdapter(pkg)).c_str());
             }
             scols_line_set_data(ln, COL_NA, pkg.get_na().c_str());
-            scols_line_set_data(ln, COL_EVR, pkg.get_evr().c_str());
+            std::string evr = pkg.get_evr();
+            auto upgrades_it = upgrades.find(pkg.get_id());
+            if (upgrades_it != upgrades.end()) {
+                evr = upgrades_it->second.get_evr() + " -> " + evr;
+            }
+            scols_line_set_data(ln, COL_EVR, evr.c_str());
             if (pkg.is_installed()) {
                 scols_line_set_data(ln, COL_REPO, pkg.get_from_repo_id().c_str());
             } else {
@@ -142,7 +147,7 @@ void PackageListSections::print(const std::unique_ptr<PkgColorizer> & colorizer)
 // [NOTE] When editing JSON output format, do not forget to update the docs at doc/commands/list.8.rst
 void PackageListSections::print_json() {
     json_object * j_output = json_object_new_object();
-    for (const auto & [heading, pkg_set, obsoletes] : p_impl->sections) {
+    for (const auto & [heading, pkg_set, obsoletes, upgrades] : p_impl->sections) {
         if (pkg_set.empty()) {
             // skip empty sections
             continue;
@@ -153,6 +158,12 @@ void PackageListSections::print_json() {
         // iterate through the packages in section ordered by NEVRA
         for (auto && pkg : pkg_set.to_sorted_vector()) {
             json_object * j_pkg = package_to_json(pkg);
+
+            auto upgrades_it = upgrades.find(pkg.get_id());
+            if (upgrades_it != upgrades.end()) {
+                json_object_object_add(
+                    j_pkg, "current_evr", json_object_new_string(upgrades_it->second.get_evr().c_str()));
+            }
 
             // add obsoleted packages
             auto obsoletes_it = obsoletes.find(pkg.get_id());
@@ -181,8 +192,17 @@ bool PackageListSections::add_section(
     const std::string & heading,
     const libdnf5::rpm::PackageSet & pkg_set,
     const std::map<libdnf5::rpm::PackageId, std::vector<libdnf5::rpm::Package>> & obsoletes) {
+    return add_section(heading, pkg_set, obsoletes, {});
+}
+
+
+bool PackageListSections::add_section(
+    const std::string & heading,
+    const libdnf5::rpm::PackageSet & pkg_set,
+    const std::map<libdnf5::rpm::PackageId, std::vector<libdnf5::rpm::Package>> & obsoletes,
+    const std::map<libdnf5::rpm::PackageId, libdnf5::rpm::Package> & upgrades) {
     if (!pkg_set.empty()) {
-        p_impl->sections.emplace_back(heading, pkg_set, obsoletes);
+        p_impl->sections.emplace_back(heading, pkg_set, obsoletes, upgrades);
         return true;
     } else {
         return false;

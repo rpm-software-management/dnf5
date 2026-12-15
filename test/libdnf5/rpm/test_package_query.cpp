@@ -41,6 +41,7 @@ namespace {
 
 create_private_getter_template;
 create_getter(add_rpm_package, &libdnf5::repo::Repo::add_rpm_package);
+create_getter(add_libsolv_testcase, &libdnf5::repo::Repo::add_libsolv_testcase);
 
 // make constructor public so we can create Package instances in the tests
 class TestPackage : public Package {
@@ -420,6 +421,110 @@ void RpmPackageQueryTest::test_filter_name_packgset() {
 
     std::vector<Package> expected2 = {get_pkg("pkg-0:1.2-3.src"), get_pkg("pkg-0:1.2-3.x86_64")};
     CPPUNIT_ASSERT_EQUAL(expected2, to_vector(query2));
+}
+
+void RpmPackageQueryTest::test_get_what_upgrades() {
+    add_repo_solv("solv-upgrade");
+
+    // without an installed system repo, no upgrades can be matched
+    CPPUNIT_ASSERT(PackageQuery(base).get_what_upgrades().empty());
+
+    std::string rpm_path = "cmdline-rpms/cmdline-1.2-3.noarch.rpm";
+    (*(repo_sack->get_system_repo()).*get(add_rpm_package{}))(PROJECT_BINARY_DIR "/test/data/" + rpm_path, false);
+
+    // the available cmdline-1.2-4.noarch upgrades the installed cmdline-1.2-3.noarch,
+    // the source package and the installed package itself do not upgrade anything
+    PackageQuery query(base);
+    auto size_before = query.size();
+    auto upgrades = query.get_what_upgrades();
+    CPPUNIT_ASSERT_EQUAL((size_t)1, upgrades.size());
+    CPPUNIT_ASSERT(upgrades.begin()->first == get_pkg("cmdline-0:1.2-4.noarch"));
+    CPPUNIT_ASSERT(upgrades.begin()->second == get_pkg("cmdline-0:1.2-3.noarch", true));
+    CPPUNIT_ASSERT_EQUAL(size_before, query.size());
+
+    // only packages in the query are considered
+    PackageQuery installed_query(base);
+    installed_query.filter_installed();
+    CPPUNIT_ASSERT(installed_query.get_what_upgrades().empty());
+}
+
+void RpmPackageQueryTest::test_get_what_upgrades_excluded_installed() {
+    add_repo_solv("solv-upgrade");
+
+    std::string rpm_path = "cmdline-rpms/cmdline-1.2-3.noarch.rpm";
+    (*(repo_sack->get_system_repo()).*get(add_rpm_package{}))(PROJECT_BINARY_DIR "/test/data/" + rpm_path, false);
+
+    // excluding the installed package must not hide it from the result,
+    // the candidate is still an upgrade (same as in `filter_upgrades()`)
+    auto installed = get_pkg("cmdline-0:1.2-3.noarch", true);
+    PackageSet excludes(base);
+    excludes.add(installed);
+    base.get_rpm_package_sack()->add_user_excludes(excludes);
+
+    PackageQuery query(base);
+    query.filter_available();
+    auto upgrades = query.get_what_upgrades();
+    CPPUNIT_ASSERT_EQUAL((size_t)1, upgrades.size());
+    CPPUNIT_ASSERT(upgrades.begin()->first == get_pkg("cmdline-0:1.2-4.noarch"));
+    CPPUNIT_ASSERT(upgrades.begin()->second == installed);
+
+    PackageQuery filtered(base);
+    filtered.filter_upgrades();
+    CPPUNIT_ASSERT_EQUAL(upgrades.size(), filtered.size());
+}
+
+void RpmPackageQueryTest::test_get_what_upgrades_multiple_installed() {
+    // System: kern 1.0-{1,2}, held 1.0-{1,3}, same 1.0-2 (all x86_64)
+    // Updates: kern 1.0-3, held 1.0-2, same 1.0-{1,2} (all x86_64)
+    (*(repo_sack->get_system_repo()).*get(add_libsolv_testcase{}))(
+        PROJECT_SOURCE_DIR "/test/data/repos-solv/solv-what-upgrades-multi-system.repo");
+    add_repo_solv("solv-what-upgrades-multi");
+
+    PackageQuery query(base);
+    auto upgrades = query.get_what_upgrades();
+
+    // kern-1.0-3 upgrades the highest installed version (1.0-2);
+    // held-1.0-2 is blocked by installed 1.0-3 >= 1.0-2;
+    // same-1.0-1 and same-1.0-2 are not newer than installed 1.0-2
+    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(1), upgrades.size());
+    auto kern_it = upgrades.find(get_pkg("kern-0:1.0-3.x86_64"));
+    CPPUNIT_ASSERT(kern_it != upgrades.end());
+    CPPUNIT_ASSERT(kern_it->second == get_pkg("kern-0:1.0-2.x86_64", true));
+
+    PackageQuery filtered(base);
+    filtered.filter_upgrades();
+    CPPUNIT_ASSERT_EQUAL(upgrades.size(), filtered.size());
+}
+
+void RpmPackageQueryTest::test_get_what_upgrades_architectures() {
+    // System: colored.x86_64, to-noarch.x86_64, from-noarch.noarch, binpkg.noarch (all 1.0-1)
+    // Updates: colored.{i686,x86_64}, to-noarch.noarch, from-noarch.x86_64, binpkg.src (all 1.0-2)
+    (*(repo_sack->get_system_repo()).*get(add_libsolv_testcase{}))(
+        PROJECT_SOURCE_DIR "/test/data/repos-solv/solv-what-upgrades-arch-system.repo");
+    add_repo_solv("solv-what-upgrades-arch");
+
+    PackageQuery query(base);
+    auto upgrades = query.get_what_upgrades();
+
+    // colored i686 cannot upgrade x86_64 and src cannot upgrade noarch;
+    // exact arch match and x86_64 <-> noarch transitions are matched
+    CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(3), upgrades.size());
+
+    auto colored_it = upgrades.find(get_pkg("colored-0:1.0-2.x86_64"));
+    CPPUNIT_ASSERT(colored_it != upgrades.end());
+    CPPUNIT_ASSERT(colored_it->second == get_pkg("colored-0:1.0-1.x86_64", true));
+
+    auto to_noarch_it = upgrades.find(get_pkg("to-noarch-0:1.0-2.noarch"));
+    CPPUNIT_ASSERT(to_noarch_it != upgrades.end());
+    CPPUNIT_ASSERT(to_noarch_it->second == get_pkg("to-noarch-0:1.0-1.x86_64", true));
+
+    auto from_noarch_it = upgrades.find(get_pkg("from-noarch-0:1.0-2.x86_64"));
+    CPPUNIT_ASSERT(from_noarch_it != upgrades.end());
+    CPPUNIT_ASSERT(from_noarch_it->second == get_pkg("from-noarch-0:1.0-1.noarch", true));
+
+    PackageQuery filtered(base);
+    filtered.filter_upgrades();
+    CPPUNIT_ASSERT_EQUAL(upgrades.size(), filtered.size());
 }
 
 void RpmPackageQueryTest::test_filter_nevra_packgset() {

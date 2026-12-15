@@ -552,6 +552,7 @@ protected:
 
 private:
     friend class PackageSetIterator;
+    friend class PackageQuery;
     friend class PackageSack;
     friend class libdnf5::repo::Repo;
     friend class libdnf5::Goal;
