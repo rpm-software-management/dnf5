@@ -50,6 +50,7 @@ class RpmPackageQueryTest : public BaseTestCase {
     CPPUNIT_TEST(test_filter_release);
     CPPUNIT_TEST(test_filter_priority);
     CPPUNIT_TEST(test_filter_provides);
+    CPPUNIT_TEST(test_filter_file_trailing_slashes);
     CPPUNIT_TEST(test_filter_requires);
     CPPUNIT_TEST(test_filter_advisories);
     CPPUNIT_TEST(test_filter_checksum);
@@ -88,6 +89,7 @@ public:
     void test_filter_version();
     void test_filter_release();
     void test_filter_provides();
+    void test_filter_file_trailing_slashes();
     void test_filter_priority();
     void test_filter_requires();
     void test_filter_advisories();

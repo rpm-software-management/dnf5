@@ -107,6 +107,7 @@ Examples:
         | file provide with wildcards  | /etc/ld*conf     |
 
 Examples:
+        | provide type                 | provide          |
         | directory provide            | /var/db/         |
 
 @dnf5daemon
