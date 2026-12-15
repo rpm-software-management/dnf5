@@ -24,6 +24,11 @@
 
 #include <libdnf5/base/base.hpp>
 #include <libdnf5/repo/repo_errors.hpp>
+#include <libdnf5/utils/locker.hpp>
+#include <sys/wait.h>
+#include <unistd.h>
+
+#include <filesystem>
 
 
 CPPUNIT_TEST_SUITE_REGISTRATION(RepoTest);
@@ -315,4 +320,70 @@ void RepoTest::test_load_auto_import_local_keys_outside_dir() {
     // The callback was consulted and declined, so nothing was imported.
     CPPUNIT_ASSERT_EQUAL(1, cbs->repokey_import_cnt);
     CPPUNIT_ASSERT_EQUAL(0, cbs->repokey_imported_cnt);
+}
+
+void RepoTest::test_lock_cache() {
+    auto repo = add_repo_repomd("repomd-repo1", false);
+
+    CPPUNIT_ASSERT(repo->get_cache_lock() == nullptr);
+
+    CPPUNIT_ASSERT(repo->lock_cache());
+    auto lock = repo->get_cache_lock();
+    CPPUNIT_ASSERT(lock != nullptr);
+    CPPUNIT_ASSERT(lock->holds_lock());
+    CPPUNIT_ASSERT(lock->held_lock_access() == libdnf5::utils::LockAccess::WRITE);
+
+    // The lock file is next to the cachedir, not inside it
+    auto cachedir = std::filesystem::path(repo->get_cachedir());
+    CPPUNIT_ASSERT_EQUAL(cachedir.parent_path().string(), lock->get_path().parent_path().string());
+    CPPUNIT_ASSERT(lock->get_path() != cachedir);
+    CPPUNIT_ASSERT(std::filesystem::exists(lock->get_path()));
+
+    // A WRITE lock can be downgraded
+    CPPUNIT_ASSERT(repo->lock_cache(libdnf5::utils::LockAccess::READ, libdnf5::utils::LockBlocking::BLOCKING));
+    CPPUNIT_ASSERT(lock->held_lock_access() == libdnf5::utils::LockAccess::READ);
+
+    repo->unlock_cache();
+    CPPUNIT_ASSERT(!lock->holds_lock());
+    // The lock file stays so concurrent users keep locking the same inode
+    CPPUNIT_ASSERT(std::filesystem::exists(lock->get_path()));
+
+    // Unlocking is idempotent
+    repo->unlock_cache();
+}
+
+void RepoTest::test_lock_cache_held_by_other_process() {
+    auto repo = add_repo_repomd("repomd-repo1", false);
+
+    CPPUNIT_ASSERT(repo->lock_cache(libdnf5::utils::LockAccess::WRITE));
+    const auto lock_path = repo->get_cache_lock()->get_path();
+
+    // POSIX locks do not conflict inside one process, so we try from a child
+    auto try_lock_in_child = [&lock_path](libdnf5::utils::LockAccess access) {
+        auto pid = fork();
+        if (pid == 0) {
+            int rc = 2;
+            try {
+                libdnf5::utils::Locker locker{lock_path, true};
+                rc = locker.lock(access, libdnf5::utils::LockBlocking::NON_BLOCKING) ? 0 : 1;
+            } catch (...) {
+            }
+            _exit(rc);
+        }
+        int status = 0;
+        waitpid(pid, &status, 0);
+        return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+    };
+
+    // Held for writing, so no other process gets a lock
+    CPPUNIT_ASSERT_EQUAL(1, try_lock_in_child(libdnf5::utils::LockAccess::WRITE));
+    CPPUNIT_ASSERT_EQUAL(1, try_lock_in_child(libdnf5::utils::LockAccess::READ));
+
+    // Held for reading, so other processes can read but not write
+    CPPUNIT_ASSERT(repo->lock_cache(libdnf5::utils::LockAccess::READ));
+    CPPUNIT_ASSERT_EQUAL(0, try_lock_in_child(libdnf5::utils::LockAccess::READ));
+    CPPUNIT_ASSERT_EQUAL(1, try_lock_in_child(libdnf5::utils::LockAccess::WRITE));
+
+    repo->unlock_cache();
+    CPPUNIT_ASSERT_EQUAL(0, try_lock_in_child(libdnf5::utils::LockAccess::WRITE));
 }

@@ -17,6 +17,7 @@
 # You should have received a copy of the GNU General Public License
 # along with libdnf.  If not, see <https://www.gnu.org/licenses/>.
 
+import os
 import unittest
 
 import libdnf5.base
@@ -122,3 +123,37 @@ class TestRepo(base_test_case.BaseTestCase):
                 proxy_option = (option.first, option.second.get_value_string())
 
         self.assertEqual(proxy_option, ('proxy', 'abcd'))
+
+    def test_lock_cache(self):
+        repo = self.add_repo_repomd("repomd-repo1", load=False)
+
+        self.assertIsNone(repo.get_cache_lock())
+
+        self.assertTrue(repo.lock_cache(
+            libdnf5.utils.LockAccess_WRITE,
+            libdnf5.utils.LockBlocking_NON_BLOCKING))
+
+        lock = repo.get_cache_lock()
+        self.assertIsNotNone(lock)
+        self.assertTrue(lock.holds_lock())
+        self.assertEqual(
+            libdnf5.utils.LockAccess_WRITE, lock.held_lock_access())
+
+        # The lock file is next to the cachedir, not inside it
+        lock_path = repo.get_cachedir() + ".lock"
+        self.assertTrue(os.path.isfile(lock_path))
+
+        # A WRITE lock can be downgraded
+        self.assertTrue(repo.lock_cache(
+            libdnf5.utils.LockAccess_READ,
+            libdnf5.utils.LockBlocking_BLOCKING))
+        self.assertEqual(
+            libdnf5.utils.LockAccess_READ, lock.held_lock_access())
+
+        repo.unlock_cache()
+        self.assertFalse(lock.holds_lock())
+        # The lock file stays so concurrent users keep locking the same inode
+        self.assertTrue(os.path.exists(lock_path))
+
+        # Unlocking is idempotent
+        repo.unlock_cache()

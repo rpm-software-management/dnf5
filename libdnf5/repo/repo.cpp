@@ -53,6 +53,7 @@ extern "C" {
 #include <cstring>
 #include <ctime>
 #include <filesystem>
+#include <optional>
 #include <set>
 
 namespace libdnf5::repo {
@@ -90,6 +91,7 @@ private:
     bool expired{false};
     std::unique_ptr<SolvRepo> solv_repo;
     std::unique_ptr<repo::DownloadData> downloader;
+    std::optional<libdnf5::utils::Locker> cache_lock;
 
     WeakPtrGuard<Repo, false> data_guard;
 };
@@ -375,6 +377,27 @@ std::string Repo::get_cachedir() const {
 
 std::string Repo::get_persistdir() const {
     return p_impl->config.get_persistdir();
+}
+
+bool Repo::lock_cache(libdnf5::utils::LockAccess access, libdnf5::utils::LockBlocking blocking) {
+    if (!p_impl->cache_lock.has_value()) {
+        // The lock file lives next to the cachedir, remove_all() removes the cachedir itself
+        auto lock_file_path = std::filesystem::path{get_cachedir()};
+        lock_file_path += REPO_CACHE_LOCK_SUFFIX;
+        std::filesystem::create_directories(lock_file_path.parent_path());
+        p_impl->cache_lock = libdnf5::utils::Locker{lock_file_path, true};
+    }
+    return p_impl->cache_lock->lock(access, blocking);
+}
+
+void Repo::unlock_cache() {
+    if (p_impl->cache_lock.has_value()) {
+        p_impl->cache_lock->unlock();
+    }
+}
+
+const libdnf5::utils::Locker * Repo::get_cache_lock() const noexcept {
+    return p_impl->cache_lock ? std::to_address(p_impl->cache_lock) : nullptr;
 }
 
 const std::string & Repo::get_revision() const {
