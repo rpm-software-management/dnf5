@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-21 13:18+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-11 17:08+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-reposync/lv/>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: reposync.cpp:67
 msgid "Synchronize a remote DNF repository to a local directory."
-msgstr "Sinhronizēt attālu DNF repozitoriju ar lokālu direktoriju."
+msgstr "Sinhronizēt attālu DNF repozitoriju ar lokālu mapi."
 
 #: reposync.cpp:122
 #, c++-format
@@ -46,8 +46,8 @@ msgid ""
 "Download destination '{0}' for location '{1}' of '{2}' package from '{3}' "
 "repo is outside of safe write path '{4}'."
 msgstr ""
-"Lejupielādes mērķis „{0}” vietai „{1}” pakotnei „{2}” no repozitorija „{3}” "
-"ir ārpus drošā rakstīšanas ceļa „{4}”."
+"Lejupielādes galamērķis „{0}” vietai „{1}” pakotnei „{2}” no repozitorija „"
+"{3}” ir ārpus drošā rakstīšanas ceļa „{4}”."
 
 #: reposync.cpp:320
 #, c++-format
@@ -61,12 +61,12 @@ msgstr "Neizdevās lejupielādēt vienu vai vairākas pakotnes"
 #: reposync.cpp:335
 #, c++-format
 msgid "Failed to create directory '{0}' iterator: {1}"
-msgstr "Neizdevās izveidot direktorijas „{0}” iteratoru: {1}"
+msgstr "Neizdevās izveidot mapes „{0}” iteratoru: {1}"
 
 #: reposync.cpp:348
 #, c++-format
 msgid "Failed to delete file {0}: {1}"
-msgstr "Neizdevās dzēst failu {0}: {1}"
+msgstr "Neizdevās dzēst datni {0}: {1}"
 
 #: reposync.cpp:351
 #, c++-format

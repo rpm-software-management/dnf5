@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-21 13:18+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-03 15:57+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5-plugin-actions/lv/>\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12\n"
 
 #: actions.cpp:239
 #, c++-format
 msgid "File \"{}\" on line {}: {}"
-msgstr "Fails „{}” rindā {}: {}"
+msgstr "Datne „{}” rindā {}: {}"
 
 #: actions.cpp:627 actions.cpp:633 actions.cpp:639 actions.cpp:645
 msgid "\"HOOK:PKG_FILTER:DIRECTION:OPTIONS:CMD\" format expected"

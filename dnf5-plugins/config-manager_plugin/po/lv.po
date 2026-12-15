@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-21 13:18+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-03 15:57+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-config-manager/lv/>\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12\n"
 
 #: addrepo.cpp:115
 #, c++-format
 msgid "from-repofile: \"{}\" file does not exist"
-msgstr "from-repofile: fails „{}” neeksistē"
+msgstr "from-repofile: datne „{}” neeksistē"
 
 #: addrepo.cpp:118
 #, c++-format
@@ -46,17 +46,17 @@ msgstr "Opcija „{}” tiek iestatīta vēlreiz ar citu vērtību: „{}” != 
 
 #: addrepo.cpp:232
 msgid "Missing path to repository configuration directory"
-msgstr "Trūkst ceļa uz repozitoriju konfigurācijas direktoriju"
+msgstr "Trūkst ceļa uz repozitoriju konfigurācijas mapi"
 
 #: addrepo.cpp:282
 #, c++-format
 msgid "Failed to copy repository configuration file \"{}\": {}"
-msgstr "Neizdevās nokopēt repozitorija konfigurācijas failu „{}”: {}"
+msgstr "Neizdevās nokopēt repozitorija konfigurācijas datni „{}”: {}"
 
 #: addrepo.cpp:293
 #, c++-format
 msgid "Failed to download repository configuration file \"{}\": {}"
-msgstr "Neizdevās lejupielādēt repozitorija konfigurācijas failu „{}”: {}"
+msgstr "Neizdevās lejupielādēt repozitorija konfigurācijas datni „{}”: {}"
 
 #: addrepo.cpp:321
 #, c++-format
@@ -64,7 +64,7 @@ msgid ""
 "Error in added repository configuration file. Cannot set repository option "
 "\"{}={}\": {}"
 msgstr ""
-"Kļūda pievienotajā repozitorija konfigurācijas failā. Nevar iestatīt "
+"Kļūda pievienotajā repozitorija konfigurācijas datnē. Nevar iestatīt "
 "repozitorija opciju „{}={}”: {}"
 
 #: addrepo.cpp:355
@@ -83,7 +83,7 @@ msgstr ""
 #: addrepo.cpp:408
 #, c++-format
 msgid "Failed to save repository configuration file \"{}\": {}"
-msgstr "Neizdevās saglabāt repozitorija konfigurācijas failu „{}”: {}"
+msgstr "Neizdevās saglabāt repozitorija konfigurācijas datni „{}”: {}"
 
 #: addrepo.cpp:430
 #, c++-format
@@ -91,7 +91,7 @@ msgid ""
 "File \"{}\" already exists and configures repositories with IDs \"{}\". Add "
 "\"--add-or-replace\" or \"--overwrite\"."
 msgstr ""
-"Fails „{}” jau eksistē un konfigurē repozitorijus ar ID „{}”. Pievienojiet "
+"Datne „{}” jau eksistē un konfigurē repozitorijus ar ID „{}”. Pievienojiet "
 "„--add-or-replace” vai „--overwrite”."
 
 #: addrepo.cpp:433
@@ -100,31 +100,32 @@ msgid ""
 "File \"{}\" already exists and configures repositories with IDs \"{}\". Add "
 "\"--overwrite\" to overwrite."
 msgstr ""
-"Fails „{}” jau eksistē un konfigurē repozitorijus ar ID „{}”. Lai "
+"Datne „{}” jau eksistē un konfigurē repozitorijus ar ID „{}”. Lai "
 "pārrakstītu, pievienojiet „--overwrite”."
 
 #: addrepo.cpp:453 addrepo.cpp:479
 #, c++-format
 msgid "A repository with id \"{}\" already configured in file: {}"
-msgstr "Repozitorijs ar id „{}” jau ir konfigurēts failā: {}"
+msgstr "Repozitorijs ar id „{}” jau ir konfigurēts datnē: {}"
 
 #: addrepo.cpp:465 shared.hpp:156
 #, c++-format
 msgid "Cannot read repositories from directory \"{}\": {}"
-msgstr "Nevar nolasīt repozitorijus no direktorijas „{}”: {}"
+msgstr "Nevar nolasīt repozitorijus no mapes „{}”: {}"
 
 #: addvendorpolicy.cpp:23
 msgid "Add a vendor change policy from a TOML file or compact format string"
 msgstr ""
-"Pievienot ražotāja maiņas politiku no TOML faila vai kompakta formāta virknes"
+"Pievienot ražotāja maiņas politiku no TOML datnes vai kompakta formāta "
+"virknes"
 
 #: addvendorpolicy.cpp:29
 msgid "Policy base filename (without .conf extension)"
-msgstr "Politikas bāzes faila nosaukums (bez paplašinājuma .conf)"
+msgstr "Politikas bāzes datnes nosaukums (bez paplašinājuma .conf)"
 
 #: addvendorpolicy.cpp:40
 msgid "URL or local path to the source TOML policy file"
-msgstr "Avota TOML politikas faila URL vai lokālais ceļš"
+msgstr "Avota TOML politikas datnes URL vai lokālais ceļš"
 
 #: addvendorpolicy.cpp:52
 msgid "Vendor change policy in compact format"
@@ -136,7 +137,7 @@ msgstr "Atļaut maskēt distribūcijas politiku"
 
 #: addvendorpolicy.cpp:73
 msgid "Allow replacing an existing policy file"
-msgstr "Atļaut aizstāt esošu politikas failu"
+msgstr "Atļaut aizstāt esošu politikas datni"
 
 #: addvendorpolicy.cpp:82
 msgid "Require that the new policy masks a distribution policy"
@@ -144,7 +145,7 @@ msgstr "Pieprasīt, lai jaunā politika maskē distribūcijas politiku"
 
 #: addvendorpolicy.cpp:94
 msgid "Require that the new policy replaces an existing system policy file"
-msgstr "Pieprasīt, lai jaunā politika aizstāj esošu sistēmas politikas failu"
+msgstr "Pieprasīt, lai jaunā politika aizstāj esošu sistēmas politikas datni"
 
 #: addvendorpolicy.cpp:123
 msgid "Option \"{option}\" with nonempty value is required"
@@ -159,7 +160,7 @@ msgid ""
 "Policy file \"{path}\" already exists. Use \"{option}\" to allow replacing "
 "it."
 msgstr ""
-"Politikas fails „{path}” jau eksistē. Lai atļautu to aizstāt, lietojiet "
+"Politikas datne „{path}” jau eksistē. Lai atļautu to aizstāt, lietojiet "
 "„{option}”."
 
 #: addvendorpolicy.cpp:150
@@ -184,27 +185,27 @@ msgid ""
 "policy, but no system policy file named \"{name}\" exists."
 msgstr ""
 "Nevar pievienot politiku: opcijai „{option}” jāaizstāj esoša sistēmas "
-"politika, bet sistēmas politikas fails ar nosaukumu „{name}” neeksistē."
+"politika, bet sistēmas politikas datne ar nosaukumu „{name}” neeksistē."
 
 #: addvendorpolicy.cpp:191 addvendorpolicy.cpp:215 addvendorpolicy.cpp:244
 msgid "Replaced vendor policy file: {path}"
-msgstr "Aizstāts ražotāja politikas fails: {path}"
+msgstr "Aizstāta ražotāja politikas datne: {path}"
 
 #: addvendorpolicy.cpp:196
 msgid "Created vendor policy file: {path}"
-msgstr "Izveidots ražotāja politikas fails: {path}"
+msgstr "Izveidota ražotāja politikas datne: {path}"
 
 #: addvendorpolicy.cpp:204
 msgid "Source file does not exist: {path}"
-msgstr "Avota fails neeksistē: {path}"
+msgstr "Avota datne neeksistē: {path}"
 
 #: addvendorpolicy.cpp:222 addvendorpolicy.cpp:251
 msgid "Saved vendor policy file: {path}"
-msgstr "Saglabāts ražotāja politikas fails: {path}"
+msgstr "Saglabāta ražotāja politikas datne: {path}"
 
 #: addvendorpolicy.cpp:260
 msgid "Masked distribution policy file: {path}"
-msgstr "Maskēts distribūcijas politikas fails: {path}"
+msgstr "Maskēta distribūcijas politikas datne: {path}"
 
 #: addvendorpolicy.cpp:264
 msgid "Failed to add vendor policy"
@@ -216,11 +217,11 @@ msgstr "Pārvaldīt konfigurāciju"
 
 #: listvendorpolicies.cpp:27
 msgid "List vendor change policy files"
-msgstr "Uzskaitīt ražotāja maiņas politikas failus"
+msgstr "Uzskaitīt ražotāja maiņas politikas datnes"
 
 #: listvendorpolicies.cpp:33 removevendorpolicy.cpp:29
 msgid "Policy base filename pattern (supports globs)"
-msgstr "Politikas bāzes faila nosaukuma šablons (atbalsta aizstājējzīmes)"
+msgstr "Politikas bāzes datnes nosaukuma šablons (atbalsta aizstājējzīmes)"
 
 #: listvendorpolicies.cpp:42
 msgid "Show detailed information about the policies"
@@ -228,12 +229,12 @@ msgstr "Rādīt sīkāku informāciju par politikām"
 
 #: listvendorpolicies.cpp:61 removevendorpolicy.cpp:49
 msgid "No vendor policy files found"
-msgstr "Ražotāja politikas faili nav atrasti"
+msgstr "Ražotāja politikas datnes nav atrastas"
 
 #: listvendorpolicies.cpp:80 removevendorpolicy.cpp:63
 msgid "No matching vendor policy files found for pattern: {pattern}"
 msgstr ""
-"Šablonam {pattern} nav atrasts neviens atbilstošs ražotāja politikas fails"
+"Šablonam {pattern} nav atrasta neviena atbilstoša ražotāja politikas datne"
 
 #. Note for translators: This is a right-aligned column separator in
 #. a package properties table as in "Name    : bash".
@@ -280,25 +281,25 @@ msgstr "Kompaktā"
 
 #: removevendorpolicy.cpp:23
 msgid "Remove vendor change policy files"
-msgstr "Noņemt ražotāja maiņas politikas failus"
+msgstr "Noņemt ražotāja maiņas politikas datnes"
 
 #: removevendorpolicy.cpp:74
 msgid "Removed vendor policy file: {path}"
-msgstr "Noņemts ražotāja politikas fails: {path}"
+msgstr "Noņemta ražotāja politikas datne: {path}"
 
 #: removevendorpolicy.cpp:78
 msgid "Unmasked distribution policy file: {path}"
-msgstr "Atmaskēts distribūcijas politikas fails: {path}"
+msgstr "Atmaskēta distribūcijas politikas datne: {path}"
 
 #: removevendorpolicy.cpp:83
 msgid "Failed to remove policy file: {path}"
-msgstr "Neizdevās noņemt politikas failu: {path}"
+msgstr "Neizdevās noņemt politikas datni: {path}"
 
 #: removevendorpolicy.cpp:87
 msgid ""
 "Cannot remove distribution policy file \"{path}\". To mask it, use: {command}"
 msgstr ""
-"Distribūcijas politikas failu „{path}” nevar noņemt. Lai to maskētu, "
+"Distribūcijas politikas datni „{path}” nevar noņemt. Lai to maskētu, "
 "lietojiet: {command}"
 
 #: repos.cpp:56 setopt.cpp:140
@@ -358,21 +359,19 @@ msgstr "Mainīgais „{}” tiek iestatīts vēlreiz ar citu vērtību: „{}”
 
 #: setvar.cpp:97 unsetvar.cpp:63
 msgid "Missing path to vars directory"
-msgstr "Trūkst ceļa uz mainīgo direktoriju"
+msgstr "Trūkst ceļa uz mainīgo mapi"
 
 #: setvar.cpp:110
 #, c++-format
 msgid "Cannot write variable to file \"{}\": {}"
-msgstr "Nevar ierakstīt mainīgo failā „{}”: {}"
+msgstr "Nevar ierakstīt mainīgo datnē „{}”: {}"
 
 #: shared.hpp:65
 #, c++-format
 msgid ""
 "The path \"{}\" exists, but it is not a directory or a symlink to a "
 "directory."
-msgstr ""
-"Ceļš „{}” eksistē, bet tas nav direktorija vai simboliskā saite uz "
-"direktoriju."
+msgstr "Ceļš „{}” eksistē, bet tas nav mape vai simboliskā saite uz mapi."
 
 #: shared.hpp:70
 #, c++-format
@@ -386,8 +385,8 @@ msgid ""
 "Directory \"{}\" does not exist. Add \"--create-missing-dir\" to create "
 "missing directories."
 msgstr ""
-"Direktorija „{}” neeksistē. Lai izveidotu trūkstošās direktorijas, "
-"pievienojiet „--create-missing-dir”."
+"Mape „{}” neeksistē. Lai izveidotu trūkstošās mapes, pievienojiet „--create-"
+"missing-dir”."
 
 #: shared.hpp:87
 #, c++-format
@@ -410,7 +409,7 @@ msgid ""
 "config-manager: Request to remove main option but it is not present in the "
 "config file: {}"
 msgstr ""
-"config-manager: pieprasīts noņemt galveno opciju, bet konfigurācijas failā "
+"config-manager: pieprasīts noņemt galveno opciju, bet konfigurācijas datnē "
 "tās nav: {}"
 
 #: unsetopt.cpp:152
@@ -418,8 +417,8 @@ msgstr ""
 msgid ""
 "config-manager: Request to remove main option but config file not found: {}"
 msgstr ""
-"config-manager: pieprasīts noņemt galveno opciju, bet konfigurācijas fails "
-"nav atrasts: {}"
+"config-manager: pieprasīts noņemt galveno opciju, bet konfigurācijas datne "
+"nav atrasta: {}"
 
 #: unsetopt.cpp:186
 #, c++-format
@@ -446,7 +445,7 @@ msgid ""
 "not found: {}"
 msgstr ""
 "config-manager: pieprasīts noņemt repozitorija opciju, bet pārrakstīšanas "
-"iestatījumu fails nav atrasts: {}"
+"iestatījumu datne nav atrasta: {}"
 
 #: unsetvar.cpp:69
 #, c++-format
@@ -454,18 +453,16 @@ msgid ""
 "config-manager: Request to remove variable but vars directory was not found: "
 "{}"
 msgstr ""
-"config-manager: pieprasīts noņemt mainīgo, bet mainīgo direktorija nav "
-"atrasta: {}"
+"config-manager: pieprasīts noņemt mainīgo, bet mainīgo mape nav atrasta: {}"
 
 #: unsetvar.cpp:82
 #, c++-format
 msgid ""
 "config-manager: Request to remove variable but it is not present in the vars "
 "directory: {}"
-msgstr ""
-"config-manager: pieprasīts noņemt mainīgo, bet mainīgo direktorijā tā nav: {}"
+msgstr "config-manager: pieprasīts noņemt mainīgo, bet mainīgo mapē tā nav: {}"
 
 #: unsetvar.cpp:88
 #, c++-format
 msgid "Cannot remove variable file \"{}\": {}"
-msgstr "Nevar noņemt mainīgā failu „{}”: {}"
+msgstr "Nevar noņemt mainīgā datni „{}”: {}"

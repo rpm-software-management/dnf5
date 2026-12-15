@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-26 13:40+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-11 17:08+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5/lv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
 #: main.cpp:1617
@@ -30,7 +30,7 @@ msgid ""
 "Attached named argument \"{}\" not found: {}: Requested in file \"{}\" on "
 "line {}: {}"
 msgstr ""
-"Pievienotais nosauktais arguments „{}” nav atrasts: {}: pieprasīts failā "
+"Pievienotais nosauktais arguments „{}” nav atrasts: {}: pieprasīts datnē "
 "„{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:143
@@ -40,53 +40,53 @@ msgid ""
 "\"{}\" on line {}: {}"
 msgstr ""
 "Nezināms atribūts „{}” pievienotajam nosauktajam argumentam aizstājvārdam "
-"„{}” failā „{}” rindā {}: {}"
+"„{}” datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:155
 #, c++-format
 msgid "Missing attribute \"id_path\" for alias \"{}\" in file \"{}\""
-msgstr "Trūkst atribūta „id_path” aizstājvārdam „{}” failā „{}”"
+msgstr "Trūkst atribūta „id_path” aizstājvārdam „{}” datnē „{}”"
 
 #: cmdline_aliases.cpp:192
 #, c++-format
 msgid "Unsupported version \"{}\" in file \"{}\". Supported versions: {}"
-msgstr "Neatbalstīta versija „{}” failā „{}”. Atbalstītās versijas: {}"
+msgstr "Neatbalstīta versija „{}” datnē „{}”. Atbalstītās versijas: {}"
 
 #: cmdline_aliases.cpp:202
 #, c++-format
 msgid "Bad value type of attribute \"version\" in file \"{}\" on line {}: {}"
-msgstr "Slikts atribūta „version” vērtības tips failā „{}” rindā {}: {}"
+msgstr "Slikts atribūta „version” vērtības tips datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:208
 #, c++-format
 msgid "Missing attribute \"version\" in file \"{}\""
-msgstr "Trūkst atribūta „version” failā „{}”"
+msgstr "Trūkst atribūta „version” datnē „{}”"
 
 #: cmdline_aliases.cpp:220
 #, c++-format
 msgid "Unknown key \"{}\" in file \"{}\" on line {}: {}"
-msgstr "Nezināma atslēga „{}” failā „{}” rindā {}: {}"
+msgstr "Nezināma atslēga „{}” datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:237
 #, c++-format
 msgid "Empty or bad element id path in file \"{}\" on line {}: {}"
-msgstr "Tukšs vai slikts elementa ID ceļš failā „{}” rindā {}: {}"
+msgstr "Tukšs vai slikts elementa ID ceļš datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:256
 #, c++-format
 msgid ""
 "Parent command \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
-msgstr "Vecākkomanda „{}” nav atrasta: {}: pieprasīts failā „{}” rindā {}: {}"
+msgstr "Vecākkomanda „{}” nav atrasta: {}: pieprasīts datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:285
 #, c++-format
 msgid "Unknown type \"{}\" of element \"{}\" in file \"{}\" on line {}: {}"
-msgstr "Nezināms tips „{}” elementam „{}” failā „{}” rindā {}: {}"
+msgstr "Nezināms tips „{}” elementam „{}” datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:296
 #, c++-format
 msgid "Missing attribute \"type\" for element \"{}\" in file \"{}\""
-msgstr "Trūkst atribūta „type” elementam „{}” failā „{}”"
+msgstr "Trūkst atribūta „type” elementam „{}” datnē „{}”"
 
 #: cmdline_aliases.cpp:315
 #, c++-format
@@ -94,24 +94,24 @@ msgid ""
 "Named argument \"{}\" already registered. Requested in file \"{}\" on line "
 "{}: {}"
 msgstr ""
-"Nosauktais arguments „{}” jau ir reģistrēts. Pieprasīts failā „{}” rindā {}: "
+"Nosauktais arguments „{}” jau ir reģistrēts. Pieprasīts datnē „{}” rindā {}: "
 "{}"
 
 #: cmdline_aliases.cpp:331
 #, c++-format
 msgid ""
 "Command \"{}\" already registered. Requested in file \"{}\" on line {}: {}"
-msgstr "Komanda „{}” jau ir reģistrēta. Pieprasīts failā „{}” rindā {}: {}"
+msgstr "Komanda „{}” jau ir reģistrēta. Pieprasīts datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:359
 #, c++-format
 msgid "Unknown attribute \"{}\" of group \"{}\" in file \"{}\" on line {}: {}"
-msgstr "Nezināms atribūts „{}” grupai „{}” failā „{}” rindā {}: {}"
+msgstr "Nezināms atribūts „{}” grupai „{}” datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:371
 #, c++-format
 msgid "Missing attribute \"header\" for element \"{}\" in file \"{}\""
-msgstr "Trūkst atribūta „header” elementam „{}” failā „{}”"
+msgstr "Trūkst atribūta „header” elementam „{}” datnē „{}”"
 
 #: cmdline_aliases.cpp:412 cmdline_aliases.cpp:522
 #, c++-format
@@ -120,17 +120,17 @@ msgid ""
 "long in file \"{}\" on line {}: {}"
 msgstr ""
 "Nosauktā argumenta „{}” atribūtam „short_name” jābūt vienu rakstzīmi garam "
-"failā „{}” rindā {}: {}"
+"datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:430
 #, c++-format
 msgid "Source \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
-msgstr "Avots „{}” nav atrasts: {}: pieprasīts failā „{}” rindā {}: {}"
+msgstr "Avots „{}” nav atrasts: {}: pieprasīts datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:446 cmdline_aliases.cpp:547 cmdline_aliases.cpp:660
 #, c++-format
 msgid "Group \"{}\" not found: {}: Requested in file \"{}\" on line {}: {}"
-msgstr "Grupa „{}” nav atrasta: {}: pieprasīts failā „{}” rindā {}: {}"
+msgstr "Grupa „{}” nav atrasta: {}: pieprasīts datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:460 cmdline_aliases.cpp:563
 #, c++-format
@@ -138,12 +138,12 @@ msgid ""
 "Unknown attribute \"{}\" of named argument \"{}\" in file \"{}\" on line {}: "
 "{}"
 msgstr ""
-"Nezināms atribūts „{}” nosauktajam argumentam „{}” failā „{}” rindā {}: {}"
+"Nezināms atribūts „{}” nosauktajam argumentam „{}” datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:473
 #, c++-format
 msgid "Missing attribute \"source\" for named argument \"{}\" in file \"{}\""
-msgstr "Trūkst atribūta „source” nosauktajam argumentam „{}” failā „{}”"
+msgstr "Trūkst atribūta „source” nosauktajam argumentam „{}” datnē „{}”"
 
 #: cmdline_aliases.cpp:482 cmdline_aliases.cpp:576
 #, c++-format
@@ -151,7 +151,7 @@ msgid ""
 "At least one of the attributes \"long_name\" and \"short_name\" must be set "
 "for named argument \"{}\" in file \"{}\""
 msgstr ""
-"Nosauktajam argumentam „{}” failā „{}” jābūt iestatītam vismaz vienam no "
+"Nosauktajam argumentam „{}” datnē „{}” jābūt iestatītam vismaz vienam no "
 "atribūtiem „long_name” un „short_name”"
 
 #: cmdline_aliases.cpp:641
@@ -160,7 +160,7 @@ msgid ""
 "Attached command \"{}\" not found: {}: Requested in file \"{}\" on line {}: "
 "{}"
 msgstr ""
-"Pievienotā komanda „{}” nav atrasta: {}: pieprasīts failā „{}” rindā {}: {}"
+"Pievienotā komanda „{}” nav atrasta: {}: pieprasīts datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:675
 #, c++-format
@@ -168,8 +168,8 @@ msgid ""
 "Used config file version \"1.0\" for attribute \"{}\" of command \"{}\" in "
 "file \"{}\" on line {}: {}"
 msgstr ""
-"Izmantota konfigurācijas faila versija „1.0” atribūtam „{}” komandai „{}” "
-"failā „{}” rindā {}: {}"
+"Izmantotas konfigurācijas datnes versija „1.0” atribūtam „{}” komandai „{}” "
+"datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:697
 #, c++-format
@@ -177,7 +177,7 @@ msgid ""
 "Unknown attribute \"{}\" of required value for alias \"{}\" in file \"{}\" "
 "on line {}: {}"
 msgstr ""
-"Nezināms atribūts „{}” pieprasītajai vērtībai aizstājvārdam „{}” failā „{}” "
+"Nezināms atribūts „{}” pieprasītajai vērtībai aizstājvārdam „{}” datnē „{}” "
 "rindā {}: {}"
 
 #: cmdline_aliases.cpp:710
@@ -186,30 +186,30 @@ msgid ""
 "Missing attribute \"value_help\" of required value for alias \"{}\" in file "
 "\"{}\""
 msgstr ""
-"Trūkst atribūta „value_help” pieprasītajai vērtībai aizstājvārdam „{}” failā "
+"Trūkst atribūta „value_help” pieprasītajai vērtībai aizstājvārdam „{}” datnē "
 "„{}”"
 
 #: cmdline_aliases.cpp:724
 #, c++-format
 msgid ""
 "Unknown attribute \"{}\" of command \"{}\" in file \"{}\" on line {}: {}"
-msgstr "Nezināms atribūts „{}” komandai „{}” failā „{}” rindā {}: {}"
+msgstr "Nezināms atribūts „{}” komandai „{}” datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:740
 #, c++-format
 msgid ""
 "Missing attribute \"attached_command\" for command \"{}\" in file \"{}\""
-msgstr "Trūkst atribūta „attached_command” komandai „{}” failā „{}”"
+msgstr "Trūkst atribūta „attached_command” komandai „{}” datnē „{}”"
 
 #: cmdline_aliases.cpp:775
 #, c++-format
 msgid "Bad value type in file \"{}\" on line {}: {}"
-msgstr "Slikts vērtības tips failā „{}” rindā {}: {}"
+msgstr "Slikts vērtības tips datnē „{}” rindā {}: {}"
 
 #: cmdline_aliases.cpp:788
 #, c++-format
 msgid "Syntax error in file \"{}\" on line {}:"
-msgstr "Sintakses kļūda failā „{}” rindā {}:"
+msgstr "Sintakses kļūda datnē „{}” rindā {}:"
 
 #: commands/advisory/advisory.cpp:36
 msgid "Manage advisories"
@@ -471,30 +471,30 @@ msgstr "Neizdevās iztīrīt repozitorija kešatmiņu ceļā „{0}”: {1}"
 #: commands/clean/clean.cpp:177
 #, c++-format
 msgid "Cache directory \"{}\" does not exist. Nothing to clean."
-msgstr "Kešatmiņas direktorija „{}” neeksistē. Nav ko tīrīt."
+msgstr "Kešatmiņas mape „{}” neeksistē. Nav ko tīrīt."
 
 #: commands/clean/clean.cpp:182
 #, c++-format
 msgid "Cannot iterate cache directory \"{}\": {}"
-msgstr "Nevar pārlasīt kešatmiņas direktoriju „{}”: {}"
+msgstr "Nevar pārlasīt kešatmiņas mapi „{}”: {}"
 
 #. Note for translators: The argument is a counter.
 #: commands/clean/clean.cpp:189
 #, c++-format
 msgid "{} file"
 msgid_plural "{} files"
-msgstr[0] "{} failu"
-msgstr[1] "{} fails"
-msgstr[2] "{} faili"
+msgstr[0] "{} datņu"
+msgstr[1] "{} datne"
+msgstr[2] "{} datnes"
 
 #. Note for translators: The argument is a counter.
 #: commands/clean/clean.cpp:193
 #, c++-format
 msgid "{} directory"
 msgid_plural "{} directories"
-msgstr[0] "{} direktoriju"
-msgstr[1] "{} direktorija"
-msgstr[2] "{} direktorijas"
+msgstr[0] "{} mapju"
+msgstr[1] "{} mape"
+msgstr[2] "{} mapes"
 
 #. Note for translators: The first two arguments are "{} files" and
 #. "{} directories" translated above. The third and forth arguments are
@@ -765,7 +765,7 @@ msgstr "Saglabāšanai atlasītas vairākas transakcijas, atļauta tikai viena."
 #: commands/history/history_store.cpp:80
 #, c++-format
 msgid "File \"{}\" already exists, it will be overwritten.\n"
-msgstr "Fails „{}” jau eksistē, tas tiks pārrakstīts.\n"
+msgstr "Datne „{}” jau eksistē, tā tiks pārrakstīta.\n"
 
 #: commands/history/transaction_id.cpp:32
 #, c++-format
@@ -989,7 +989,7 @@ msgstr "Sistēma nav gatava bezsaistes transakcijai."
 #: commands/offline/offline.cpp:441
 #, c++-format
 msgid "Data directory {} does not exist."
-msgstr "Datu direktorija {} neeksistē."
+msgstr "Datu mape {} neeksistē."
 
 #: commands/offline/offline.cpp:466
 #, c++-format
@@ -1019,7 +1019,7 @@ msgstr ""
 
 #: commands/offline/offline.cpp:545
 msgid "Trigger file does not exist. Exiting."
-msgstr "Trigera fails neeksistē. Iziet."
+msgstr "Trigera datne neeksistē. Iziet."
 
 #: commands/offline/offline.cpp:549
 msgid "Another offline transaction tool is running. Exiting."
@@ -1137,8 +1137,8 @@ msgid ""
 "If searching for a file, try specifying the full path or using a wildcard "
 "prefix (\"*/\") at the beginning."
 msgstr ""
-"Ja meklējat failu, mēģiniet norādīt pilnu ceļu vai sākumā lietot "
-"aizstājējzīmes priedēkli („*/”)."
+"Ja meklējat datni, mēģiniet norādīt pilnu ceļu vai sākumā lietot "
+"aizstājējzīmes prefiksu („*/”)."
 
 #: commands/reinstall/reinstall.cpp:40
 msgid "Reinstall software"
@@ -1181,7 +1181,7 @@ msgstr ""
 
 #: commands/replay/replay.cpp:38
 msgid "Replay a transaction that was previously stored to a directory"
-msgstr "Atkārtot transakciju, kas iepriekš saglabāta direktorijā"
+msgstr "Atkārtot transakciju, kas iepriekš saglabāta mapē"
 
 #: commands/repo/arguments.hpp:35
 msgid "Show all repositories."
@@ -1554,7 +1554,7 @@ msgid ""
 msgstr ""
 "Transakcija saglabāta veikšanai bezsaistē. Palaidiet `dnf5 offline reboot`, "
 "lai pārstartētu un veiktu transakciju. Lai atceltu transakciju un dzēstu "
-"lejupielādētos failus, lietojiet `dnf5 offline clean`."
+"lejupielādētās datnes, lietojiet `dnf5 offline clean`."
 
 #: context.cpp:565
 msgid "Running transaction"
@@ -1648,7 +1648,7 @@ msgstr "Kļūda {} skriptletā: {}"
 
 #: context.cpp:1238
 msgid "Verify package files"
-msgstr "Pārbaudīt pakotnes failus"
+msgstr "Pārbaudīt pakotnes datnes"
 
 #: library.cpp:33
 #, c++-format
@@ -1687,7 +1687,7 @@ msgstr "Drukāt palīdzību"
 
 #: main.cpp:191
 msgid "Configuration file location"
-msgstr "Konfigurācijas faila atrašanās vieta"
+msgstr "Konfigurācijas datnes atrašanās vieta"
 
 #: main.cpp:199
 msgid ""
@@ -1737,7 +1737,7 @@ msgid ""
 "              they do not override it. However, specifying an empty value "
 "(e.g. --setopt=tsflags=) will clear the option."
 msgstr ""
-"Pārrakstīt konfigurācijas faila konfigurācijas opciju. Lai pārrakstītu "
+"Pārrakstīt konfigurācijas datnes konfigurācijas opciju. Lai pārrakstītu "
 "repozitoriju konfigurācijas opcijas, kā\n"
 "              <option> lietojiet repoid.option. Tādu konfigurācijas opciju "
 "kā excludepkgs, includepkgs, installonlypkgs un tsflags vērtības tiek "
@@ -1847,7 +1847,7 @@ msgid ""
 "Don't install files that are marked as documentation (which includes man "
 "pages and texinfo documents)"
 msgstr ""
-"Neinstalēt failus, kas atzīmēti kā dokumentācija (tostarp man lapas un "
+"Neinstalēt datnes, kas atzīmētas kā dokumentācija (tostarp man lapas un "
 "texinfo dokumentus)"
 
 #: main.cpp:509
@@ -1928,17 +1928,17 @@ msgstr ""
 
 #: main.cpp:676
 msgid "override the value of $releasever in config and repo files"
-msgstr "pārrakstīt $releasever vērtību konfigurācijas un repozitoriju failos"
+msgstr "pārrakstīt $releasever vērtību konfigurācijas un repozitoriju datnēs"
 
 #: main.cpp:689
 msgid "override the value of $releasever_major in config and repo files"
 msgstr ""
-"pārrakstīt $releasever_major vērtību konfigurācijas un repozitoriju failos"
+"pārrakstīt $releasever_major vērtību konfigurācijas un repozitoriju datnēs"
 
 #: main.cpp:702
 msgid "override the value of $releasever_minor in config and repo files"
 msgstr ""
-"pārrakstīt $releasever_minor vērtību konfigurācijas un repozitoriju failos"
+"pārrakstīt $releasever_minor vērtību konfigurācijas un repozitoriju datnēs"
 
 #: main.cpp:715
 msgid ""
@@ -1950,7 +1950,7 @@ msgstr ""
 
 #: main.cpp:729
 msgid "Dump detailed solving results into files"
-msgstr "Izmest detalizētus atrisināšanas rezultātus failos"
+msgstr "Izmest detalizētus atrisināšanas rezultātus datnēs"
 
 #: main.cpp:738
 msgid "Print main configuration values to stdout"
@@ -1981,7 +1981,7 @@ msgstr "Piespiedu kārtā lietot citu arhitektūru."
 
 #: main.cpp:844
 msgid "Skip acquiring file locks, such as the lock on the system repository"
-msgstr "Neiegūt failu slēgumus, piemēram, sistēmas repozitorija slēgumu"
+msgstr "Neiegūt datņu slēgumus, piemēram, sistēmas repozitorija slēgumu"
 
 #: main.cpp:859
 msgid "Software Management Commands:"
@@ -2150,7 +2150,7 @@ msgstr "{}, lai atļautu noņemt instalētās pakotnes problēmu atrisināšanai
 #: main.cpp:1370
 #, c++-format
 msgid "{} to load additional filelists metadata"
-msgstr "{}, lai ielādētu papildu failu sarakstu metadatus"
+msgstr "{}, lai ielādētu papildu datņu sarakstu metadatus"
 
 #: main.cpp:1377
 #, c++-format
@@ -2237,7 +2237,7 @@ msgstr "Arguments ir pieejams komandām: {}. (Tas jānorāda aiz komandas.)"
 
 #: main.cpp:1652
 msgid "No read/execute access in current directory, moving to /"
-msgstr "Pašreizējā direktorijā nav lasīšanas/izpildes piekļuves, pāriet uz /"
+msgstr "Pašreizējā mapē nav lasīšanas/izpildes piekļuves, pāriet uz /"
 
 #: main.cpp:1694
 #, c++-format
@@ -2245,7 +2245,7 @@ msgid ""
 "{}. Dropping all logs. To redirect the log file location use the \"logdir\" "
 "configuration option."
 msgstr ""
-"{}. Visi žurnāli tiek atmesti. Lai mainītu žurnālfaila atrašanās vietu, "
+"{}. Visi žurnāli tiek atmesti. Lai mainītu žurnāldatnes atrašanās vietu, "
 "lietojiet konfigurācijas opciju „logdir”."
 
 #: main.cpp:1759
@@ -2352,8 +2352,8 @@ msgid ""
 "packages commonly modify these directories."
 msgstr ""
 "Uz /usr tiks izveidots pagaidu pārklājums, kas pārstartējot tiks atmests. "
-"Ņemiet vērā, ka izmaiņas /etc un /var saglabāsies, un pakotnes šīs "
-"direktorijas bieži maina."
+"Ņemiet vērā, ka izmaiņas /etc un /var saglabāsies, un pakotnes šīs mapes "
+"bieži maina."
 
 #: main.cpp:1968
 #, c++-format

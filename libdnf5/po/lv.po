@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-21 13:18+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-11 17:08+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5/lv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: advisory/advisory.cpp:81
 #, c++-format
@@ -26,7 +26,7 @@ msgid ""
 "advisory prefix \"{}\""
 msgstr ""
 "Slikts libsolv id paziņojumam „{}”, atrisināmā nosaukumam „{}” nav "
-"paziņojuma priedēkļa „{}”"
+"paziņojuma prefiksa „{}”"
 
 #: advisory/advisory_collection.cpp:94
 msgid "This libdnf5 does not support modularity"
@@ -428,7 +428,7 @@ msgstr ""
 #: base/log_event.cpp:353
 #, c++-format
 msgid "Cannot parse file: '{0}': {1}.\n"
-msgstr "Nevar parsēt failu: „{0}”: {1}.\n"
+msgstr "Nevar parsēt datni: „{0}”: {1}.\n"
 
 #: base/log_event.cpp:360
 #, c++-format
@@ -832,37 +832,38 @@ msgstr[2] ""
 
 #: base/vendor_change_manager.cpp:115
 msgid "{func}(): Cannot create directory: {path}: {msg}"
-msgstr "{func}(): nevar izveidot direktoriju: {path}: {msg}"
+msgstr "{func}(): nevar izveidot mapi: {path}: {msg}"
 
 #: base/vendor_change_manager.cpp:164
 msgid "{func}(): Cannot remove file: {path}: {msg}"
-msgstr "{func}(): nevar noņemt failu: {path}: {msg}"
+msgstr "{func}(): nevar noņemt datni: {path}: {msg}"
 
 #: base/vendor_change_manager.cpp:170
 msgid "{func}(): File does not exist: {path}"
-msgstr "{func}(): fails neeksistē: {path}"
+msgstr "{func}(): datne neeksistē: {path}"
 
 #: base/vendor_change_manager.cpp:259
 msgid "{func}(): Cannot remove existing policy file: {path}"
-msgstr "{func}(): nevar noņemt esošo politikas failu: {path}"
+msgstr "{func}(): nevar noņemt esošo politikas datni: {path}"
 
 #: base/vendor_change_manager.cpp:271
 msgid "{func}(): Cannot create file: {path}"
-msgstr "{func}(): nevar izveidot failu: {path}"
+msgstr "{func}(): nevar izveidot datni: {path}"
 
 #: base/vendor_change_manager.cpp:288
 msgid "{func}(): Cannot write to file: {path}"
-msgstr "{func}(): nevar rakstīt failā: {path}"
+msgstr "{func}(): nevar rakstīt datnē: {path}"
 
 #: base/vendor_change_manager.cpp:325
 msgid "{func}(): Base filename cannot be empty"
-msgstr "{func}(): bāzes faila nosaukums nevar būt tukšs"
+msgstr "{func}(): bāzes datnes nosaukums nevar būt tukšs"
 
 #: base/vendor_change_manager.cpp:331
 msgid ""
 "{func}(): Base filename must not contain path components: {base_filename}"
 msgstr ""
-"{func}(): bāzes faila nosaukumā nedrīkst būt ceļa komponentu: {base_filename}"
+"{func}(): bāzes datnes nosaukumā nedrīkst būt ceļa komponentu: "
+"{base_filename}"
 
 #: base/vendor_change_manager.cpp:461
 msgid "{func}(): Path must have .conf extension: {path}"
@@ -892,22 +893,21 @@ msgstr "Vaicājumā jābūt tieši vienam objektam."
 
 #: common/xdg.cpp:43
 msgid "get_user_home_dir(): Cannot determine the user's home directory"
-msgstr "get_user_home_dir(): nevar noteikt lietotāja mājas direktoriju"
+msgstr "get_user_home_dir(): nevar noteikt lietotāja mājas mapi"
 
 #: common/xdg.cpp:98
 msgid "get_user_runtime_dir(): Cannot determine the user's runtime directory"
-msgstr ""
-"get_user_runtime_dir(): nevar noteikt lietotāja izpildlaika direktoriju"
+msgstr "get_user_runtime_dir(): nevar noteikt lietotāja izpildlaika mapi"
 
 #: comps/environment/environment.cpp:361
 #, c++-format
 msgid "Failed to save xml document for environment \"{}\" to file \"{}\": {}"
-msgstr "Neizdevās saglabāt vides „{}” XML dokumentu failā „{}”: {}"
+msgstr "Neizdevās saglabāt vides „{}” XML dokumentu datnē „{}”: {}"
 
 #: comps/group/group.cpp:354
 #, c++-format
 msgid "Failed to save xml document for group \"{}\" to file \"{}\": {}"
-msgstr "Neizdevās saglabāt grupas „{}” XML dokumentu failā „{}”: {}"
+msgstr "Neizdevās saglabāt grupas „{}” XML dokumentu datnē „{}”: {}"
 
 #: comps/group/package.cpp:118 comps/group/package.cpp:121
 #, c++-format
@@ -951,17 +951,17 @@ msgstr "Sadaļā „{}” nav opcijas „{}”"
 #: conf/config_parser.cpp:96
 #, c++-format
 msgid "Configuration file \"{}\" not found"
-msgstr "Konfigurācijas fails „{}” nav atrasts"
+msgstr "Konfigurācijas datne „{}” nav atrasta"
 
 #: conf/config_parser.cpp:99
 #, c++-format
 msgid "Unable to access configuration file \"{}\""
-msgstr "Nevar piekļūt konfigurācijas failam „{}”"
+msgstr "Nevar piekļūt konfigurācijas datnei „{}”"
 
 #: conf/config_parser.cpp:102
 #, c++-format
 msgid "Error in configuration file \"{}\""
-msgstr "Kļūda konfigurācijas failā „{}”"
+msgstr "Kļūda konfigurācijas datnē „{}”"
 
 #: conf/option_binds.cpp:29
 #, c++-format
@@ -1061,7 +1061,7 @@ msgstr "Mainīgais „{}” ir tikai lasāms"
 
 #: logger/rotating_file_logger.cpp:75
 msgid "Cannot open log file"
-msgstr "Nevar atvērt žurnālfailu"
+msgstr "Nevar atvērt žurnāldatni"
 
 #: module/module_db.cpp:76 module/module_db.cpp:85 module/module_sack.cpp:767
 #, c++-format
@@ -1159,11 +1159,11 @@ msgstr "get_unique_id(): SHA256 aprēķins neizdevās"
 
 #: repo/file_downloader.cpp:154
 msgid "Cannot download files, cacheonly option is activated."
-msgstr "Nevar lejupielādēt failus, aktivizēta opcija cacheonly."
+msgstr "Nevar lejupielādēt datnes, aktivizēta opcija cacheonly."
 
 #: repo/file_downloader.cpp:216
 msgid "Failed to download files"
-msgstr "Neizdevās lejupielādēt failus"
+msgstr "Neizdevās lejupielādēt datnes"
 
 #: repo/librepo.cpp:84
 msgid ""
@@ -1244,13 +1244,13 @@ msgstr "Neizdevās ielādēt XML comps „{}”: {}"
 msgid "Failed to load RPM \"{}\": {}"
 msgstr "Neizdevās ielādēt RPM „{}”: {}"
 
-#: repo/repo_cache.cpp:255
+#: repo/repo_cache.cpp:265
 msgid "Unable to determine id of the repository in the cache."
 msgstr "Nevar noteikt kešatmiņā esošā repozitorija id."
 
 #: repo/repo_cache_private.hpp:59
 msgid "Empty path to the repository cache directory."
-msgstr "Tukšs ceļš uz repozitorija kešatmiņas direktoriju."
+msgstr "Tukšs ceļš uz repozitorija kešatmiņas mapi."
 
 #: repo/repo_config_override.cpp:69
 #, c++-format
@@ -1260,17 +1260,17 @@ msgstr "Nevar iestatīt opciju „{}” repozitorijam „{}”: {}"
 #: repo/repo_config_override.cpp:84
 #, c++-format
 msgid "Cannot create directory \"{}\": {}"
-msgstr "Nevar izveidot direktoriju „{}”: {}"
+msgstr "Nevar izveidot mapi „{}”: {}"
 
 #: repo/repo_config_override.cpp:136 repo/repo_config_override.cpp:143
 #, c++-format
 msgid "Cannot write to file \"{}\": {}"
-msgstr "Nevar rakstīt failā „{}”: {}"
+msgstr "Nevar rakstīt datnē „{}”: {}"
 
 #: repo/repo_config_override.cpp:157
 #, c++-format
 msgid "Cannot set permissions on file \"{}\": {}"
-msgstr "Nevar iestatīt faila „{}” atļaujas: {}"
+msgstr "Nevar iestatīt datnes „{}” atļaujas: {}"
 
 #: repo/repo_downloader.cpp:224
 #, c++-format
@@ -1401,7 +1401,7 @@ msgstr ""
 #, c++-format
 msgid ""
 "An error occurred when parsing the temporary files memory file at '{}': {}"
-msgstr "Parsējot pagaidu failu atmiņas failu „{}”, radās kļūda: {}"
+msgstr "Parsējot pagaidu datņu atmiņas datni „{}”, radās kļūda: {}"
 
 #: rpm/arch.cpp:50
 msgid "Failed to execute uname()"
@@ -1468,7 +1468,7 @@ msgstr "Neizdevās importēt publisko atslēgu „{}” rpmdb: {}"
 #: rpm/transaction.cpp:116
 #, c++-format
 msgid "Cannot set root directory \"{}\""
-msgstr "Nevar iestatīt saknes direktoriju „{}”"
+msgstr "Nevar iestatīt saknes mapi „{}”"
 
 #: rpm/transaction.cpp:127
 #, c-format
@@ -1477,7 +1477,7 @@ msgstr "Kļūda %i, atverot RPM datubāzi"
 
 #: rpm/transaction.cpp:136
 msgid "The rpmdbCookie() function did not return cookie of rpm database."
-msgstr "Funkcija rpmdbCookie() neatgrieza RPM datubāzes sīkfailu."
+msgstr "Funkcija rpmdbCookie() neatgrieza RPM datubāzes sīkdatni."
 
 #: rpm/transaction.cpp:228
 #, c++-format
@@ -1501,24 +1501,24 @@ msgstr "Neizdevās sakārtot RPM transakciju."
 msgid ""
 "Failed to set scriptlet output file, cannot duplicate file descriptor: {}"
 msgstr ""
-"Neizdevās iestatīt skriptleta izvades failu, nevar dublēt faila deskriptoru: "
-"{}"
+"Neizdevās iestatīt skriptleta izvades datni, nevar dublēt datnes "
+"deskriptoru: {}"
 
 #: rpm/transaction.cpp:291
 #, c++-format
 msgid "Failed to set scriptlet output file, cannot open file \"{}\": {}"
 msgstr ""
-"Neizdevās iestatīt skriptleta izvades failu, nevar atvērt failu „{}”: {}"
+"Neizdevās iestatīt skriptleta izvades datni, nevar atvērt datni „{}”: {}"
 
 #: rpm/transaction.cpp:312
 #, c++-format
 msgid "Failed to read package header, cannot open file \"{}\": {}"
-msgstr "Neizdevās nolasīt pakotnes galveni, nevar atvērt failu „{}”: {}"
+msgstr "Neizdevās nolasīt pakotnes galveni, nevar atvērt datni „{}”: {}"
 
 #: rpm/transaction.cpp:329
 #, c++-format
 msgid "Failed to read package header from file \"{}\""
-msgstr "Neizdevās nolasīt pakotnes galveni no faila „{}”"
+msgstr "Neizdevās nolasīt pakotnes galveni no datnes „{}”"
 
 #: rpm/transaction.cpp:342
 msgid "Cannot init rpm database iterator"
@@ -1558,7 +1558,7 @@ msgstr "Nevar instalēt pakotni „{}”"
 #: rpm/versionlock_config.cpp:259
 #, c++-format
 msgid "Error parsing versionlock file \"{}\": {}"
-msgstr "Kļūda, parsējot versionlock failu „{}”: {}"
+msgstr "Kļūda, parsējot versionlock datni „{}”: {}"
 
 #: rpm/versionlock_config.cpp:297 system/state.cpp:615
 #, c++-format
@@ -1579,12 +1579,12 @@ msgstr "Debugsolver datu ierakstīšana „{}” neizdevās: {}"
 #: solv/vendor_change_manager.cpp:357
 #, c++-format
 msgid "Missing \"version\" key in \"{}\""
-msgstr "Trūkst atslēgas „version” failā „{}”"
+msgstr "Trūkst atslēgas „version” datnē „{}”"
 
 #: solv/vendor_change_manager.cpp:369
 #, c++-format
 msgid "Unsupported version \"{}\" in \"{}\". Supported versions: {}"
-msgstr "Neatbalstīta versija „{}” failā „{}”. Atbalstītās versijas: {}"
+msgstr "Neatbalstīta versija „{}” datnē „{}”. Atbalstītās versijas: {}"
 
 #: solv/vendor_change_manager.cpp:380
 #, c++-format
@@ -1599,7 +1599,7 @@ msgstr ""
 #: solv/vendor_change_manager.cpp:509 solv/vendor_change_manager.cpp:734
 #, c++-format
 msgid "Unknown key '{}' in \"{}\" on line {}"
-msgstr "Nezināma atslēga „{}” failā „{}” rindā {}"
+msgstr "Nezināma atslēga „{}” datnē „{}” rindā {}"
 
 #: solv/vendor_change_manager.cpp:419
 #, c++-format
@@ -1615,7 +1615,7 @@ msgid ""
 "Filter \"cmdline_repo\" is only allowed in the 'incoming_packages' section. "
 "Error in \"{}\" in table starting on line {}"
 msgstr ""
-"Filtrs „cmdline_repo” atļauts tikai sadaļā „incoming_packages”. Kļūda failā "
+"Filtrs „cmdline_repo” atļauts tikai sadaļā „incoming_packages”. Kļūda datnē "
 "„{}” tabulā, kas sākas rindā {}"
 
 #: solv/vendor_change_manager.cpp:467
@@ -1623,19 +1623,19 @@ msgstr ""
 msgid ""
 "Missing package filter definition in \"{}\" in table starting on line {}"
 msgstr ""
-"Trūkst pakotņu filtra definīcijas failā „{}” tabulā, kas sākas rindā {}"
+"Trūkst pakotņu filtra definīcijas datnē „{}” tabulā, kas sākas rindā {}"
 
 #: solv/vendor_change_manager.cpp:498
 #, c++-format
 msgid ""
 "Unsupported comparator \"{}\" for vendor definition in \"{}\" on line {}"
 msgstr ""
-"Neatbalstīts salīdzinātājs „{}” ražotāja definīcijai failā „{}” rindā {}"
+"Neatbalstīts salīdzinātājs „{}” ražotāja definīcijai datnē „{}” rindā {}"
 
 #: solv/vendor_change_manager.cpp:519
 #, c++-format
 msgid "Missing 'vendor' key in \"{}\" in table starting on line {}"
-msgstr "Trūkst atslēgas „vendor” failā „{}” tabulā, kas sākas rindā {}"
+msgstr "Trūkst atslēgas „vendor” datnē „{}” tabulā, kas sākas rindā {}"
 
 #: solv/vendor_change_manager.cpp:532
 #, c++-format
@@ -1643,13 +1643,13 @@ msgid ""
 "Invalid regex vendor pattern \"{}\" in \"{}\" in table starting on line {}: "
 "{}"
 msgstr ""
-"Nederīgs ražotāja regulārās izteiksmes šablons „{}” failā „{}” tabulā, kas "
+"Nederīgs ražotāja regulārās izteiksmes šablons „{}” datnē „{}” tabulā, kas "
 "sākas rindā {}: {}"
 
 #: solv/vendor_change_manager.cpp:560
 #, c++-format
 msgid "Bad value type in \"{}\" on line {}: {}"
-msgstr "Slikts vērtības tips failā „{}” rindā {}: {}"
+msgstr "Slikts vērtības tips datnē „{}” rindā {}: {}"
 
 #: solv/vendor_change_manager.cpp:566
 #, c++-format
@@ -1677,7 +1677,7 @@ msgstr ""
 #: solv/vendor_change_manager.cpp:676
 #, c++-format
 msgid "Unknown 'comparator' \"{}\" in \"{}\" on line {}"
-msgstr "Nezināms „comparator” „{}” failā „{}” rindā {}"
+msgstr "Nezināms „comparator” „{}” datnē „{}” rindā {}"
 
 #: solv/vendor_change_manager.cpp:680
 #, c++-format
@@ -1690,17 +1690,17 @@ msgstr ""
 #: solv/vendor_change_manager.cpp:719
 #, c++-format
 msgid "Unknown 'filter' \"{}\" in \"{}\" on line {}"
-msgstr "Nezināms „filter” „{}” failā „{}” rindā {}"
+msgstr "Nezināms „filter” „{}” datnē „{}” rindā {}"
 
 #: solv/vendor_change_manager.cpp:740
 #, c++-format
 msgid "Missing 'filter' key in \"{}\" for table entry on line {}"
-msgstr "Trūkst atslēgas „filter” failā „{}” tabulas ierakstam rindā {}"
+msgstr "Trūkst atslēgas „filter” datnē „{}” tabulas ierakstam rindā {}"
 
 #: solv/vendor_change_manager.cpp:745
 #, c++-format
 msgid "Missing 'value' key in \"{}\" for table entry on line {}"
-msgstr "Trūkst atslēgas „value” failā „{}” tabulas ierakstam rindā {}"
+msgstr "Trūkst atslēgas „value” datnē „{}” tabulas ierakstam rindā {}"
 
 #: solv/vendor_change_manager.cpp:752
 #, c++-format
@@ -1709,7 +1709,7 @@ msgid ""
 "support comparator \"{}\". Only the default \"EXACT\" comparator is allowed "
 "for this filter"
 msgstr ""
-"Filtrs „cmdline_repo” failā „{}” tabulā, kas sākas rindā {}, neatbalsta "
+"Filtrs „cmdline_repo” datnē „{}” tabulā, kas sākas rindā {}, neatbalsta "
 "salīdzinātāju „{}”. Šim filtram atļauts tikai noklusējuma salīdzinātājs "
 "„EXACT”"
 
@@ -1719,7 +1719,7 @@ msgid ""
 "Invalid 'value' \"{}\" in \"{}\" in table starting on line {}. Only "
 "\"true\", \"1\", \"false\", \"0\" are supported"
 msgstr ""
-"Nederīga „value” „{}” failā „{}” tabulā, kas sākas rindā {}. Atbalstīti "
+"Nederīga „value” „{}” datnē „{}” tabulā, kas sākas rindā {}. Atbalstīti "
 "tikai „true”, „1”, „false”, „0”"
 
 #: solv/vendor_change_manager.cpp:779 solv/vendor_change_manager.cpp:790
@@ -1728,19 +1728,19 @@ msgid ""
 "Filter \"{}\" in \"{}\" in table starting on line {} does not support "
 "comparator \"{}\""
 msgstr ""
-"Filtrs „{}” failā „{}” tabulā, kas sākas rindā {}, neatbalsta salīdzinātāju "
+"Filtrs „{}” datnē „{}” tabulā, kas sākas rindā {}, neatbalsta salīdzinātāju "
 "„{}”"
 
 #: solv/vendor_change_manager.cpp:806
 #, c++-format
 msgid "Invalid epoch value \"{}\" in \"{}\" in table starting on line {}"
-msgstr "Nederīga epohas vērtība „{}” failā „{}” tabulā, kas sākas rindā {}"
+msgstr "Nederīga epohas vērtība „{}” datnē „{}” tabulā, kas sākas rindā {}"
 
 #: solv/vendor_change_manager.cpp:821
 #, c++-format
 msgid "Invalid regex \"{}\" in \"{}\" in table starting on line {}: {}"
 msgstr ""
-"Nederīga regulārā izteiksme „{}” failā „{}” tabulā, kas sākas rindā {}: {}"
+"Nederīga regulārā izteiksme „{}” datnē „{}” tabulā, kas sākas rindā {}: {}"
 
 #: solv/vendor_change_manager.cpp:873
 msgid "Unexpected end of input"
@@ -1760,7 +1760,7 @@ msgstr "Gaidīja „{}”, bet atrada „{}”"
 #, c++-format
 msgid "Compact vendor change policy parse error in \"{}\" at position {}"
 msgstr ""
-"Kompaktās ražotāja maiņas politikas parsēšanas kļūda failā „{}” pozīcijā {}"
+"Kompaktās ražotāja maiņas politikas parsēšanas kļūda datnē „{}” pozīcijā {}"
 
 #: solv/vendor_change_manager.cpp:956
 msgid "Expected package filter after '@'"
@@ -1790,7 +1790,7 @@ msgstr "Nepabeigta pēdiņās iekļauta virkne"
 
 #: solv/vendor_change_manager.cpp:1101
 msgid "Expected direction prefix 'in', 'out', or 'eq'"
-msgstr "Gaidīja virziena priedēkli „in”, „out” vai „eq”"
+msgstr "Gaidīja virziena prefiksu „in”, „out” vai „eq”"
 
 #: solv/vendor_change_manager.cpp:1165
 msgid ""
@@ -1798,7 +1798,7 @@ msgid ""
 "*, =*, =~; optionally prefixed with ! and/or i"
 msgstr ""
 "Gaidīja salīdzināšanas operatoru: relāciju (<, <=, >, >=) vai virkņu (=, ^, "
-"$, *, =*, =~; pēc izvēles ar priedēkli ! un/vai i"
+"$, *, =*, =~; pēc izvēles ar prefiksu ! un/vai i"
 
 #: solv/vendor_change_manager.cpp:1230
 msgid ""
@@ -1883,7 +1883,7 @@ msgstr "{} stāvoklis „{}” nav atrasts."
 #, c++-format
 msgid "Loading system state TOML file {} failed (see dnf5-system-state(7)): {}"
 msgstr ""
-"Sistēmas stāvokļa TOML faila {} ielāde neizdevās (skatiet dnf5-system-"
+"Sistēmas stāvokļa TOML datnes {} ielāde neizdevās (skatiet dnf5-system-"
 "state(7)): {}"
 
 #: system/state.cpp:650
@@ -1924,7 +1924,7 @@ msgstr "Neizdevās ievietot ierakstu vēstures datubāzes tabulā „item”"
 
 #: transaction/offline.cpp:212
 msgid "error reading offline state file"
-msgstr "kļūda, nolasot bezsaistes stāvokļa failu"
+msgstr "kļūda, nolasot bezsaistes stāvokļa datni"
 
 #: transaction/offline.cpp:217
 msgid "incompatible version of state data"
@@ -2204,7 +2204,7 @@ msgstr "Neizdevās vaicāt bootc sistēmas statusu: {}"
 
 #: utils/bootc.cpp:91
 msgid "Failed to stat /usr filesystem"
-msgstr "Neizdevās izpildīt stat /usr failu sistēmai"
+msgstr "Neizdevās izpildīt stat /usr datņu sistēmai"
 
 #: utils/bootc.cpp:127
 #, c++-format
@@ -2231,55 +2231,55 @@ msgstr "Neizdevās atkārtoti montēt /usr lasīšanai un rakstīšanai: {}"
 
 #: utils/fs/file.cpp:87
 msgid "cannot open file"
-msgstr "nevar atvērt failu"
+msgstr "nevar atvērt datni"
 
 #: utils/fs/file.cpp:100
 msgid "cannot open file from fd"
-msgstr "nevar atvērt failu no fd"
+msgstr "nevar atvērt datni no fd"
 
 #: utils/fs/file.cpp:110
 msgid "cannot close file"
-msgstr "nevar aizvērt failu"
+msgstr "nevar aizvērt datni"
 
 #: utils/fs/file.cpp:140 utils/fs/file.cpp:169
 msgid "error reading file"
-msgstr "kļūda, nolasot failu"
+msgstr "kļūda, nolasot datni"
 
 #: utils/fs/file.cpp:155 utils/fs/file.cpp:181
 msgid "error writing file"
-msgstr "kļūda, rakstot failu"
+msgstr "kļūda, rakstot datni"
 
 #: utils/fs/file.cpp:190
 msgid "error flushing file"
-msgstr "kļūda, izskalojot failu"
+msgstr "kļūda, izskalojot datni"
 
 #: utils/fs/file.cpp:199
 msgid "error seeking in file"
-msgstr "kļūda, pārvietojoties failā"
+msgstr "kļūda, pārvietojoties datnē"
 
 #: utils/fs/file.cpp:210
 msgid "error retrieving file position"
-msgstr "kļūda, iegūstot pozīciju failā"
+msgstr "kļūda, iegūstot pozīciju datnē"
 
 #: utils/fs/file.cpp:296
 msgid "error reading a line from file"
-msgstr "kļūda, nolasot rindu no faila"
+msgstr "kļūda, nolasot rindu no datnes"
 
 #: utils/fs/file.cpp:334
 msgid "error retrieving file descriptor"
-msgstr "kļūda, iegūstot faila deskriptoru"
+msgstr "kļūda, iegūstot datnes deskriptoru"
 
 #: utils/fs/temp.cpp:42
 msgid "cannot create temporary directory"
-msgstr "nevar izveidot pagaidu direktoriju"
+msgstr "nevar izveidot pagaidu mapi"
 
 #: utils/fs/temp.cpp:89
 msgid "cannot create temporary file"
-msgstr "nevar izveidot pagaidu failu"
+msgstr "nevar izveidot pagaidu datni"
 
 #: utils/fs/temp.cpp:142
 msgid "cannot close temporary file"
-msgstr "nevar aizvērt pagaidu failu"
+msgstr "nevar aizvērt pagaidu datni"
 
 #: utils/iniparser.cpp:126
 #, c++-format
@@ -2339,57 +2339,57 @@ msgstr "Neizdevās iegūt slēgumu „{}”"
 
 #: utils/locker.cpp:111
 msgid "File is already open."
-msgstr "Fails jau ir atvērts."
+msgstr "Datne jau ir atvērta."
 
 #: utils/locker.cpp:124
 #, c++-format
 msgid "Failed to open lock file \"{}\""
-msgstr "Neizdevās atvērt slēguma failu „{}”"
+msgstr "Neizdevās atvērt slēguma datni „{}”"
 
 #: utils/locker.cpp:130 utils/locker.cpp:167
 #, c++-format
 msgid "The lock file \"{}\" is not opened"
-msgstr "Slēguma fails „{}” nav atvērts"
+msgstr "Slēguma datne „{}” nav atvērta"
 
 #: utils/locker.cpp:135
 #, c++-format
 msgid "Failed to truncate lock file \"{}\""
-msgstr "Neizdevās saīsināt slēguma failu „{}”"
+msgstr "Neizdevās saīsināt slēguma datni „{}”"
 
 #: utils/locker.cpp:138 utils/locker.cpp:175
 #, c++-format
 msgid "Failed to seek lock file \"{}\""
-msgstr "Neizdevās pārvietoties slēguma failā „{}”"
+msgstr "Neizdevās pārvietoties slēguma datnē „{}”"
 
 #: utils/locker.cpp:146
 #, c++-format
 msgid "Failed to write to lock file \"{}\""
-msgstr "Neizdevās rakstīt slēguma failā „{}”"
+msgstr "Neizdevās rakstīt slēguma datnē „{}”"
 
 #: utils/locker.cpp:153
 #, c++-format
 msgid "Failed to sync lock file \"{}\""
-msgstr "Neizdevās sinhronizēt slēguma failu „{}”"
+msgstr "Neizdevās sinhronizēt slēguma datni „{}”"
 
 #: utils/locker.cpp:181
 #, c++-format
 msgid "Failed to read from lock file \"{}\""
-msgstr "Neizdevās nolasīt no slēguma faila „{}”"
+msgstr "Neizdevās nolasīt no slēguma datnes „{}”"
 
 #: utils/locker.cpp:194
 #, c++-format
 msgid "The lock file \"{}\" is not locked"
-msgstr "Slēguma fails „{}” nav slēgts"
+msgstr "Slēguma datne „{}” nav slēgta"
 
 #: utils/locker.cpp:207
 #, c++-format
 msgid "Failed to close lock file \"{}\""
-msgstr "Neizdevās aizvērt slēguma failu „{}”"
+msgstr "Neizdevās aizvērt slēguma datni „{}”"
 
 #: utils/locker.cpp:211
 #, c++-format
 msgid "Failed to delete lock file \"{}\""
-msgstr "Neizdevās dzēst slēguma failu „{}”"
+msgstr "Neizdevās dzēst slēguma datni „{}”"
 
 #: utils/sqlite3/sqlite3.cpp:29
 #, c++-format
@@ -2517,4 +2517,4 @@ msgstr "negaidīts bērnprocesa statuss pēc waitpid"
 
 #: utils/system.cpp:33
 msgid "failed to read rpm config files"
-msgstr "neizdevās nolasīt RPM konfigurācijas failus"
+msgstr "neizdevās nolasīt RPM konfigurācijas datnes"

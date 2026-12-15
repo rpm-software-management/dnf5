@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-21 13:18+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-10 09:02+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/dnf5/"
 "libdnf5-cli/lv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: argument_parser.cpp:68
 #, c++-format
@@ -239,6 +239,34 @@ msgstr "Apraksts"
 #: output/packageinfo.cpp:109
 msgid "Vendor"
 msgstr "Ražotājs"
+
+#. Note for translators: Item of the color legend printed after a section
+#. heading in the package list, e.g. "Available packages (available for
+#. reinstall, available for upgrade)". The first "{}" switches the terminal
+#. color on, the second "{}" resets it. Keep both and keep their order;
+#. the text between them is printed in the color used for such packages.
+#: output/pkg_colorizer.cpp:136
+#, c++-format
+msgid "available for {}install{}"
+msgstr "pieejamas {}instalēšanai{}"
+
+#. Note for translators: See "available for {}install{}".
+#: output/pkg_colorizer.cpp:138
+#, c++-format
+msgid "available for {}downgrade{}"
+msgstr "pieejamas {}pazemināšanai{}"
+
+#. Note for translators: See "available for {}install{}".
+#: output/pkg_colorizer.cpp:140
+#, c++-format
+msgid "available for {}reinstall{}"
+msgstr "pieejamas {}pārinstalēšanai{}"
+
+#. Note for translators: See "available for {}install{}".
+#: output/pkg_colorizer.cpp:142
+#, c++-format
+msgid "available for {}upgrade{}"
+msgstr "pieejamas {}jaunināšanai{}"
 
 #: output/search.cpp:45
 msgid " (exact)"

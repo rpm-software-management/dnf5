@@ -3,13 +3,14 @@
 # This file is distributed under the same license as the PACKAGE package.
 # Languages add-on <noreply-addon-languages@weblate.org>, 2026.
 # David Medina <dmedinacpnl@gmail.com>, 2026.
+# naly zzwd <xeanhort007@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-05 09:18+0000\n"
-"Last-Translator: David Medina <dmedinacpnl@gmail.com>\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-08 13:41+0000\n"
+"Last-Translator: naly zzwd <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-copr/ca/>\n"
 "Language: ca\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: copr.cpp:48
 msgid "Copr hub (the web-UI/API server) hostname"
@@ -46,6 +47,15 @@ msgstr ""
 #, c++-format
 msgid "Invalid PROJECT_SPEC format '{}'"
 msgstr "Format «{}» de PROJECTSPEC no vàlid"
+
+#: copr_config.cpp:134
+#, c++-format
+msgid ""
+"vendor_change config: Invalid value \"{}\" (expected \"auto\", \"to-repo\", "
+"\"from-repo\", or a boolean value)"
+msgstr ""
+"configuració vendor_change: el valor «{}» no és vàlid (s'esperava «auto», "
+"«to-repo», «from-repo» o un valor booleà)"
 
 #: copr_constants.hpp:27
 msgid ""
@@ -125,7 +135,122 @@ msgstr ""
 "inhabilita el repositori Copr especificat (si existeix), mantén el fitxer {}/"
 "*.repo; només cal marcar enabled=0"
 
-#: copr_enable.cpp:38
+#: copr_enable.cpp:70
+#, c++-format
+msgid "Failed to save vendor policy file '{}': {}"
+msgstr "No s'ha pogut desar el fitxer de política de proveïdors «{}»: {}"
+
+#: copr_enable.cpp:73
+#, c++-format
+msgid "Saved vendor policy file: {}\n"
+msgstr "S'ha desat el fitxer de política de proveïdors: {}\n"
+
+#: copr_enable.cpp:83
+msgid ""
+"allow packages from these repositories to replace an already installed "
+"package from a different vendor"
+msgstr ""
+"permet que els paquets d'aquests repositoris reemplacin un paquet ja "
+"instal·lat d'un proveïdor diferent"
+
+#: copr_enable.cpp:87
+msgid ""
+"allow a package installed from these repositories to be replaced by a "
+"package from a different vendor"
+msgstr ""
+"permet que un paquet instal·lat d'aquests repositoris sigui reemplaçat per "
+"un paquet d'un proveïdor diferent"
+
+#: copr_enable.cpp:90
+msgid "allow a vendor change in both directions"
+msgstr "permet el canvi de proveïdor en totes dues direccions"
+
+#: copr_enable.cpp:92
+msgid "do not allow a vendor change in either direction"
+msgstr "no permetis el canvi de proveïdor en cap direcció"
+
+#: copr_enable.cpp:143
+#, c++-format
+msgid ""
+"Using --vendor-change for the repositories enabled by this command: {}\n"
+msgstr ""
+"S'utilitza --vendor-change per als repositoris habilitats per aquesta ordre: "
+"{}\n"
+
+#: copr_enable.cpp:148
+#, c++-format
+msgid ""
+"Using the vendor change setting from the Copr configuration (or its default) "
+"for the\n"
+"repositories enabled by this command: {}\n"
+msgstr ""
+"S'utilitza el paràmetre de canvi de proveïdor de la configuració de Copr (o "
+"el valor per defecte)\n"
+"per als repositoris habilitats per aquesta ordre: {}\n"
+
+#: copr_enable.cpp:154
+msgid ""
+"Packages from the repositories enabled by this command can be allowed to\n"
+"replace, or be replaced by, packages from a different vendor during package\n"
+"replacement (upgrade/downgrade/reinstall) operations:\n"
+msgstr ""
+"Es pot permetre que els paquets dels repositoris habilitats per aquesta "
+"ordre\n"
+"reemplacin paquets d'un proveïdor diferent, o en siguin reemplaçats, durant "
+"les\n"
+"operacions de reemplaçament de paquets (actualització/desactualització/"
+"reinstal·lació):\n"
+
+#: copr_enable.cpp:157
+msgid "  1. Do not allow a vendor change in either direction\n"
+msgstr "  1. No permetis el canvi de proveïdor en cap direcció\n"
+
+#: copr_enable.cpp:159
+msgid ""
+"  2. Allow packages from the repositories enabled by this command to\n"
+"     replace an already installed package from a different vendor\n"
+msgstr ""
+"  2. Permet que els paquets dels repositoris habilitats per aquesta ordre\n"
+"     reemplacin un paquet ja instal·lat d'un proveïdor diferent\n"
+
+#: copr_enable.cpp:162
+msgid ""
+"  3. Allow a package installed from the repositories enabled by this\n"
+"     command to be replaced by a package from a different vendor\n"
+msgstr ""
+"  3. Permet que un paquet instal·lat dels repositoris habilitats per "
+"aquesta\n"
+"     ordre sigui reemplaçat per un paquet d'un proveïdor diferent\n"
+
+#: copr_enable.cpp:164
+msgid ""
+"  4. Allow both of the above (vendor change allowed in both directions)\n"
+msgstr ""
+"  4. Permet les dues opcions anteriors (canvi de proveïdor permès en totes "
+"dues direccions)\n"
+
+#: copr_enable.cpp:176
+#, c++-format
+msgid "Enter your choice [1-4, default {}]: "
+msgstr "Introduïu la vostra opció [1-4, per defecte {}]: "
+
+#: copr_enable.cpp:193
+msgid "Invalid choice, please enter a number between 1 and 4.\n"
+msgstr "L'opció no és vàlida; introduïu un número entre 1 i 4.\n"
+
+#: copr_enable.cpp:202
+msgid ""
+"Warning: allow_vendor_change is currently set to true, allowing all vendor "
+"changes.\n"
+"The vendor change policy is saved, but will only be enforced once this "
+"option is changed to false.\n"
+msgstr ""
+"Avís: allow_vendor_change està establert a true, de manera que es permeten "
+"tots els canvis de proveïdor.\n"
+"La política de canvi de proveïdor s'ha desat, però només s'aplicarà quan "
+"aquesta opció es canviï a false.\n"
+
+#: copr_enable.cpp:230
 #, c++-format
 msgid ""
 "download the repository info from a Copr server and install it as a {}/"
@@ -134,13 +259,40 @@ msgstr ""
 "descarregueu la informació del repositori des d'un servidor Copr i "
 "instal·leu-la com a fitxer {}/*.repo"
 
-#: copr_enable.cpp:46
+#: copr_enable.cpp:238
 msgid ""
 "Chroot specified in the NAME-RELEASE-ARCH format, e.g. 'fedora-rawhide-"
 "ppc64le'.  When not specified, the 'dnf copr' command attempts to detect it."
 msgstr ""
 "Chroot especificat en el format NAME-RELEASE-ARCH, p. ex. «fedora-rawhide-"
 "ppc64le».  Quan no s'especifica, l'ordre 'dnf copr' intenta detectar-la."
+
+#: copr_enable.cpp:255
+msgid ""
+"Allow a vendor change for packages of the repositories enabled by this "
+"command, without asking interactively. \"to-repo\" allows packages from "
+"these repositories to replace an already installed package from a different "
+"vendor; \"from-repo\" allows a package installed from these repositories to "
+"be replaced by a package from a different vendor; \"true\" allows both; "
+"\"false\" allows neither; \"auto\" (the default) follows the global "
+"allow_vendor_change setting."
+msgstr ""
+"Permet un canvi de proveïdor per als paquets dels repositoris habilitats per "
+"aquesta ordre, sense preguntar de manera interactiva. «to-repo» permet que "
+"els paquets d'aquests repositoris reemplacin un paquet ja instal·lat d'un "
+"proveïdor diferent; «from-repo» permet que un paquet instal·lat d'aquests "
+"repositoris sigui reemplaçat per un paquet d'un proveïdor diferent; «true» "
+"permet tots dos casos; «false» no en permet cap; «auto» (el valor per "
+"defecte) segueix el paràmetre global allow_vendor_change."
+
+#: copr_enable.cpp:270
+#, c++-format
+msgid ""
+"--vendor-change: Invalid value \"{}\" (expected \"auto\", \"to-repo\", "
+"\"from-repo\", or a boolean value)"
+msgstr ""
+"--vendor-change: el valor «{}» no és vàlid (s'esperava «auto», «to-repo», "
+"«from-repo» o un valor booleà)"
 
 #: copr_list.cpp:53
 msgid "list Copr repositories"
@@ -163,60 +315,67 @@ msgstr ""
 "Elimina el repositori Copr especificat del sistema (elimina el fitxer {}/"
 "*.repo)"
 
-#: copr_repo.cpp:91
+#: copr_repo.cpp:98
 #, c++-format
 msgid "Directory '{}' not found in '{}' Copr project."
 msgstr "No s'ha trobat el directori «{}» al projecte «{}» Copr."
 
-#: copr_repo.cpp:97
+#: copr_repo.cpp:104
 msgid "You can use one of these available directories:"
 msgstr "Podeu utilitzar un d'aquests directoris disponibles:"
 
-#: copr_repo.cpp:113
+#: copr_repo.cpp:120
 msgid "Chroot not found in the given Copr project"
 msgstr "No s'ha trobat el «chroot» en el projecte Copr donat"
 
-#: copr_repo.cpp:115
+#: copr_repo.cpp:122
 msgid "Unable to detect chroot, specify it explicitly."
 msgstr "No s'ha pogut detectar chroot, especifiqueu-lo explícitament."
 
-#: copr_repo.cpp:121
+#: copr_repo.cpp:128
 msgid "We tried to find these repos without a success:"
 msgstr "Intentem trobar aquests repos sense èxit:"
 
-#: copr_repo.cpp:126
+#: copr_repo.cpp:133
 msgid "You can choose one of the available chroots explicitly:"
 msgstr "Podeu triar explícitament un dels chroots disponibles:"
 
-#: copr_repo.cpp:200
+#: copr_repo.cpp:212
 msgid "Can't parse Copr repo spec: "
 msgstr "No es pot analitzar l'especificació de dipòsit Copr: "
 
-#: copr_repo.cpp:344
+#: copr_repo.cpp:372
 #, c++-format
 msgid "Can't remove the {} repo file"
 msgstr "No es pot eliminar el fitxer de dipòsit {}"
 
-#: copr_repo.cpp:347
+#: copr_repo.cpp:375
 #, c++-format
 msgid "Repo file {} successfully removed"
 msgstr "S'ha eliminat el fitxer de publicació {}"
 
-#: copr_repo.cpp:393
+#: copr_repo.cpp:421
 #, c++-format
 msgid "Can't find item {} in {}"
 msgstr "No es pot trobar l'element {} a {}"
 
-#: copr_repo.cpp:449
+#: copr_repo.cpp:478
 #, c++-format
 msgid "Removing old config file '{}'"
 msgstr "Se suprimeix el fitxer de configuració antic «{}»"
 
-#: copr_repo.cpp:452
+#: copr_repo.cpp:481
 msgid "Can't remove"
 msgstr "No es pot eliminar"
 
-#: copr_repo.cpp:526
+#: copr_repo.cpp:518
+#, c++-format
+msgid "copr: Invalid repository id \"{}\": unexpected character '{}'"
+msgstr ""
+"copr: l'identificador de repositori «{}» no és vàlid: el caràcter «{}» és "
+"inesperat"
+
+#: copr_repo.cpp:561
 #, c++-format
 msgid ""
 "Copr repofile '{}' has an old format, fix by re-enabling it $ {} copr enable "
@@ -225,22 +384,42 @@ msgstr ""
 "El fitxer de repòs Copr '{}' té un format antic, esmeneu-lo tornant a "
 "habilitar $ {} copr enable {}"
 
-#: copr_repo.cpp:560
+#: copr_repo.cpp:595
 #, c++-format
 msgid "Repo id '{}' in '{}' is suspicious"
 msgstr "L'identificador de repositori «{}» a «{}» és sospitós"
 
-#: copr_repo.cpp:567
+#: copr_repo.cpp:602
 #, c++-format
 msgid "Repo id '{}' doesn't belong to '{}' repofile"
 msgstr "L'ID del dipòsit «{}» no pertany al fitxer de dipòsits «{}»"
 
-#: copr_repo.cpp:618
+#: copr_repo.cpp:650
+#, c++-format
+msgid "Failed to update vendor policy file '{}': {}"
+msgstr "No s'ha pogut actualitzar el fitxer de política de proveïdors «{}»: {}"
+
+#: copr_repo.cpp:653
+#, c++-format
+msgid "Vendor policy file updated: {}"
+msgstr "S'ha actualitzat el fitxer de política de proveïdors: {}"
+
+#: copr_repo.cpp:672
+#, c++-format
+msgid "Failed to remove vendor policy file '{}': {}"
+msgstr "No s'ha pogut eliminar el fitxer de política de proveïdors «{}»: {}"
+
+#: copr_repo.cpp:675
+#, c++-format
+msgid "Removed vendor policy file: {}"
+msgstr "S'ha eliminat el fitxer de política de proveïdors: {}"
+
+#: copr_repo.cpp:699
 #, c++-format
 msgid "Copr repository '{}' in '{}' disabled."
 msgstr "Repositori Copr «{}» a «{}» desactivat."
 
-#: copr_repo.cpp:632 copr_repo.cpp:657
+#: copr_repo.cpp:719 copr_repo.cpp:751
 #, c++-format
 msgid "Repository '{}' not found on this system"
 msgstr "No s'ha trobat el repositori «{}» en aquest sistema"

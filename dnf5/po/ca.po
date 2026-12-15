@@ -4,15 +4,15 @@
 # Joan Aymà <joan@ayma.cat>, 2024, 2025, 2026.
 # David Medina <dmedinacpnl@gmail.com>, 2025, 2026.
 # Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2025.
-# naly zzwd <xeanhort007@gmail.com>, 2025.
+# naly zzwd <xeanhort007@gmail.com>, 2025, 2026.
 # Evan Goode <egoode@redhat.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-18 20:41+0000\n"
-"Last-Translator: Evan Goode <egoode@redhat.com>\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-07 06:18+0000\n"
+"Last-Translator: naly zzwd <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5/ca/>\n"
 "Language: ca\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
 #: main.cpp:1617
@@ -452,29 +452,28 @@ msgstr "Comprova {} problema/es descobert(s) en {} paquet(s)"
 
 #: commands/clean/clean.cpp:52
 msgid "Delete all cached data from the repositories cache"
-msgstr ""
+msgstr "Suprimeix totes les dades de la memòria cau dels repositoris"
 
 #: commands/clean/clean.cpp:53
-#, fuzzy
-#| msgid "List packages recently added into the repositories."
 msgid "Delete packages from the repositories cache"
-msgstr "Llista els paquets afegits recentment als repositoris."
+msgstr "Suprimeix els paquets de la memòria cau dels repositoris"
 
 #: commands/clean/clean.cpp:55
 msgid "Delete the metadata and dbcache from the repositories cache"
 msgstr ""
+"Suprimeix les metadades i la dbcache de la memòria cau dels repositoris"
 
 #: commands/clean/clean.cpp:57
 msgid "Delete dbcache from the repositories cache"
-msgstr ""
+msgstr "Suprimeix la dbcache de la memòria cau dels repositoris"
 
 #: commands/clean/clean.cpp:58
 msgid "Mark the repositories cache as expired"
-msgstr ""
+msgstr "Marca la memòria cau dels repositoris com a caducada"
 
 #: commands/clean/clean.cpp:76
 msgid "Remove or expire cached data"
-msgstr ""
+msgstr "Elimina o fes caducar les dades de la memòria cau"
 
 #: commands/clean/clean.cpp:91
 #, c++-format
@@ -490,7 +489,7 @@ msgstr "Tipus de memòria cau\"{0}\" desconegut. Tipus suportats: {1}"
 #: commands/clean/clean.cpp:123
 #, c++-format
 msgid "{:15} ({})"
-msgstr ""
+msgstr "{:15} ({})"
 
 #: commands/clean/clean.cpp:167
 #, c++-format
@@ -514,16 +513,16 @@ msgstr ""
 #, c++-format
 msgid "{} file"
 msgid_plural "{} files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} fitxer"
+msgstr[1] "{} fitxers"
 
 #. Note for translators: The argument is a counter.
 #: commands/clean/clean.cpp:193
 #, c++-format
 msgid "{} directory"
 msgid_plural "{} directories"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} directori"
+msgstr[1] "{} directoris"
 
 #. Note for translators: The first two arguments are "{} files" and
 #. "{} directories" translated above. The third and forth arguments are
@@ -534,7 +533,9 @@ msgstr[1] ""
 msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
 msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
 msgstr[0] ""
+"S'han eliminat {}, {} (total de {:.0f} {:s}). S'ha produït {} error."
 msgstr[1] ""
+"S'han eliminat {}, {} (total de {:.0f} {:s}). S'han produït {} errors."
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -618,10 +619,8 @@ msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr "Arquitectura \"{0}\" no suporta. Sisplau escull una de \"{1}\""
 
 #: commands/download/download.cpp:214
-#, fuzzy
-#| msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgid "Option \"--together\" should be used with \"--resolve\""
-msgstr "L'opció \"--alldeps\" ha d'usar-se amb \"--resolve\""
+msgstr "L'opció «--together» s'ha d'utilitzar amb «--resolve»"
 
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
 #: commands/download/download.cpp:221

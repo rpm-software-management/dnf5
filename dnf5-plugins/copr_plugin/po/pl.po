@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-18 10:44+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-12 11:10+0000\n"
 "Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
 "Language-Team: Polish <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-copr/pl/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: copr.cpp:48
 msgid "Copr hub (the web-UI/API server) hostname"
@@ -47,6 +47,15 @@ msgstr ""
 #, c++-format
 msgid "Invalid PROJECT_SPEC format '{}'"
 msgstr "Nieprawidłowy format PROJECT_SPEC „{}”"
+
+#: copr_config.cpp:134
+#, c++-format
+msgid ""
+"vendor_change config: Invalid value \"{}\" (expected \"auto\", \"to-repo\", "
+"\"from-repo\", or a boolean value)"
+msgstr ""
+"konfiguracja vendor_change: nieprawidłowa wartość „{}” (oczekiwano „auto”, „"
+"to-repo”, „from-repo” lub wartości logicznej)"
 
 #: copr_constants.hpp:27
 msgid ""
@@ -125,7 +134,120 @@ msgstr ""
 "wyłącz określone repozytorium Copr (jeśli istnieje), zachowaj plik {}/*.repo "
 "– po prostu ustaw enabled=0"
 
-#: copr_enable.cpp:38
+#: copr_enable.cpp:70
+#, c++-format
+msgid "Failed to save vendor policy file '{}': {}"
+msgstr "Nie udało się zapisać pliku zasad dostawców „{}”: {}"
+
+#: copr_enable.cpp:73
+#, c++-format
+msgid "Saved vendor policy file: {}\n"
+msgstr "Zapisano plik zasad dostawców: {}\n"
+
+#: copr_enable.cpp:83
+msgid ""
+"allow packages from these repositories to replace an already installed "
+"package from a different vendor"
+msgstr ""
+"zezwalaj pakietom z tych repozytoriów na zastępowanie już zainstalowanego "
+"pakietu od innego dostawcy"
+
+#: copr_enable.cpp:87
+msgid ""
+"allow a package installed from these repositories to be replaced by a "
+"package from a different vendor"
+msgstr ""
+"zezwalaj na zastępowanie pakietu zainstalowanego z tych repozytoriów "
+"pakietem od innego dostawcy"
+
+#: copr_enable.cpp:90
+msgid "allow a vendor change in both directions"
+msgstr "zezwalaj na zmianę dostawcy w obu kierunkach"
+
+#: copr_enable.cpp:92
+msgid "do not allow a vendor change in either direction"
+msgstr "nie zezwalaj na zmianę dostawcy w żadnym kierunku"
+
+#: copr_enable.cpp:143
+#, c++-format
+msgid ""
+"Using --vendor-change for the repositories enabled by this command: {}\n"
+msgstr ""
+"Używanie opcji --vendor-change dla repozytoriów włączanych tym poleceniem: {}"
+"\n"
+
+#: copr_enable.cpp:148
+#, c++-format
+msgid ""
+"Using the vendor change setting from the Copr configuration (or its default) "
+"for the\n"
+"repositories enabled by this command: {}\n"
+msgstr ""
+"Używanie ustawienia zmiany dostawcy z konfiguracji Copr (lub jego wartości "
+"domyślnej)\n"
+"dla repozytoriów włączanych tym poleceniem: {}\n"
+
+#: copr_enable.cpp:154
+msgid ""
+"Packages from the repositories enabled by this command can be allowed to\n"
+"replace, or be replaced by, packages from a different vendor during package\n"
+"replacement (upgrade/downgrade/reinstall) operations:\n"
+msgstr ""
+"Pakietom z repozytoriów włączanych tym poleceniem można zezwolić na "
+"zastępowanie\n"
+"pakietów od innego dostawcy lub na zastępowanie ich takimi pakietami "
+"podczas\n"
+"operacji zastępowania pakietów (aktualizacja/instalacja poprzedniej wersji/\n"
+"ponowna instalacja):\n"
+
+#: copr_enable.cpp:157
+msgid "  1. Do not allow a vendor change in either direction\n"
+msgstr "  1. Nie zezwalaj na zmianę dostawcy w żadnym kierunku\n"
+
+#: copr_enable.cpp:159
+msgid ""
+"  2. Allow packages from the repositories enabled by this command to\n"
+"     replace an already installed package from a different vendor\n"
+msgstr ""
+"  2. Zezwalaj pakietom z repozytoriów włączanych tym poleceniem na\n"
+"     zastępowanie już zainstalowanego pakietu od innego dostawcy\n"
+
+#: copr_enable.cpp:162
+msgid ""
+"  3. Allow a package installed from the repositories enabled by this\n"
+"     command to be replaced by a package from a different vendor\n"
+msgstr ""
+"  3. Zezwalaj na zastępowanie pakietu zainstalowanego z repozytoriów\n"
+"     włączanych tym poleceniem pakietem od innego dostawcy\n"
+
+#: copr_enable.cpp:164
+msgid ""
+"  4. Allow both of the above (vendor change allowed in both directions)\n"
+msgstr ""
+"  4. Zezwalaj na oba powyższe (zmiana dostawcy dozwolona w obu kierunkach)\n"
+
+#: copr_enable.cpp:176
+#, c++-format
+msgid "Enter your choice [1-4, default {}]: "
+msgstr "Podaj wybór [1-4, domyślnie {}]: "
+
+#: copr_enable.cpp:193
+msgid "Invalid choice, please enter a number between 1 and 4.\n"
+msgstr "Nieprawidłowy wybór, należy podać liczbę od 1 do 4.\n"
+
+#: copr_enable.cpp:202
+msgid ""
+"Warning: allow_vendor_change is currently set to true, allowing all vendor "
+"changes.\n"
+"The vendor change policy is saved, but will only be enforced once this "
+"option is changed to false.\n"
+msgstr ""
+"Ostrzeżenie: opcja allow_vendor_change ma obecnie wartość true, co zezwala "
+"na wszystkie zmiany dostawcy.\n"
+"Zasady zmiany dostawcy zostały zapisane, ale będą egzekwowane dopiero po "
+"zmianie tej opcji na false.\n"
+
+#: copr_enable.cpp:230
 #, c++-format
 msgid ""
 "download the repository info from a Copr server and install it as a {}/"
@@ -134,13 +256,40 @@ msgstr ""
 "pobierz informacje o repozytorium z serwera Copr i zainstaluj je jako plik "
 "{}/*.repo"
 
-#: copr_enable.cpp:46
+#: copr_enable.cpp:238
 msgid ""
 "Chroot specified in the NAME-RELEASE-ARCH format, e.g. 'fedora-rawhide-"
 "ppc64le'.  When not specified, the 'dnf copr' command attempts to detect it."
 msgstr ""
 "Chroot określony w formacie NAME-RELEASE-ARCH, np. „fedora-rawhide-ppc64le”. "
 "Gdy nie jest określony, polecenie „dnf copr” próbuje go wykryć."
+
+#: copr_enable.cpp:255
+msgid ""
+"Allow a vendor change for packages of the repositories enabled by this "
+"command, without asking interactively. \"to-repo\" allows packages from "
+"these repositories to replace an already installed package from a different "
+"vendor; \"from-repo\" allows a package installed from these repositories to "
+"be replaced by a package from a different vendor; \"true\" allows both; "
+"\"false\" allows neither; \"auto\" (the default) follows the global "
+"allow_vendor_change setting."
+msgstr ""
+"Zezwalaj na zmianę dostawcy dla pakietów z repozytoriów włączanych tym "
+"poleceniem, bez interaktywnego pytania. „to-repo” zezwala pakietom z tych "
+"repozytoriów na zastępowanie już zainstalowanego pakietu od innego dostawcy; "
+"„from-repo” zezwala na zastępowanie pakietu zainstalowanego z tych "
+"repozytoriów pakietem od innego dostawcy; „true” zezwala na jedno i drugie; „"
+"false” nie zezwala na żadne z nich; „auto” (wartość domyślna) stosuje się do "
+"globalnego ustawienia allow_vendor_change."
+
+#: copr_enable.cpp:270
+#, c++-format
+msgid ""
+"--vendor-change: Invalid value \"{}\" (expected \"auto\", \"to-repo\", "
+"\"from-repo\", or a boolean value)"
+msgstr ""
+"--vendor-change: nieprawidłowa wartość „{}” (oczekiwano „auto”, „to-repo”, „"
+"from-repo” lub wartości logicznej)"
 
 #: copr_list.cpp:53
 msgid "list Copr repositories"
@@ -161,60 +310,66 @@ msgid ""
 "remove specified Copr repository from the system (removes the {}/*.repo file)"
 msgstr "usuń określone repozytorium Copr z systemu (usuwa plik {}/*.repo)"
 
-#: copr_repo.cpp:91
+#: copr_repo.cpp:98
 #, c++-format
 msgid "Directory '{}' not found in '{}' Copr project."
 msgstr "Nie odnaleziono katalogu „{}” w projekcie Copr „{}”."
 
-#: copr_repo.cpp:97
+#: copr_repo.cpp:104
 msgid "You can use one of these available directories:"
 msgstr "Można użyć jednego z poniższych dostępnych katalogów:"
 
-#: copr_repo.cpp:113
+#: copr_repo.cpp:120
 msgid "Chroot not found in the given Copr project"
 msgstr "Nie odnaleziono chroot w podanym projekcie Copr"
 
-#: copr_repo.cpp:115
+#: copr_repo.cpp:122
 msgid "Unable to detect chroot, specify it explicitly."
 msgstr "Nie można wykryć chroot, należy go określić jawnie."
 
-#: copr_repo.cpp:121
+#: copr_repo.cpp:128
 msgid "We tried to find these repos without a success:"
 msgstr "Nie odnaleziono następujących repozytoriów:"
 
-#: copr_repo.cpp:126
+#: copr_repo.cpp:133
 msgid "You can choose one of the available chroots explicitly:"
 msgstr "Można wybrać jawnie jeden z dostępnych chrootów:"
 
-#: copr_repo.cpp:200
+#: copr_repo.cpp:212
 msgid "Can't parse Copr repo spec: "
 msgstr "Nie można przeanalizować specyfikacji repozytorium Copr: "
 
-#: copr_repo.cpp:344
+#: copr_repo.cpp:372
 #, c++-format
 msgid "Can't remove the {} repo file"
 msgstr "Nie można usunąć pliku repozytorium {}"
 
-#: copr_repo.cpp:347
+#: copr_repo.cpp:375
 #, c++-format
 msgid "Repo file {} successfully removed"
 msgstr "Plik repozytorium {} został usunięty"
 
-#: copr_repo.cpp:393
+#: copr_repo.cpp:421
 #, c++-format
 msgid "Can't find item {} in {}"
 msgstr "Nie można odnaleźć elementu {} w {}"
 
-#: copr_repo.cpp:449
+#: copr_repo.cpp:478
 #, c++-format
 msgid "Removing old config file '{}'"
 msgstr "Usuwanie starego pliku konfiguracyjnego „{}”"
 
-#: copr_repo.cpp:452
+#: copr_repo.cpp:481
 msgid "Can't remove"
 msgstr "Nie można usunąć"
 
-#: copr_repo.cpp:526
+#: copr_repo.cpp:518
+#, c++-format
+msgid "copr: Invalid repository id \"{}\": unexpected character '{}'"
+msgstr ""
+"copr: nieprawidłowy identyfikator repozytorium „{}”: nieoczekiwany znak „{}”"
+
+#: copr_repo.cpp:561
 #, c++-format
 msgid ""
 "Copr repofile '{}' has an old format, fix by re-enabling it $ {} copr enable "
@@ -223,22 +378,42 @@ msgstr ""
 "Plik repozytorium Copr „{}” ma stary format, napraw go, włączając go "
 "ponownie $ {} copr enable {}"
 
-#: copr_repo.cpp:560
+#: copr_repo.cpp:595
 #, c++-format
 msgid "Repo id '{}' in '{}' is suspicious"
 msgstr "Identyfikator repozytorium „{}” w „{}” jest podejrzany"
 
-#: copr_repo.cpp:567
+#: copr_repo.cpp:602
 #, c++-format
 msgid "Repo id '{}' doesn't belong to '{}' repofile"
 msgstr "Identyfikator repozytorium „{}” nie należy do pliku repozytorium „{}”"
 
-#: copr_repo.cpp:618
+#: copr_repo.cpp:650
+#, c++-format
+msgid "Failed to update vendor policy file '{}': {}"
+msgstr "Nie udało się zaktualizować pliku zasad dostawców „{}”: {}"
+
+#: copr_repo.cpp:653
+#, c++-format
+msgid "Vendor policy file updated: {}"
+msgstr "Zaktualizowano plik zasad dostawców: {}"
+
+#: copr_repo.cpp:672
+#, c++-format
+msgid "Failed to remove vendor policy file '{}': {}"
+msgstr "Nie udało się usunąć pliku zasad dostawców „{}”: {}"
+
+#: copr_repo.cpp:675
+#, c++-format
+msgid "Removed vendor policy file: {}"
+msgstr "Usunięto plik zasad dostawców: {}"
+
+#: copr_repo.cpp:699
 #, c++-format
 msgid "Copr repository '{}' in '{}' disabled."
 msgstr "Repozytorium Copr „{}” w „{}” wyłączone."
 
-#: copr_repo.cpp:632 copr_repo.cpp:657
+#: copr_repo.cpp:719 copr_repo.cpp:751
 #, c++-format
 msgid "Repository '{}' not found on this system"
 msgstr "Nie odnaleziono repozytorium „{}” w tym systemie"

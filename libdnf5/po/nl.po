@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
 "PO-Revision-Date: 2026-11-03 09:51+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github@weblate.org>\n"
 "Language-Team: Dutch <https://translate.fedoraproject.org/projects/dnf5/"
@@ -1297,7 +1297,7 @@ msgstr "Laden van xml comps \"{}\" mislukt: {}"
 msgid "Failed to load RPM \"{}\": {}"
 msgstr "Laden van RPM \"{}\" mislukt: {}"
 
-#: repo/repo_cache.cpp:255
+#: repo/repo_cache.cpp:265
 msgid "Unable to determine id of the repository in the cache."
 msgstr "Bepalen van de ID van de repository in de cache mislukt."
 

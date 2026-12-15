@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
 "PO-Revision-Date: 2024-12-09 22:54+0000\n"
 "Last-Translator: caffiendo c <1728778012@qq.com>\n"
 "Language-Team: Chinese (Simplified) <https://translate.fedoraproject.org/"
@@ -18,12 +18,25 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.8.4\n"
 
-#: needs_restarting.cpp:385
+#: needs_restarting.cpp:112
+msgid "Select the boot time source for the reboot hint"
+msgstr ""
+
+#: needs_restarting.cpp:251
+#, c++-format
+msgid "Cannot determine boot time from source \"{}\"."
+msgstr ""
+
+#: needs_restarting.cpp:405
 #, c++-format
 msgid "Couldn't connect to D-Bus: {}"
 msgstr "无法连接到 D-Bus: {}"
 
-#: needs_restarting.cpp:496
+#: needs_restarting.cpp:516
 msgid ""
 "Warning: The following services should not be restarted but require a reboot:"
+msgstr ""
+
+#: needs_restarting.cpp:562
+msgid "Cannot determine the kernel boot time or clock tick rate."
 msgstr ""

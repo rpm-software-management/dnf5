@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-10-12 09:18+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-12 11:09+0000\n"
 "Last-Translator: 김인수 <simmon@nplob.com>\n"
 "Language-Team: Korean <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5-plugin-needs-restarting/ko/>\n"
@@ -18,14 +18,27 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
-#: needs_restarting.cpp:385
+#: needs_restarting.cpp:112
+msgid "Select the boot time source for the reboot hint"
+msgstr "재시작 암시를 위해 부트 시간 출처를 선택합니다"
+
+#: needs_restarting.cpp:251
+#, c++-format
+msgid "Cannot determine boot time from source \"{}\"."
+msgstr "출처 \"{}\"에서 부트 시점을 결정 할 수 없습니다."
+
+#: needs_restarting.cpp:405
 #, c++-format
 msgid "Couldn't connect to D-Bus: {}"
-msgstr "D-Bus에 연결할 수 없습니다: {}"
+msgstr "D-Bus로 연결 할 수 없습니다: {}"
 
-#: needs_restarting.cpp:496
+#: needs_restarting.cpp:516
 msgid ""
 "Warning: The following services should not be restarted but require a reboot:"
 msgstr "경고: 다음 서비스는 재시작되지 않지만 재부팅이 필요합니다:"
+
+#: needs_restarting.cpp:562
+msgid "Cannot determine the kernel boot time or clock tick rate."
+msgstr "커널 부트 시간이나 명령어 수행 시간을 결정 할 수 없습니다."

@@ -9,9 +9,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-03 09:42+0000\n"
-"Last-Translator: Eskil Gerdrup <eskil.gerdrup@outlook.com>\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-14 21:20+0000\n"
+"Last-Translator: Adaline Simonian <adalinesimonian@pm.me>\n"
 "Language-Team: Norwegian Nynorsk <https://translate.fedoraproject.org/"
 "projects/dnf5/dnf5/nn/>\n"
 "Language: nn\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
 #: main.cpp:1617
@@ -432,29 +432,27 @@ msgstr "Sjå etter oppdaga {} problem i {} pakke(pakkar)"
 
 #: commands/clean/clean.cpp:52
 msgid "Delete all cached data from the repositories cache"
-msgstr ""
+msgstr "Slett alt mellomlagra data frå pakkelagersmellomlageret"
 
 #: commands/clean/clean.cpp:53
-#, fuzzy
-#| msgid "List packages recently added into the repositories."
 msgid "Delete packages from the repositories cache"
-msgstr "Syn pakkar som nyleg er lagde til i pakkebrunnen."
+msgstr "Slett pakker som frå pakkelagersmellomlageret"
 
 #: commands/clean/clean.cpp:55
 msgid "Delete the metadata and dbcache from the repositories cache"
-msgstr ""
+msgstr "Slett metadata og dbcache frå pakkelagersmellomlageret"
 
 #: commands/clean/clean.cpp:57
 msgid "Delete dbcache from the repositories cache"
-msgstr ""
+msgstr "Slett dbcache frå pakkelagersmellomlageret"
 
 #: commands/clean/clean.cpp:58
 msgid "Mark the repositories cache as expired"
-msgstr ""
+msgstr "Merk pakkerlagersmellomlageret som utgått"
 
 #: commands/clean/clean.cpp:76
 msgid "Remove or expire cached data"
-msgstr ""
+msgstr "Slett eller la mellomlagra data gå ut"
 
 #: commands/clean/clean.cpp:91
 #, c++-format
@@ -470,7 +468,7 @@ msgstr "Ukjend cache-type \"{0}\". Stødde typar: {1}"
 #: commands/clean/clean.cpp:123
 #, c++-format
 msgid "{:15} ({})"
-msgstr ""
+msgstr "{:15} ({})"
 
 #: commands/clean/clean.cpp:167
 #, c++-format
@@ -493,16 +491,16 @@ msgstr "Kan ikkje gjennomsøkja cache-katalogen \"{}\": {}"
 #, c++-format
 msgid "{} file"
 msgid_plural "{} files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} fil"
+msgstr[1] "{} filer"
 
 #. Note for translators: The argument is a counter.
 #: commands/clean/clean.cpp:193
 #, c++-format
 msgid "{} directory"
 msgid_plural "{} directories"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} katalog"
+msgstr[1] "{} katalogar"
 
 #. Note for translators: The first two arguments are "{} files" and
 #. "{} directories" translated above. The third and forth arguments are
@@ -512,8 +510,8 @@ msgstr[1] ""
 #, c++-format
 msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
 msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Sletta {}, {} (total av {:.0f} {:s}). {} feil oppstod."
+msgstr[1] "Sletta {}, {} (total av {:.0f} {:s}). {} fel oppstod."
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -598,10 +596,8 @@ msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr "Ustødd arkitektur \"{0}\". Vel ein frå {1}"
 
 #: commands/download/download.cpp:214
-#, fuzzy
-#| msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgid "Option \"--together\" should be used with \"--resolve\""
-msgstr "Valet \"--alldeps\" må verta nytta med \"--resolve\""
+msgstr "Valet \"--together\" må verta nytta med \"--resolve\""
 
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
 #: commands/download/download.cpp:221
@@ -966,14 +962,16 @@ msgstr "Kunne ikkje kopla seg til D-Bus: {}"
 #, c++-format
 msgid "Waiting for {0} process blocking shutdown ({1}/{2}s)"
 msgid_plural "Waiting for {0} processes blocking shutdown ({1}/{2}s)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ventar på {0} prosess som blokkerer avsluttinga ({1}/{2}s)"
+msgstr[1] "Ventar på {0} prosessar som blokkerer avsluttinga ({1}/{2}s)"
 
 #: commands/offline/offline.cpp:348
 msgid ""
 "Timed out waiting for processes blocking shutdown. Continuing shutdown "
 "request."
 msgstr ""
+"Overskreid tidsgrensa ved venting på prosessar som blokkerer avslutting. "
+"Held fram med avsluttingsførespurnad."
 
 #: commands/offline/offline.cpp:411
 msgid ""
@@ -1036,11 +1034,11 @@ msgstr "Eit anna verktøy for fråkopla transaksjon vert køyrt. Avsluttar."
 
 #: commands/offline/offline.cpp:581
 msgid "Starting offline transaction. This will take a while."
-msgstr "Byrjar fråkopla transaksjon. Dette kan vara ei stund."
+msgstr "Startar fråkopla transaksjon. Dette kan ta litt tid."
 
 #: commands/offline/offline.cpp:585
 msgid "Starting system upgrade. This will take a while."
-msgstr "Byrjar systemoppgradering. Dette kan vara ei stund."
+msgstr "Startar systemoppgradering. Dette kan ta litt tid."
 
 #: commands/offline/offline.cpp:597
 msgid "Use `dnf5 offline reboot` to begin the transaction."

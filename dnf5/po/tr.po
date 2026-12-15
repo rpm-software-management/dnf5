@@ -5,13 +5,15 @@
 # Oğuz Ersen <oguz@ersen.moe>, 2024, 2025, 2026.
 # Ali Azbay <aliyapkod@gmail.com>, 2024.
 # Demir Kolak <demirkolak8@gmail.com>, 2025.
+# Emir Bayram <rimru01@proton.me>, 2026.
+# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:49+0000\n"
-"PO-Revision-Date: 2026-11-03 09:39+0000\n"
-"Last-Translator: Oğuz Ersen <oguz@ersen.moe>\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-10 21:01+0000\n"
+"Last-Translator: Emir Bayram <rimru01@proton.me>\n"
 "Language-Team: Turkish <https://translate.fedoraproject.org/projects/dnf5/"
 "dnf5/tr/>\n"
 "Language: tr\n"
@@ -19,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: cmdline_aliases.cpp:68 commands/clean/clean.cpp:82 context.cpp:222
 #: main.cpp:1617
@@ -240,10 +242,8 @@ msgstr "Tavsiyeleri listele"
 
 #: commands/advisory/advisory_subcommand.cpp:93 commands/no_matches.cpp:74
 #: commands/repoquery/repoquery.cpp:903
-#, fuzzy
-#| msgid "No matching repositories for {}"
 msgid "No matches found: no repositories are enabled."
-msgstr "{} için eşleşen depo yok"
+msgstr "Hiçbir eşleşme bulunamadı: Etkinleştirilmiş depo yok."
 
 #: commands/advisory/advisory_summary.cpp:44
 msgid "All"
@@ -406,6 +406,9 @@ msgid ""
 "either mark it as user-installed or change protected_packages configuration "
 "option."
 msgstr ""
+"Gereksiz korumalı paket: {0} (ve bağımlılıkları) kaldırılamaz. Paketi "
+"kullanıcı tarafından kurulmuş olarak işaretleyin ya da protected_packages "
+"yapılandırma seçeneğini değiştirin."
 
 #: commands/check-upgrade/check-upgrade.cpp:47
 msgid "Check for available package upgrades"
@@ -434,29 +437,27 @@ msgstr "Bulunan {} sorunu {} pakette denetle"
 
 #: commands/clean/clean.cpp:52
 msgid "Delete all cached data from the repositories cache"
-msgstr ""
+msgstr "Depo önbelleğindeki tüm verileri sil"
 
 #: commands/clean/clean.cpp:53
-#, fuzzy
-#| msgid "List packages recently added into the repositories."
 msgid "Delete packages from the repositories cache"
-msgstr "Depolara yeni eklenen paketleri listele."
+msgstr "Depo önbelleğindeki paketleri sil"
 
 #: commands/clean/clean.cpp:55
 msgid "Delete the metadata and dbcache from the repositories cache"
-msgstr ""
+msgstr "Depo önbelleğindeki üst verileri ve veritabanı önbelleğini sil"
 
 #: commands/clean/clean.cpp:57
 msgid "Delete dbcache from the repositories cache"
-msgstr ""
+msgstr "Depo önbelleğindeki veritabanı önbelleğini sil"
 
 #: commands/clean/clean.cpp:58
 msgid "Mark the repositories cache as expired"
-msgstr ""
+msgstr "Depo önbelleğini süresi dolmuş olarak işaretle"
 
 #: commands/clean/clean.cpp:76
 msgid "Remove or expire cached data"
-msgstr ""
+msgstr "Önbelleğe alınmış verileri kaldır veya süresini doldur"
 
 #: commands/clean/clean.cpp:91
 #, c++-format
@@ -472,7 +473,7 @@ msgstr "Bilinmeyen önbellek türü \"{0}\". Desteklenen türler: {1}"
 #: commands/clean/clean.cpp:123
 #, c++-format
 msgid "{:15} ({})"
-msgstr ""
+msgstr "{:15} ({})"
 
 #: commands/clean/clean.cpp:167
 #, c++-format
@@ -494,16 +495,16 @@ msgstr "\"{}\" önbellek dizini kullanılamıyor: {}"
 #, c++-format
 msgid "{} file"
 msgid_plural "{} files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} dosya"
+msgstr[1] "{} dosya"
 
 #. Note for translators: The argument is a counter.
 #: commands/clean/clean.cpp:193
 #, c++-format
 msgid "{} directory"
 msgid_plural "{} directories"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{} dizin"
+msgstr[1] "{} dizin"
 
 #. Note for translators: The first two arguments are "{} files" and
 #. "{} directories" translated above. The third and forth arguments are
@@ -513,8 +514,8 @@ msgstr[1] ""
 #, c++-format
 msgid "Removed {}, {} (total of {:.0f} {:s}). {} error occurred."
 msgid_plural "Removed {}, {} (total of {:.0f} {:s}). {} errors occurred."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{}, {} kaldırıldı (toplam {:.0f} {:s}). {} hata oluştu."
+msgstr[1] "{}, {} kaldırıldı (toplam {:.0f} {:s}). {} hata oluştu."
 
 #: commands/debuginfo-install/debuginfo-install.cpp:45
 msgid "Install debuginfo packages."
@@ -564,8 +565,7 @@ msgid "Action was not defined"
 msgstr "Eylem tanımlanmadı"
 
 #: commands/do/do.cpp:231
-#, fuzzy, c++-format
-#| msgid "Invalid Environmet/Group specification: {}"
+#, c++-format
 msgid "Invalid Environment/Group specification: {}"
 msgstr "Geçersiz Ortam/Grup belirtimi: {}"
 
@@ -574,8 +574,6 @@ msgid "Downgrading environments and groups is not supported."
 msgstr "Ortamların ve grupların sürümünün düşürülmesi desteklenmiyor."
 
 #: commands/do/do.cpp:332
-#, fuzzy
-#| msgid "Reinstaling environments and groups is not supported."
 msgid "Reinstalling environments and groups is not supported."
 msgstr "Ortamların ve grupların yeniden kurulumu desteklenmiyor."
 
@@ -600,10 +598,8 @@ msgid "Unsupported architecture \"{0}\". Please choose one from {1}"
 msgstr "Desteklenmeyen mimari \"{0}\". Lütfen {1} seçeneklerinden birini seçin"
 
 #: commands/download/download.cpp:214
-#, fuzzy
-#| msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgid "Option \"--together\" should be used with \"--resolve\""
-msgstr "\"--alldeps\" seçeneği \"--resolve\" ile birlikte kullanılmalıdır"
+msgstr "\"--together\" seçeneği \"--resolve\" ile birlikte kullanılmalıdır"
 
 #. TODO(jrohel): Add support for requiring an argument by another argument in ArgumentParser?
 #: commands/download/download.cpp:221
@@ -639,12 +635,12 @@ msgstr "Ortam gruplarını yönet"
 #: commands/environment/environment_info.cpp:101
 #: commands/environment/environment_list.cpp:99
 msgid "No matches found: no environments are installed."
-msgstr ""
+msgstr "Eşleşme bulunamadı: kurulu ortam yok."
 
 #: commands/environment/environment_info.cpp:103
 #: commands/environment/environment_list.cpp:101
 msgid "No matches found: no environments are available."
-msgstr ""
+msgstr "Eşleşme bulunamadı: kullanılabilir ortam yok."
 
 #: commands/environment/environment_info.cpp:105
 #: commands/environment/environment_list.cpp:103
@@ -686,16 +682,13 @@ msgid "Pattern matching group or environment identifiers."
 msgstr "Ortam kimliklerini (ID'lerini) eşleştirme kalıbı."
 
 #: commands/group/arguments.hpp:86
-#, fuzzy
-#| msgid "Include optional packages from group."
 msgid "Include optional packages from groups."
-msgstr "Gruptaki isteğe bağlı paketler dahil et."
+msgstr "Gruplardaki isteğe bağlı paketleri dahil et."
 
 #: commands/group/arguments.hpp:97
-#, fuzzy
-#| msgid "Operate on groups only, no packages are changed."
 msgid "Operate on environments and groups only, no packages are changed."
-msgstr "Yalnızca gruplar üzerinde çalış, hiçbir paket değiştirilmez."
+msgstr ""
+"Yalnızca ortamlar ve gruplar üzerinde işlem yap, hiçbir paket değiştirilmez."
 
 #: commands/group/group_list.cpp:114
 #, fuzzy
@@ -718,7 +711,7 @@ msgstr "\"{}\" için eşleşme bulunamadı."
 #: commands/group/group_list.cpp:144
 #, c++-format
 msgid "Groups: {0} ({1} {2}, {3} {4})"
-msgstr ""
+msgstr "Gruplar: {0} ({1} {2}, {3} {4})"
 
 #: commands/group/group_list.cpp:147
 #, fuzzy
@@ -928,11 +921,11 @@ msgstr "Modülleri yönet"
 
 #: commands/module/module_list.cpp:88
 msgid "No matches found: no module streams are enabled."
-msgstr ""
+msgstr "Eşleşme bulunamadı: etkinleştirilmiş modül akışı yok."
 
 #: commands/module/module_list.cpp:90
 msgid "No matches found: no module streams are disabled."
-msgstr ""
+msgstr "Eşleşme bulunamadı: devre dışı bırakılmış modül akışı yok."
 
 #: commands/module/module_list.cpp:92
 #, fuzzy
@@ -976,7 +969,7 @@ msgstr ""
 #: commands/offline/offline.cpp:267
 msgid ""
 "The system has been modified since the offline transaction was prepared."
-msgstr ""
+msgstr "Çevrimdışı işlem hazırlandığından beri sistem değiştirildi."
 
 #: commands/offline/offline.cpp:271
 #, c++-format
@@ -984,6 +977,8 @@ msgid ""
 "The system has been modified since the offline transaction was prepared. To "
 "reschedule, run: {}"
 msgstr ""
+"Çevrimdışı işlem hazırlandığından beri sistem değiştirildi. Yeniden "
+"zamanlamak için şunu çalıştırın: {}"
 
 #: commands/offline/offline.cpp:293
 #, c++-format
@@ -1273,10 +1268,8 @@ msgid "Options --name and --summary cannot be used together."
 msgstr ""
 
 #: commands/search/search.cpp:74
-#, fuzzy
-#| msgid "Option \"--alldeps\" should be used with \"--resolve\""
 msgid "Option --all cannot be used with --name or --summary."
-msgstr "\"--alldeps\" seçeneği \"--resolve\" ile birlikte kullanılmalıdır"
+msgstr "--all seçeneği --name veya --summary ile birlikte kullanılamaz."
 
 #: commands/swap/swap.cpp:42
 msgid "Remove software and install another in one transaction"
@@ -1434,10 +1427,8 @@ msgid "Comment: {}"
 msgstr ""
 
 #: context.cpp:127
-#, fuzzy
-#| msgid "Show status of the current offline transaction"
 msgid "Details about the currently running transaction:\n"
-msgstr "Geçerli çevrim dışı işlemin durumunu göster"
+msgstr "Şu anda çalışan işlem hakkında ayrıntılar:\n"
 
 #: context.cpp:145
 #, c++-format
@@ -1447,7 +1438,7 @@ msgstr "0x{} OpenPGP anahtarı içe aktarılıyor:\n"
 #: context.cpp:147 context.cpp:172
 #, c++-format
 msgid " UserID     : \"{}\"\n"
-msgstr " Kullanıcı kimliği: \"{}\"\n"
+msgstr " Kullanıcı kimliği     : \"{}\"\n"
 
 #: context.cpp:150
 #, c++-format
