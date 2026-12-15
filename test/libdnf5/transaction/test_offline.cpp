@@ -82,8 +82,23 @@ void OfflineTransactionStateTest::test_invalidate() {
     CPPUNIT_ASSERT(std::filesystem::exists(packages_dir / "test.rpm"));
 
     OfflineTransactionState state2(state.get_path());
-    CPPUNIT_ASSERT_EQUAL(STATUS_DOWNLOAD_COMPLETE, state2.get_data().get_status());
-    CPPUNIT_ASSERT(state2.is_pending());
+    CPPUNIT_ASSERT_EQUAL(STATUS_INVALIDATED, state2.get_data().get_status());
+    CPPUNIT_ASSERT(!state2.is_pending());
+}
+
+
+void OfflineTransactionStateTest::test_invalidate_ready_without_symlink() {
+    auto state = OfflineTransactionState::from_base(base);
+    std::filesystem::create_directories(state.get_path().parent_path());
+    state.get_data().set_status(STATUS_READY);
+    state.write();
+    CPPUNIT_ASSERT(state.is_pending());
+
+    state.invalidate();
+
+    OfflineTransactionState reloaded(state.get_path());
+    CPPUNIT_ASSERT_EQUAL(STATUS_INVALIDATED, reloaded.get_data().get_status());
+    CPPUNIT_ASSERT(!reloaded.is_pending());
 }
 
 

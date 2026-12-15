@@ -1868,14 +1868,12 @@ int main(int argc, char * argv[]) try {
                 } else if (base.get_config().get_downloadonly_option().get_value()) {
                     context.print_error(_("The operation will only download packages for the transaction."));
                 } else {
-                    for (const auto & tsflag : base.get_config().get_tsflags_option().get_value()) {
-                        if (tsflag == "test") {
-                            context.print_error(_(
-                                "Test mode enabled: Only package downloads, OpenPGP key installations and transaction "
-                                "checks will be performed."));
-                        }
-                    }
-                    if (!context.get_should_store_offline()) {
+                    const auto & tsflags = base.get_config().get_tsflags_option().get_value();
+                    if (std::ranges::find(tsflags, "test") != tsflags.end()) {
+                        context.print_error(
+                            _("Test mode enabled: Only package downloads, OpenPGP key installations and transaction "
+                              "checks will be performed."));
+                    } else if (!context.get_should_store_offline()) {
                         auto offline_state = libdnf5::offline::OfflineTransactionState::from_base(base);
                         if (offline_state.is_pending()) {
                             auto cmd_line = offline_state.get_data().get_cmd_line();

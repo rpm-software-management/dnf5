@@ -263,7 +263,7 @@ sdbus::MethodReply Offline::get_status(sdbus::MethodCall & call) {
     std::string state_error;
     auto state = read_transaction_state(state_error);
     bool is_valid = false;
-    bool expose_state = state.has_value();
+    bool expose_state = state && state->get_data().get_status() != libdnf5::offline::STATUS_INVALIDATED;
     if (state && state->is_pending()) {
         is_valid = state->check_rpmdb_cookie(*session.get_base());
         expose_state = is_valid;

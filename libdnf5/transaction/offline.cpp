@@ -230,6 +230,7 @@ void OfflineTransactionState::write() {
     file.write(toml::format(toml::value{toml::table{{STATE_HEADER, p_impl->data.p_impl->data}}}));
 #endif
     file.close();
+    p_impl->read_exception = nullptr;
 }
 
 OfflineTransactionState OfflineTransactionState::from_base(const Base & base) {
@@ -250,14 +251,17 @@ void OfflineTransactionState::invalidate() {
     const auto datadir = p_impl->path.parent_path();
     std::error_code ec;
     auto target = std::filesystem::read_symlink(MAGIC_SYMLINK, ec);
-    if (ec) {
-        return;
+    if (!ec) {
+        std::error_code ec_target, ec_datadir;
+        auto canonical_target = std::filesystem::weakly_canonical(target, ec_target);
+        auto canonical_datadir = std::filesystem::weakly_canonical(datadir, ec_datadir);
+        if (!ec_target && !ec_datadir && canonical_target == canonical_datadir) {
+            std::filesystem::remove(MAGIC_SYMLINK);
+        }
     }
-    std::error_code ec_target, ec_datadir;
-    auto canonical_target = std::filesystem::weakly_canonical(target, ec_target);
-    auto canonical_datadir = std::filesystem::weakly_canonical(datadir, ec_datadir);
-    if (!ec_target && !ec_datadir && canonical_target == canonical_datadir) {
-        std::filesystem::remove(MAGIC_SYMLINK, ec);
+    if (is_pending()) {
+        p_impl->data.set_status(STATUS_INVALIDATED);
+        write();
     }
 }
 
