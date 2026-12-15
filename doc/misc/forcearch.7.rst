@@ -29,7 +29,7 @@ Description
 
 The ``--forcearch=<arch>`` parameter overrides the system architecture detected by DNF 5. It allows querying repositories for packages not compatible with your host system and installing them. Any architecture can be specified, but using a package with an architecture not supported natively by your CPU will require emulation of some kind, e.g. using qemu-user-static.
 
-``--forcearch`` is supported by the following commands: ``distro-sync``, ``download``, ``group``,  ``info``, ``install``, ``list``, ``makecache``, ``repo``, ``repoquery``, ``search``, and ``swap``.
+``--forcearch`` is supported by the following commands: ``builddep``, ``distro-sync``, ``download``, ``group``,  ``info``, ``install``, ``list``, ``makecache``, ``repo``, ``repoquery``, ``search``, and ``swap``.
 
 
 Examples
