@@ -29,6 +29,7 @@
 #include "libdnf5/defs.h"
 #include "libdnf5/repo/repo_weak.hpp"
 #include "libdnf5/rpm/package.hpp"
+#include "libdnf5/utils/locker.hpp"
 
 #include <filesystem>
 #include <memory>
@@ -258,6 +259,28 @@ public:
 
     /// Gets path to the repository persistent directory
     std::string get_persistdir() const;
+
+    /// Acquire an advisory lock on the repository cache.
+    /// The lock file is located next to the repository cache
+    /// directory, so you can clean the cache and not affect the lock
+    /// file.  The lock is released when the Repo goes out of scope,
+    /// or manually when unlock_cache is called.  A WRITE lock can be
+    /// downgraded to a READ lock but a READ lock cannot be upgraded
+    /// to a WRITE lock.  Take a WRITE lock before modifying the cache
+    /// and hold a READ lock while reading it.
+    /// @throw libdnf5::SystemError if an unexpected error occurs when locking
+    /// @return true if acquiring the lock succeeded, false otherwise
+    bool lock_cache(
+        libdnf5::utils::LockAccess access = libdnf5::utils::LockAccess::WRITE,
+        libdnf5::utils::LockBlocking blocking = libdnf5::utils::LockBlocking::NON_BLOCKING);
+
+    /// Release the lock obtained by lock_cache.
+    /// No-op if there is currently no lock.
+    /// @throw libdnf5::SystemError if an unexpected error occurs when unlocking
+    void unlock_cache();
+
+    /// Get a pointer to the lock on the repository cache, or nullptr if no lock exists.
+    const libdnf5::utils::Locker * get_cache_lock() const noexcept;
 
     /// Gets name of repository
     /// Alias

@@ -16,6 +16,7 @@
 %import "common.i"
 %import "conf.i"
 %import "exception.i"
+%import "utils.i"
 
 #if SWIG_VERSION == 0x040200
 // https://github.com/swig/swig/issues/2744

@@ -37,6 +37,8 @@ class RepoTest : public BaseTestCase {
     CPPUNIT_TEST(test_load_repo_gpgcheck_no_keyring_error);
     CPPUNIT_TEST(test_load_repo_gpgcheck_refused_key_shows_error);
     CPPUNIT_TEST(test_load_auto_import_local_keys_outside_dir);
+    CPPUNIT_TEST(test_lock_cache);
+    CPPUNIT_TEST(test_lock_cache_held_by_other_process);
     CPPUNIT_TEST_SUITE_END();
 
 public:
@@ -50,6 +52,8 @@ public:
     void test_load_repo_gpgcheck_no_keyring_error();
     void test_load_repo_gpgcheck_refused_key_shows_error();
     void test_load_auto_import_local_keys_outside_dir();
+    void test_lock_cache();
+    void test_lock_cache_held_by_other_process();
 };
 
 #endif
