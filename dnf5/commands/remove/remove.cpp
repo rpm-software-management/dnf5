@@ -163,12 +163,12 @@ void RemoveCommand::run() {
             running_kernel_nevra = running_kernel_version + "-" + running_kernel_release + "." + running_kernel_arch;
         }
 
-        std::map<std::string, std::vector<libdnf5::rpm::Package>> packages_by_name;
+        std::map<std::string, std::vector<libdnf5::rpm::Package>> packages_by_na;
         for (const auto & pkg : installed_installonly) {
-            packages_by_name[pkg.get_name()].push_back(pkg);
+            packages_by_na[pkg.get_na()].push_back(pkg);
         }
 
-        for (auto & [name, packages] : packages_by_name) {
+        for (auto & [na, packages] : packages_by_na) {
             if (installonly_limit > 0 && packages.size() > static_cast<size_t>(installonly_limit)) {
                 // Sort packages newest first by inverting the comparator
                 // cmp_nevra(a, b) returns true if a < b (ascending/oldest first)

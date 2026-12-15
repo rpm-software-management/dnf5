@@ -24,6 +24,9 @@
 #include "libdnf5/common/exception.hpp"
 #include "libdnf5/utils/bgettext/bgettext-mark-domain.h"
 
+#include <algorithm>
+#include <utility>
+
 extern "C" {
 #include <solv/evr.h>
 #include <solv/testcase.h>
@@ -140,18 +143,19 @@ bool can_depend_on(Pool * pool, Solvable * sa, Id b) {
 }
 
 
-/// @brief It takes an `in` Queue which contains packages sorted by name (see `installonly_cmp`).
-///        It selects the first name and moves all packages with that name to the `out` Queue.
-///        Additionally libsolv Id of the selected name is returned.
-static Id same_name_subqueue(libdnf5::solv::RpmPool & pool, Queue * in, Queue * out) {
-    Id el = queue_pop(in);
-    Id name = pool.id2solvable(el)->name;
+std::pair<Id, Id> name_arch(const Solvable * solvable) {
+    return {solvable->name, solvable->arch};
+}
+
+
+// Reverse the group so the packages to keep come first (see installonly_cmp).
+std::pair<Id, Id> pop_name_arch_group(libdnf5::solv::RpmPool & pool, Queue * in, Queue * out) {
+    const auto key = name_arch(pool.id2solvable(in->elements[in->count - 1]));
     queue_empty(out);
-    queue_push(out, el);
-    while (in->count && pool.id2solvable(in->elements[in->count - 1])->name == name)
-        // reverses the order so packages are sorted by descending version
+    do {
         queue_push(out, queue_pop(in));
-    return name;
+    } while (in->count && name_arch(pool.id2solvable(in->elements[in->count - 1])) == key);
+    return key;
 }
 
 
@@ -173,12 +177,10 @@ int installonly_cmp(const Id * ap, const Id * bp, const InstallonlyCmpData * s_c
     Solvable * sa = pool.id2solvable(a);
     Solvable * sb = pool.id2solvable(b);
 
-    // if the names are different sort them differently, particular order does not matter as long as it's consistent.
-    int name_diff = sa->name - sb->name;
-    if (name_diff)
-        return name_diff;
-
-    // same name, if one is/depends on the running kernel put it last
+    // Group packages by name and architecture before ordering each group by retention priority.
+    if (auto order = name_arch(sa) <=> name_arch(sb); order != 0) {
+        return order < 0 ? -1 : 1;
+    }
 
     // move available packages to end of the list
     if (pool->installed != sa->repo)
@@ -240,14 +242,6 @@ int obsq_cmp(const Id * ap, const Id * bp, const ObsoleteCmpData * s_cb) {
     return *ap - *bp;
 }
 
-inline bool name_solvable_cmp_key(const Solvable * first, const Solvable * second) {
-    return first->name < second->name;
-}
-
-inline bool name_solvable_id_name_cmp_key(const Solvable * first, const Id second) {
-    return first->name < second;
-}
-
 }  // namespace
 
 
@@ -307,24 +301,22 @@ bool GoalPrivate::limit_installonly_packages(libdnf5::solv::IdQueue & job, Id ru
 
     const InstallonlyCmpData installonly_cmp_data{spool, running_kernel};
     installed_after_transaction_providers.sort(&installonly_cmp, &installonly_cmp_data);
-    std::sort(available_unused_providers.begin(), available_unused_providers.end(), name_solvable_cmp_key);
+    std::ranges::sort(available_unused_providers, {}, name_arch);
 
-    libdnf5::solv::IdQueue same_names;
-    // For each set of `installed_after_transaction_providers` with the same name that are being installed in the transaction
-    // ensure at most `installonly_limit` are installed.
-    // Also for each name ensure `available_unused_providers` with that name are not installed.
+    libdnf5::solv::IdQueue group;
+    // Apply the limit independently to each name and architecture being installed.
     while (!installed_after_transaction_providers.empty()) {
-        Id name =
-            same_name_subqueue(spool, &installed_after_transaction_providers.get_queue(), &same_names.get_queue());
-        if (same_names.size() <= static_cast<int>(installonly_limit)) {
+        const auto key =
+            pop_name_arch_group(spool, &installed_after_transaction_providers.get_queue(), &group.get_queue());
+        if (group.size() <= static_cast<int>(installonly_limit)) {
             continue;
         }
 
         // Check if the over the limit packages are being installed in the transaction.
         // If they are not don't add them, we don't want to add the removes to unrelated transactions.
         bool installing = false;
-        for (int k = 0; k < same_names.size(); ++k) {
-            Id id = same_names[k];
+        for (int k = 0; k < group.size(); ++k) {
+            Id id = group[k];
             Solvable * s = spool.id2solvable(id);
             if (spool->installed != s->repo) {
                 installing = true;
@@ -332,24 +324,21 @@ bool GoalPrivate::limit_installonly_packages(libdnf5::solv::IdQueue & job, Id ru
             }
         }
         if (!installing) {
-            unrelated_overlimit_installonly.push_back(same_names);
+            unrelated_overlimit_installonly.push_back(group);
             continue;
         }
 
         // We want to avoid reinstalling packages marked for ERASE, therefore
         // if some unused provider is also available we need to mark it ERASE as well.
-        auto low = std::lower_bound(
-            available_unused_providers.begin(), available_unused_providers.end(), name, name_solvable_id_name_cmp_key);
-        while (low != available_unused_providers.end() && (*low)->name == name) {
-            job.push_back(SOLVER_ERASE | SOLVER_SOLVABLE, spool.solvable2id(*low));
-            ++low;
+        for (auto * provider : std::ranges::equal_range(available_unused_providers, key, {}, name_arch)) {
+            job.push_back(SOLVER_ERASE | SOLVER_SOLVABLE, spool.solvable2id(provider));
         }
 
         reresolve = true;
 
         int excluded_installed_count = 0;
-        for (int j = 0; j < same_names.size(); ++j) {
-            Id id = same_names[j];
+        for (int j = 0; j < group.size(); ++j) {
+            Id id = group[j];
             if (spool.is_installed(id) && spool.is_solvable_excluded(id)) {
                 excluded_installed_count++;
             }
@@ -357,8 +346,8 @@ bool GoalPrivate::limit_installonly_packages(libdnf5::solv::IdQueue & job, Id ru
 
         // We have to keep excluded installed packages
         int slots = static_cast<int>(installonly_limit) - excluded_installed_count;
-        for (int j = 0; j < same_names.size(); ++j) {
-            Id id = same_names[j];
+        for (int j = 0; j < group.size(); ++j) {
+            Id id = group[j];
 
             Id action = SOLVER_ERASE;
             if (spool.is_installed(id) && spool.is_solvable_excluded(id)) {
