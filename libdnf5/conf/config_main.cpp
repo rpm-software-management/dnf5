@@ -106,6 +106,12 @@ static std::string get_user_agent() {
         base_arch);
 }
 
+// Default download concurrency. The two knobs must move together (a single
+// one is capped by the other); per-mirror is kept more conservative to
+// protect small mirrors.
+constexpr std::uint32_t DEFAULT_MAX_PARALLEL_DOWNLOADS = 8;
+constexpr std::uint32_t DEFAULT_MAX_DOWNLOADS_PER_MIRROR = 6;
+
 class ConfigMain::Impl {
     friend class ConfigMain;
 
@@ -297,8 +303,8 @@ class ConfigMain::Impl {
         }};
 
     OptionSeconds timeout{30};
-    OptionNumber<std::uint32_t> max_parallel_downloads{3, 1};
-    OptionNumber<std::uint32_t> max_downloads_per_mirror{3, 1};
+    OptionNumber<std::uint32_t> max_parallel_downloads{DEFAULT_MAX_PARALLEL_DOWNLOADS, 1};
+    OptionNumber<std::uint32_t> max_downloads_per_mirror{DEFAULT_MAX_DOWNLOADS_PER_MIRROR, 1};
     OptionSeconds metadata_expire{60 * 60 * 48};
     OptionString sslcacert{""};
     OptionBool sslverify{true};

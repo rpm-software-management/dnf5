@@ -1183,7 +1183,7 @@ configuration.
 
     Maximum number of simultaneous downloads. Max is ``20``.
 
-    Default: ``3``.
+    Default: ``8``.
 
 .. _max_downloads_per_mirror_options-label:
 
@@ -1192,7 +1192,7 @@ configuration.
 
     Maximum number of simultaneous downloads per mirror. Max is ``20``.
 
-    Default: ``3``.
+    Default: ``6``.
 
 .. _metadata_expire_options-label:
 
