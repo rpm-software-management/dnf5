@@ -182,6 +182,8 @@ def string_to_bool(value):
 
 
 def before_scenario(context, scenario):
+    os.environ["DNF5_FORCE_COLUMNS"] = "0"
+
     if "xfail" in scenario.effective_tags:
         skip = True
         tags = context.config.tags

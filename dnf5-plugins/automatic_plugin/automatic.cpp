@@ -435,7 +435,9 @@ void AutomaticCommand::run() {
                 libdnf5::cli::output::TransactionTable table(
                     static_cast<libdnf5::cli::output::ITransaction &>(cli_output_transaction));
                 table.set_colors_enabled(false);
-                table.set_term_width(80);
+                if (!table.set_width_from_env()) {
+                    table.set_term_width(80);
+                }
                 table.set_output_stream(fd);
                 table.print_table();
                 table.print_summary();

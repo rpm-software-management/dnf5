@@ -48,6 +48,8 @@ public:
 
     void set_colors_enabled(bool enable);
     void set_term_width(std::size_t width);
+    void set_unlimited_width();
+    bool set_width_from_env();
     void set_output_stream(std::FILE * fd);
 
 private:
