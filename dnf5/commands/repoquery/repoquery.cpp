@@ -33,7 +33,9 @@
 #include <libdnf5/rpm/package.hpp>
 #include <libdnf5/rpm/package_query.hpp>
 #include <libdnf5/rpm/package_set.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
+#include <libdnf5/utils/format.hpp>
 #include <libdnf5/utils/patterns.hpp>
 
 namespace dnf5 {
@@ -84,7 +86,7 @@ void RepoqueryCommand::set_argument_parser() {
     // OPTION GROUPS
 
     auto * repoquery_formatting = get_context().get_argument_parser().add_new_group("repoquery_formatting");
-    repoquery_formatting->set_header("Formatting:");
+    repoquery_formatting->set_header(_("Formatting:"));
     cmd.register_group(repoquery_formatting);
 
     // CONFLICT GROUPS
@@ -98,7 +100,7 @@ void RepoqueryCommand::set_argument_parser() {
 
     auto keys =
         parser.add_new_positional_arg("package-spec-NIF", ArgumentParser::PositionalArg::UNLIMITED, nullptr, nullptr);
-    keys->set_description("List of package-spec-NIF to match");
+    keys->set_description(_("List of package-spec-NIF to match"));
     keys->set_parse_hook_func(
         [this]([[maybe_unused]] ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {
@@ -121,7 +123,7 @@ void RepoqueryCommand::set_argument_parser() {
         parser.add_init_value(std::unique_ptr<libdnf5::OptionBool>(new libdnf5::OptionBool(true))));
     auto available = parser.add_new_named_arg("available");
     available->set_long_name("available");
-    available->set_description("Query available packages (default).");
+    available->set_description(_("Query available packages (default)."));
     available->set_const_value("true");
     available->link_value(available_option);
     cmd.register_named_arg(available);
@@ -130,7 +132,7 @@ void RepoqueryCommand::set_argument_parser() {
         parser.add_init_value(std::unique_ptr<libdnf5::OptionBool>(new libdnf5::OptionBool(false))));
     auto installed = parser.add_new_named_arg("installed");
     installed->set_long_name("installed");
-    installed->set_description("Query installed packages.");
+    installed->set_description(_("Query installed packages."));
     installed->set_const_value("true");
     installed->link_value(installed_option);
     cmd.register_named_arg(installed);
@@ -146,7 +148,7 @@ void RepoqueryCommand::set_argument_parser() {
         parser.add_init_value(std::unique_ptr<libdnf5::OptionBool>(new libdnf5::OptionBool(false))));
     auto leaves = parser.add_new_named_arg("leaves");
     leaves->set_long_name("leaves");
-    leaves->set_description("Limit to groups of installed packages not required by other installed packages.");
+    leaves->set_description(_("Limit to groups of installed packages not required by other installed packages."));
     leaves->set_const_value("true");
     leaves->link_value(leaves_option);
     leaves->add_conflict_argument(*available);
@@ -157,7 +159,7 @@ void RepoqueryCommand::set_argument_parser() {
         parser.add_init_value(std::unique_ptr<libdnf5::OptionBool>(new libdnf5::OptionBool(false))));
     auto userinstalled = parser.add_new_named_arg("userinstalled");
     userinstalled->set_long_name("userinstalled");
-    userinstalled->set_description("Limit to packages that are not installed as dependencies or weak dependencies.");
+    userinstalled->set_description(_("Limit to packages that are not installed as dependencies or weak dependencies."));
     userinstalled->set_const_value("true");
     userinstalled->link_value(userinstalled_option);
     userinstalled->add_conflict_argument(*installed);
@@ -168,8 +170,8 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "duplicates",
         '\0',
-        "Limit to installed duplicate packages (i.e. more package versions for  the  same  name and "
-        "architecture). Installonly packages are excluded from this set.",
+        _("Limit to installed duplicate packages (i.e. more package versions for  the  same  name and "
+          "architecture). Installonly packages are excluded from this set."),
         false);
     only_outputs_installed->push_back(duplicates->get_arg());
 
@@ -177,26 +179,30 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "unneeded",
         '\0',
-        "Limit to unneeded installed packages (i.e. packages that were installed as "
-        "dependencies but are no longer needed).",
+        _("Limit to unneeded installed packages (i.e. packages that were installed as "
+          "dependencies but are no longer needed)."),
         false);
     only_outputs_installed->push_back(unneeded->get_arg());
 
     installonly = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "installonly", '\0', "Limit to installed installonly packages.", false);
+        *this, "installonly", '\0', _("Limit to installed installonly packages."), false);
     only_outputs_installed->push_back(installonly->get_arg());
 
     // FILTERS THAT REQUIRE BOTH INSTALLED AND AVAILABLE PACKAGES TO BE LOADED:
 
     extras = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "extras", '\0', "Limit to installed packages that are not present in any available repository.", false);
+        *this,
+        "extras",
+        '\0',
+        _("Limit to installed packages that are not present in any available repository."),
+        false);
     only_outputs_installed->push_back(extras->get_arg());
 
     upgrades = std::make_unique<libdnf5::cli::session::BoolOption>(
         *this,
         "upgrades",
         '\0',
-        "Limit to available packages that provide an upgrade for some already installed package.",
+        _("Limit to available packages that provide an upgrade for some already installed package."),
         false);
 
     // SIMPLE FILTERS:
@@ -215,7 +221,7 @@ void RepoqueryCommand::set_argument_parser() {
     auto * latest_limit = parser.add_new_named_arg("latest-limit");
     latest_limit->set_long_name("latest-limit");
     latest_limit->set_description(
-        "Limit to N latest packages for a given name.arch (or all except N latest if N is negative).");
+        _("Limit to N latest packages for a given name.arch (or all except N latest if N is negative)."));
     latest_limit->set_arg_value_help("N");
     latest_limit->set_has_value(true);
     latest_limit->link_value(latest_limit_option);
@@ -225,7 +231,7 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "whatdepends",
         '\0',
-        "Limit to packages that require, enhance, recommend, suggest or supplement any of <capabilities>.",
+        _("Limit to packages that require, enhance, recommend, suggest or supplement any of <capabilities>."),
         "CAPABILITY,...",
         "",
         false,
@@ -234,7 +240,7 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "whatconflicts",
         '\0',
-        "Limit to packages that conflict with any of <capabilities>.",
+        _("Limit to packages that conflict with any of <capabilities>."),
         "CAPABILITY,...",
         "",
         false,
@@ -243,8 +249,8 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "whatenhances",
         '\0',
-        "Limit to packages that enhance any of <capabilities>. Use --whatdepends if you want to "
-        "list all depending packages.",
+        _("Limit to packages that enhance any of <capabilities>. Use --whatdepends if you want to "
+          "list all depending packages."),
         "CAPABILITY,...",
         "",
         false,
@@ -253,7 +259,7 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "whatobsoletes",
         '\0',
-        "Limit to packages that obsolete any of <capabilities>.",
+        _("Limit to packages that obsolete any of <capabilities>."),
         "CAPABILITY,...",
         "",
         false,
@@ -262,7 +268,7 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "whatprovides",
         '\0',
-        "Limit to packages that provide any of <capabilities>.",
+        _("Limit to packages that provide any of <capabilities>."),
         "CAPABILITY,...",
         "",
         false,
@@ -271,8 +277,8 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "whatrecommends",
         '\0',
-        "Limit to packages that recommend any of <capabilities>. Use --whatdepends if you want "
-        "to list all depending packages.",
+        _("Limit to packages that recommend any of <capabilities>. Use --whatdepends if you want "
+          "to list all depending packages."),
         "CAPABILITY,...",
         "",
         false,
@@ -281,8 +287,8 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "whatrequires",
         '\0',
-        "Limit to packages that require any of <capabilities>. Use --whatdepends if you want to "
-        "list all depending packages.",
+        _("Limit to packages that require any of <capabilities>. Use --whatdepends if you want to "
+          "list all depending packages."),
         "CAPABILITY,...",
         "",
         false,
@@ -291,8 +297,8 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "whatsupplements",
         '\0',
-        "Limit to packages that supplement any of <capabilities>. Use --whatdepends if you "
-        "want to list all depending packages.",
+        _("Limit to packages that supplement any of <capabilities>. Use --whatdepends if you "
+          "want to list all depending packages."),
         "CAPABILITY,...",
         "",
         false,
@@ -301,29 +307,29 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "whatsuggests",
         '\0',
-        "Limit to packages that suggest any of <capabilities>. Use --whatdepends if you want to "
-        "list all depending packages.",
+        _("Limit to packages that suggest any of <capabilities>. Use --whatdepends if you want to "
+          "list all depending packages."),
         "CAPABILITY,...",
         "",
         false,
         ",");
 
     arch = std::make_unique<libdnf5::cli::session::AppendStringListOption>(
-        *this, "arch", '\0', "Limit to packages of these architectures.", "ARCH,...", "", false, ",");
+        *this, "arch", '\0', _("Limit to packages of these architectures."), "ARCH,...", "", false, ",");
 
     file = std::make_unique<libdnf5::cli::session::AppendStringListOption>(
-        *this, "file", 'f', "Limit to packages that own these files.", "FILE,...", "", false, ",");
+        *this, "file", 'f', _("Limit to packages that own these files."), "FILE,...", "", false, ",");
 
     exactdeps = std::make_unique<libdnf5::cli::session::BoolOption>(
         *this,
         "exactdeps",
         '\0',
-        "Limit to packages that require <capability> specified by --whatrequires. This option is stackable "
-        "with --whatrequires or --whatdepends only.",
+        _("Limit to packages that require <capability> specified by --whatrequires. This option is stackable "
+          "with --whatrequires or --whatdepends only."),
         false);
 
     recent = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "recent", '\0', "Limit to only recently changed packages.", false);
+        *this, "recent", '\0', _("Limit to only recently changed packages."), false);
 
     // TRANSFORMS:
 
@@ -331,11 +337,12 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "srpm",
         '\0',
-        "After filtering is finished use packages' corresponding source RPMs for output (enables source repositories).",
+        _("After filtering is finished use packages' corresponding source RPMs for output (enables source "
+          "repositories)."),
         false);
 #ifdef WITH_MODULEMD
     disable_modular_filtering = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "disable-modular-filtering", '\0', "Include packages of inactive module streams.", false);
+        *this, "disable-modular-filtering", '\0', _("Include packages of inactive module streams."), false);
 #endif
 
     // Allowed values for --providers-of options (these package attributes return ReldepLists)
@@ -359,10 +366,10 @@ void RepoqueryCommand::set_argument_parser() {
     // Drop the empty option from the description of supported values
     allowed_values.pop_back();
     allowed_values.back() = '.';
-    providers_of->set_description(
-        "After filtering is finished get selected attribute of packages and output packages that provide it. "
-        "Supports: " +
-        allowed_values);
+    providers_of->set_description(libdnf5::utils::sformat(
+        _("After filtering is finished get selected attribute of packages and output packages that provide it. "
+          "Supports: {}"),
+        allowed_values));
     providers_of->set_has_value(true);
     providers_of->set_long_name("providers-of");
     providers_of->link_value(providers_of_option);
@@ -373,7 +380,7 @@ void RepoqueryCommand::set_argument_parser() {
         *this,
         "recursive",
         '\0',
-        "Used with --whatrequires or --providers-of=requires options to query the packages recursively.",
+        _("Used with --whatrequires or --providers-of=requires options to query the packages recursively."),
         false);
 
     // FORMATTING OPTIONS:
@@ -383,7 +390,7 @@ void RepoqueryCommand::set_argument_parser() {
     auto info = parser.add_new_named_arg("info");
     info->set_long_name("info");
     info->set_short_name('i');
-    info->set_description("Show detailed information about the packages.");
+    info->set_description(_("Show detailed information about the packages."));
     info->set_const_value("true");
     info->link_value(info_option);
     repoquery_formatting->register_argument(info);
@@ -394,7 +401,7 @@ void RepoqueryCommand::set_argument_parser() {
         dynamic_cast<libdnf5::OptionBool *>(parser.add_init_value(std::make_unique<libdnf5::OptionBool>(false)));
     auto query_tags = parser.add_new_named_arg("querytags");
     query_tags->set_long_name("querytags");
-    query_tags->set_description("Display available tags for --queryformat.");
+    query_tags->set_description(_("Display available tags for --queryformat."));
     query_tags->set_const_value("true");
     query_tags->link_value(querytags_option);
     repoquery_formatting->register_argument(query_tags);
@@ -406,7 +413,7 @@ void RepoqueryCommand::set_argument_parser() {
         parser.add_init_value(std::make_unique<libdnf5::OptionString>("%{full_nevra}\n")));
     auto query_format = parser.add_new_named_arg("queryformat");
     query_format->set_long_name("queryformat");
-    query_format->set_description("Display format for packages. Default is \"%{full_nevra}\".");
+    query_format->set_description(_("Display format for packages. Default is \"%{full_nevra}\"."));
     query_format->set_has_value(true);
     query_format->set_arg_value_help("QUERYFORMAT");
     query_format->link_value(query_format_option);
@@ -415,7 +422,7 @@ void RepoqueryCommand::set_argument_parser() {
     formatting_conflicts->push_back(query_format);
 
     changelogs = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "changelogs", '\0', "Display package changelogs.", false);
+        *this, "changelogs", '\0', _("Display package changelogs."), false);
     repoquery_formatting->register_argument(changelogs->get_arg());
     formatting_conflicts->push_back(changelogs->get_arg());
 
@@ -428,7 +435,8 @@ void RepoqueryCommand::set_argument_parser() {
     pkg_attrs_options.pop_back();
     for (auto & pkg_attr : pkg_attrs_options) {
         auto * arg = parser.add_new_named_arg(pkg_attr);
-        arg->set_description("Like --queryformat=\"%{" + pkg_attr + "}\" but deduplicated and sorted.");
+        arg->set_description(libdnf5::utils::sformat(
+            _("Like --queryformat=\"{}\" but deduplicated and sorted."), "%{" + pkg_attr + "}"));
         arg->set_has_value(false);
         arg->set_const_value(pkg_attr);
         // The option names use '-' separator instead of '_'

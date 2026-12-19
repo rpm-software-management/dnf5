@@ -27,6 +27,7 @@
 #include <libdnf5/common/exception.hpp>
 #include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
+#include <libdnf5/utils/format.hpp>
 
 #include <cstring>
 #include <iomanip>
@@ -503,7 +504,7 @@ libdnf5::cli::ArgumentParser::NamedArg * ArgumentParser::NamedArg::add_alias(
     if (!get_long_name().empty()) {
         descr += "'--" + get_long_name() + "'";
     }
-    alias->set_description(fmt::format("Alias for {}", descr));
+    alias->set_description(libdnf5::utils::sformat(_("Alias for {}"), descr));
 
     // Copy from source argument
     alias->set_has_value(get_has_value());
@@ -681,15 +682,17 @@ void ArgumentParser::Command::help() const noexcept {
     for (const auto * cmd = this; cmd; cmd = cmd->parent) {
         std::string tmp = cmd->get_id();
         if (!cmd->get_named_args().empty()) {
-            tmp += cmd->parent ? " [OPTIONS]" : " [GLOBAL OPTIONS]";
+            tmp += ' ';
+            tmp += cmd->parent ? _("[OPTIONS]") : _("[GLOBAL OPTIONS]");
         }
         if (!cmd->get_positional_args().empty()) {
-            tmp += " [ARGUMENTS]";
+            tmp += ' ';
+            tmp += _("[ARGUMENTS]");
         }
         usage = tmp + ' ' + usage;
     }
     if (!cmds.empty()) {
-        usage += "<COMMAND> ...";
+        usage += _("<COMMAND> ...");
     }
 
     // print usage
@@ -857,7 +860,11 @@ std::vector<std::string> ArgumentParser::Command::get_invocation() const noexcep
     return invocation;
 }
 
-ArgumentParser::Command::Command(ArgumentParser & owner, const std::string & id) : Argument(owner, id) {}
+ArgumentParser::Command::Command(ArgumentParser & owner, const std::string & id)
+    : Argument(owner, id),
+      commands_help_header(_("Commands:")),
+      named_args_help_header(_("Options:")),
+      positional_args_help_header(_("Arguments:")) {}
 
 void ArgumentParser::Command::print_complete(
     const char * arg,

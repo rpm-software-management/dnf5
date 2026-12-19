@@ -52,13 +52,13 @@ void SearchCommand::set_argument_parser() {
     patterns = std::make_unique<SearchPatternsArguments>(*this, get_context());
 
     show_duplicates = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "showduplicates", '\0', "Show all versions of the packages, not only the latest ones.", false);
+        *this, "showduplicates", '\0', _("Show all versions of the packages, not only the latest ones."), false);
 
     search_name = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "name", '\0', "Limit the search to the Name field.", false);
+        *this, "name", '\0', _("Limit the search to the Name field."), false);
 
     search_summary = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "summary", '\0', "Limit the search to the Summary field.", false);
+        *this, "summary", '\0', _("Limit the search to the Summary field."), false);
 }
 
 void SearchCommand::configure() {

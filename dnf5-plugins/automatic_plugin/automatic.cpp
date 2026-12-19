@@ -225,6 +225,7 @@ void AutomaticCommand::set_parent_command() {
 
 void AutomaticCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
+    cmd.set_description(_("Download and install updates automatically"));
     cmd.set_long_description(
         _("An alternative CLI to 'dnf upgrade' suitable to be executed automatically and regularly."));
 

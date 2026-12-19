@@ -69,7 +69,7 @@ void ReposyncCommand::set_argument_parser() {
     auto * arch_arg = parser.add_new_named_arg("arch");
     arch_arg->set_long_name("arch");
     arch_arg->set_short_name('a');
-    arch_arg->set_description("Limit downloaded packages to given architectures");
+    arch_arg->set_description(_("Limit downloaded packages to given architectures"));
     arch_arg->set_has_value(true);
     arch_arg->set_arg_value_help("<ARCH>,...");
     arch_arg->set_parse_hook_func([this](
@@ -86,7 +86,7 @@ void ReposyncCommand::set_argument_parser() {
 
     auto * srpm_arg = parser.add_new_named_arg("srpm");
     srpm_arg->set_long_name("srpm");
-    srpm_arg->set_description("Download source packages");
+    srpm_arg->set_description(_("Download source packages"));
     srpm_arg->set_has_value(false);
     srpm_arg->set_parse_hook_func([this](
                                       [[maybe_unused]] libdnf5::cli::ArgumentParser::NamedArg * arg,
@@ -98,13 +98,13 @@ void ReposyncCommand::set_argument_parser() {
     cmd.register_named_arg(srpm_arg);
 
     newest_option = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "newest-only", 'n', "Download only newest packages per-repo", false);
+        *this, "newest-only", 'n', _("Download only newest packages per-repo"), false);
 
     latest_limit_option = dynamic_cast<libdnf5::OptionNumber<std::int32_t> *>(
         parser.add_init_value(std::make_unique<libdnf5::OptionNumber<std::int32_t>>(0)));
     auto * latest_limit_arg = parser.add_new_named_arg("latest-limit");
     latest_limit_arg->set_long_name("latest-limit");
-    latest_limit_arg->set_description("Download only N latest packages for each name.arch per-repo");
+    latest_limit_arg->set_description(_("Download only N latest packages for each name.arch per-repo"));
     latest_limit_arg->set_has_value(true);
     latest_limit_arg->set_arg_value_help("N");
     latest_limit_arg->link_value(latest_limit_option);
@@ -128,28 +128,32 @@ void ReposyncCommand::set_argument_parser() {
     cmd.register_named_arg(latest_limit_arg);
 
     remote_time_option = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "remote-time", '\0', "Set timestamps of the downloaded files according to remote side", false);
+        *this, "remote-time", '\0', _("Set timestamps of the downloaded files according to remote side"), false);
 
     norepopath_option = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "norepopath", '\0', "Don't add the reponame to the download path", false);
+        *this, "norepopath", '\0', _("Don't add the reponame to the download path"), false);
     delete_option = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "delete", '\0', "Delete local packages no longer present in repository", false);
+        *this, "delete", '\0', _("Delete local packages no longer present in repository"), false);
 
     urls_option = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "urls", 'u', "Print URLs where the rpms can be downloaded instead of downloading", false);
+        *this, "urls", 'u', _("Print URLs where the rpms can be downloaded instead of downloading"), false);
 
     gpgcheck_option = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "gpgcheck", 'g', "Remove packages that fail OpenPGP signature checking after downloading", false);
+        *this, "gpgcheck", 'g', _("Remove packages that fail OpenPGP signature checking after downloading"), false);
 
     download_metadata_option = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "download-metadata", '\0', "Download all repository metadata", false);
+        *this, "download-metadata", '\0', _("Download all repository metadata"), false);
 
     min_buildtime_option = std::make_unique<libdnf5::cli::session::DateOption>(
-        *this, "min-buildtime", 0, "Download only packages with buildtime newer or equal to YYYY-MM-DD", "YYYY-MM-DD");
+        *this,
+        "min-buildtime",
+        0,
+        _("Download only packages with buildtime newer or equal to YYYY-MM-DD"),
+        "YYYY-MM-DD");
 
     auto * destdir_arg = parser.add_new_named_arg("destdir");
     destdir_arg->set_long_name("destdir");
-    destdir_arg->set_description("Root path under which the downloaded repositories are stored");
+    destdir_arg->set_description(_("Root path under which the downloaded repositories are stored"));
     destdir_arg->set_has_value(true);
     destdir_arg->set_arg_value_help("<DIR>");
     destdir_arg->link_value(&ctx.get_base().get_config().get_destdir_option());
@@ -159,7 +163,7 @@ void ReposyncCommand::set_argument_parser() {
         dynamic_cast<libdnf5::OptionString *>(parser.add_init_value(std::make_unique<libdnf5::OptionString>("")));
     auto safe_write_path_arg = parser.add_new_named_arg("safe_write_path");
     safe_write_path_arg->set_long_name("safe-write-path");
-    safe_write_path_arg->set_description("Filesystem path considered safe for writing");
+    safe_write_path_arg->set_description(_("Filesystem path considered safe for writing"));
     safe_write_path_arg->set_has_value(true);
     safe_write_path_arg->set_arg_value_help("<DIR>");
     safe_write_path_arg->link_value(safe_write_path_option);
@@ -169,7 +173,7 @@ void ReposyncCommand::set_argument_parser() {
         dynamic_cast<libdnf5::OptionString *>(parser.add_init_value(std::make_unique<libdnf5::OptionString>("")));
     auto metadata_path_arg = parser.add_new_named_arg("metadata_path");
     metadata_path_arg->set_long_name("metadata-path");
-    metadata_path_arg->set_description("Root path under which the downloaded metadata are stored");
+    metadata_path_arg->set_description(_("Root path under which the downloaded metadata are stored"));
     metadata_path_arg->set_has_value(true);
     metadata_path_arg->set_arg_value_help("<DIR>");
     metadata_path_arg->link_value(metadata_path_option);

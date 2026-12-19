@@ -21,6 +21,7 @@
 
 #include <dnf5/shared_options.hpp>
 #include <libdnf5/conf/const.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 namespace dnf5 {
 
@@ -41,7 +42,7 @@ void InstallCommand::set_argument_parser() {
     cmd.set_description(_("Install software"));
 
     auto keys = parser.add_new_positional_arg("specs", ArgumentParser::PositionalArg::AT_LEAST_ONE, nullptr, nullptr);
-    keys->set_description("List of <package-spec-NPFB>|@<group-spec>|@<environment-spec> to install");
+    keys->set_description(_("List of <package-spec-NPFB>|@<group-spec>|@<environment-spec> to install"));
     keys->set_parse_hook_func(
         [this]([[maybe_unused]] ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {

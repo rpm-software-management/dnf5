@@ -26,6 +26,7 @@
 
 #include <dnf5daemon-server/dbus.hpp>
 #include <libdnf5/conf/option_string.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <memory>
 
@@ -44,11 +45,11 @@ void InstallCommand::set_argument_parser() {
     auto & parser = get_context().get_argument_parser();
     auto & cmd = *get_argument_parser_command();
 
-    cmd.set_description("install packages on the system");
+    cmd.set_description(_("install packages on the system"));
 
     auto skip_broken = parser.add_new_named_arg("skip_broken");
     skip_broken->set_long_name("skip-broken");
-    skip_broken->set_description("Whether broken packages can be skipped to resolve transaction problems.");
+    skip_broken->set_description(_("Whether broken packages can be skipped to resolve transaction problems."));
     skip_broken->set_has_value(true);
     skip_broken->set_arg_value_help("<yes|no>");
     skip_broken->link_value(&skip_broken_option);
@@ -56,7 +57,7 @@ void InstallCommand::set_argument_parser() {
 
     auto skip_unavailable = parser.add_new_named_arg("skip_unavailable");
     skip_unavailable->set_long_name("skip-unavailable");
-    skip_unavailable->set_description("Whether unavailable packages can be skipped.");
+    skip_unavailable->set_description(_("Whether unavailable packages can be skipped."));
     skip_unavailable->set_has_value(true);
     skip_unavailable->set_arg_value_help("<yes|no>");
     skip_unavailable->link_value(&skip_unavailable_option);
@@ -66,7 +67,7 @@ void InstallCommand::set_argument_parser() {
     cmd.register_named_arg(offline_arg);
 
     auto specs_arg = pkg_specs_argument(parser, libdnf5::cli::ArgumentParser::PositionalArg::AT_LEAST_ONE, pkg_specs);
-    specs_arg->set_description("List of packages to install");
+    specs_arg->set_description(_("List of packages to install"));
     cmd.register_positional_arg(specs_arg);
 }
 

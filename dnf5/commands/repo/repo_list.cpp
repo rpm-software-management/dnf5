@@ -33,7 +33,7 @@ using namespace libdnf5::cli;
 //TODO(amatej): Find a different way of sharing code rather than repoinfo inheriting from repolist
 void RepoListCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("List repositories");
+    cmd.set_description(_("List repositories"));
 
     all = std::make_unique<RepoAllOption>(*this);
     enabled = std::make_unique<RepoEnabledOption>(*this);

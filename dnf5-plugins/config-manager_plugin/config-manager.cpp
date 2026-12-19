@@ -45,12 +45,12 @@ void ConfigManagerCommand::set_parent_command() {
 void ConfigManagerCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
     cmd.set_description(_("Manage configuration"));
-    cmd.set_long_description("Manage main and repositories configuration, variables and add new repositories.");
+    cmd.set_long_description(_("Manage main and repositories configuration, variables and add new repositories."));
 }
 
 void ConfigManagerCommand::register_subcommands() {
     auto * config_manager_commands_group = get_context().get_argument_parser().add_new_group("config-manager_commands");
-    config_manager_commands_group->set_header("Commands:");
+    config_manager_commands_group->set_header(_("Commands:"));
     get_argument_parser_command()->register_group(config_manager_commands_group);
     register_subcommand(std::make_unique<ConfigManagerAddRepoCommand>(get_context()), config_manager_commands_group);
     register_subcommand(std::make_unique<ConfigManagerSetOptCommand>(get_context()), config_manager_commands_group);

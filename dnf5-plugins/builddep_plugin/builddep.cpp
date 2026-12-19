@@ -27,6 +27,7 @@
 #include <dnf5/shared_options.hpp>
 #include <libdnf5-cli/exception.hpp>
 #include <libdnf5/rpm/package_query.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 #include <rpm/rpmbuild.h>
 #include <rpm/rpmds.h>
@@ -52,10 +53,10 @@ void BuildDepCommand::set_argument_parser() {
     auto & parser = ctx.get_argument_parser();
 
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Install build dependencies for package or spec file");
+    cmd.set_description(_("Install build dependencies for package or spec file"));
 
     auto specs = parser.add_new_positional_arg("specs", ArgumentParser::PositionalArg::AT_LEAST_ONE, nullptr, nullptr);
-    specs->set_description("List of specifications. Accepts *.spec / *.src.rpm files or package name.");
+    specs->set_description(_("List of specifications. Accepts *.spec / *.src.rpm files or package name."));
     specs->set_parse_hook_func(
         [this]([[maybe_unused]] ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             parse_builddep_specs(argc, argv);
@@ -73,8 +74,8 @@ void BuildDepCommand::set_argument_parser() {
     defs->set_has_value(true);
     defs->set_arg_value_help("\"macro expr\"");
     defs->set_description(
-        "Define the RPM macro named \"macro\" to the value \"expr\" when parsing spec files. "
-        "Does not apply for source rpm files.");
+        _("Define the RPM macro named \"macro\" to the value \"expr\" when parsing spec files. "
+          "Does not apply for source rpm files."));
     defs->set_parse_hook_func(
         [this](
             [[maybe_unused]] ArgumentParser::NamedArg * arg, [[maybe_unused]] const char * option, const char * value) {
@@ -94,8 +95,8 @@ void BuildDepCommand::set_argument_parser() {
     with_bconds->set_has_value(true);
     with_bconds->set_arg_value_help("OPTION");
     with_bconds->set_description(
-        "Enable conditional build OPTION when parsing spec files. "
-        "Does not apply for source rpm files.");
+        _("Enable conditional build OPTION when parsing spec files. "
+          "Does not apply for source rpm files."));
     with_bconds->set_parse_hook_func(
         [this](
             [[maybe_unused]] ArgumentParser::NamedArg * arg, [[maybe_unused]] const char * option, const char * value) {
@@ -109,8 +110,8 @@ void BuildDepCommand::set_argument_parser() {
     without_bconds->set_has_value(true);
     without_bconds->set_arg_value_help("OPTION");
     without_bconds->set_description(
-        "Disable conditional build OPTION when parsing spec files. "
-        "Does not apply for source rpm files.");
+        _("Disable conditional build OPTION when parsing spec files. "
+          "Does not apply for source rpm files."));
     without_bconds->set_parse_hook_func(
         [this](
             [[maybe_unused]] ArgumentParser::NamedArg * arg, [[maybe_unused]] const char * option, const char * value) {
@@ -132,7 +133,7 @@ void BuildDepCommand::set_argument_parser() {
 
     auto spec_arg = parser.add_new_named_arg("spec");
     spec_arg->set_long_name("spec");
-    spec_arg->set_description("Treat following commandline arguments as spec files");
+    spec_arg->set_description(_("Treat following commandline arguments as spec files"));
     spec_arg->set_parse_hook_func([this](
                                       [[maybe_unused]] ArgumentParser::NamedArg * arg,
                                       [[maybe_unused]] const char * option,
@@ -144,7 +145,7 @@ void BuildDepCommand::set_argument_parser() {
 
     auto srpm_arg = parser.add_new_named_arg("srpm");
     srpm_arg->set_long_name("srpm");
-    srpm_arg->set_description("Treat following commandline arguments as source rpm");
+    srpm_arg->set_description(_("Treat following commandline arguments as source rpm"));
     srpm_arg->set_parse_hook_func([this](
                                       [[maybe_unused]] ArgumentParser::NamedArg * arg,
                                       [[maybe_unused]] const char * option,

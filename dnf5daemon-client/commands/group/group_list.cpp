@@ -27,6 +27,7 @@
 #include <libdnf5-cli/output/grouplist.hpp>
 #include <libdnf5/conf/option.hpp>
 #include <libdnf5/conf/option_string.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <iostream>
 
@@ -40,7 +41,7 @@ GroupListCommand::GroupListCommand(Context & context, const char * command)
     auto & parser = context.get_argument_parser();
     auto & cmd = *get_argument_parser_command();
 
-    cmd.set_description("search for packages matching keyword");
+    cmd.set_description(_("search for packages matching keyword"));
 
     available = std::make_unique<GroupAvailableOption>(*this);
     installed = std::make_unique<GroupInstalledOption>(*this);
@@ -54,7 +55,7 @@ GroupListCommand::GroupListCommand(Context & context, const char * command)
         ArgumentParser::PositionalArg::UNLIMITED,
         parser.add_init_value(std::unique_ptr<libdnf5::Option>(new libdnf5::OptionString(nullptr))),
         patterns_options);
-    keys->set_description("List of keys to match");
+    keys->set_description(_("List of keys to match"));
     cmd.register_positional_arg(keys);
 }
 

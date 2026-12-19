@@ -41,7 +41,7 @@ void RepoCommand::set_argument_parser() {
 void RepoCommand::register_subcommands() {
     // query commands
     auto * query_commands_group = get_context().get_argument_parser().add_new_group("repo_query_commands");
-    query_commands_group->set_header("Query Commands:");
+    query_commands_group->set_header(_("Query Commands:"));
     get_argument_parser_command()->register_group(query_commands_group);
     register_subcommand(std::make_unique<RepoListCommand>(get_context()), query_commands_group);
     register_subcommand(std::make_unique<RepoInfoCommand>(get_context()), query_commands_group);

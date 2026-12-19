@@ -26,6 +26,7 @@
 #include "group_upgrade.hpp"
 
 #include <dnf5/shared_options.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 namespace dnf5 {
 
@@ -37,20 +38,20 @@ void GroupCommand::set_parent_command() {
 }
 
 void GroupCommand::set_argument_parser() {
-    get_argument_parser_command()->set_description("Manage comps groups");
+    get_argument_parser_command()->set_description(_("Manage comps groups"));
 }
 
 void GroupCommand::register_subcommands() {
     // query commands
     auto * query_commands_group = get_context().get_argument_parser().add_new_group("group_query_commands");
-    query_commands_group->set_header("Query Commands:");
+    query_commands_group->set_header(_("Query Commands:"));
     get_argument_parser_command()->register_group(query_commands_group);
     register_subcommand(std::make_unique<GroupListCommand>(get_context()), query_commands_group);
     register_subcommand(std::make_unique<GroupInfoCommand>(get_context()), query_commands_group);
     // software management commands
     auto * software_management_commands_group =
         get_context().get_argument_parser().add_new_group("group_software_management_commands");
-    software_management_commands_group->set_header("Software Management Commands:");
+    software_management_commands_group->set_header(_("Software Management Commands:"));
     get_argument_parser_command()->register_group(software_management_commands_group);
     register_subcommand(std::make_unique<GroupInstallCommand>(get_context()), software_management_commands_group);
     register_subcommand(std::make_unique<GroupRemoveCommand>(get_context()), software_management_commands_group);

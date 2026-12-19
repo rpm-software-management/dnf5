@@ -23,6 +23,7 @@
 
 #include <libdnf5/conf/const.hpp>
 #include <libdnf5/repo/repo_config_override.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 
 #include <filesystem>
@@ -36,11 +37,11 @@ void ConfigManagerSetOptCommand::set_argument_parser() {
     auto & parser = ctx.get_argument_parser();
 
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Set configuration and repositories options");
+    cmd.set_description(_("Set configuration and repositories options"));
 
     auto opts_vals =
         parser.add_new_positional_arg("optvals", cli::ArgumentParser::PositionalArg::AT_LEAST_ONE, nullptr, nullptr);
-    opts_vals->set_description("List of options with values. Format: \"[REPO_ID.]option=value\"");
+    opts_vals->set_description(_("List of options with values. Format: \"[REPO_ID.]option=value\""));
     opts_vals->set_parse_hook_func([this](
                                        [[maybe_unused]] cli::ArgumentParser::PositionalArg * arg,
                                        int argc,
@@ -119,7 +120,7 @@ void ConfigManagerSetOptCommand::set_argument_parser() {
 
     auto create_missing_dirs_opt = parser.add_new_named_arg("create-missing-dir");
     create_missing_dirs_opt->set_long_name("create-missing-dir");
-    create_missing_dirs_opt->set_description("Allow to create missing directories");
+    create_missing_dirs_opt->set_description(_("Allow to create missing directories"));
     create_missing_dirs_opt->set_has_value(false);
     create_missing_dirs_opt->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char *) {
         create_missing_dirs = true;

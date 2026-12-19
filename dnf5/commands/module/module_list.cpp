@@ -24,6 +24,7 @@
 #include <libdnf5-cli/output/adapters/module.hpp>
 #include <libdnf5-cli/output/modulelist.hpp>
 #include <libdnf5/module/module_query.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 namespace dnf5 {
 
@@ -31,7 +32,7 @@ using namespace libdnf5::cli;
 
 void ModuleListCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("List module streams");
+    cmd.set_description(_("List module streams"));
 
     enabled = std::make_unique<ModuleEnabledOption>(*this);
     disabled = std::make_unique<ModuleDisabledOption>(*this);

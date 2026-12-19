@@ -976,7 +976,7 @@ Provides:       dnf5-command(repomanage) = %{version}-%{release}
 Core DNF5 plugins that enhance dnf5 with builddep, changelog, config-manager,
 copr, deptree, needs-restarting, repoclosure, repomanage, and reposync commands.
 
-%files -n dnf5-plugins -f dnf5-plugin-builddep.lang -f dnf5-plugin-changelog.lang -f dnf5-plugin-config-manager.lang -f dnf5-plugin-copr.lang -f dnf5-plugin-deptree.lang -f dnf5-plugin-needs-restarting.lang -f dnf5-plugin-repoclosure.lang -f dnf5-plugin-reposync.lang
+%files -n dnf5-plugins -f dnf5-plugin-builddep.lang -f dnf5-plugin-changelog.lang -f dnf5-plugin-config-manager.lang -f dnf5-plugin-copr.lang -f dnf5-plugin-deptree.lang -f dnf5-plugin-needs-restarting.lang -f dnf5-plugin-repoclosure.lang -f dnf5-plugin-repomanage.lang -f dnf5-plugin-reposync.lang
 %{_libdir}/dnf5/plugins/builddep_cmd_plugin.so
 %{_libdir}/dnf5/plugins/changelog_cmd_plugin.so
 %{_libdir}/dnf5/plugins/config-manager_cmd_plugin.so
@@ -1062,7 +1062,7 @@ Provides:       dnf5-command(manifest) = %{version}-%{release}
 %description plugin-manifest
 DNF5 plugin for working with RPM package manifest files.
 
-%files plugin-manifest
+%files plugin-manifest -f dnf5_cmd_manifest.lang
 %{_libdir}/dnf5/plugins/manifest_cmd_plugin.so
 %license gpl-2.0.txt
 %license lgpl-2.1.txt
@@ -1204,7 +1204,11 @@ mkdir -p %{buildroot}%{_libdir}/libdnf5/plugins
 %find_lang dnf5-plugin-deptree
 %find_lang dnf5-plugin-needs-restarting
 %find_lang dnf5-plugin-repoclosure
+%find_lang dnf5-plugin-repomanage
 %find_lang dnf5-plugin-reposync
+%if %{with plugin_manifest}
+%find_lang dnf5_cmd_manifest
+%endif
 %endif
 %if %{with dnf5daemon_client}
 %find_lang dnf5daemon-client

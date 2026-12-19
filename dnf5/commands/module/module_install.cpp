@@ -19,11 +19,13 @@
 
 #include "module_install.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+
 namespace dnf5 {
 
 void ModuleInstallCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Install module profiles, including their packages.");
+    cmd.set_description(_("Install module profiles, including their packages."));
 }
 
 void ModuleInstallCommand::run() {}

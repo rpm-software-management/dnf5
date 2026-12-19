@@ -23,6 +23,7 @@
 
 #include <fmt/format.h>
 #include <libdnf5-cli/utils/userconfirm.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 #include <libdnf5/utils/fs/temp.hpp>
 
@@ -32,7 +33,7 @@ using namespace libdnf5::cli;
 
 void HistoryStoreCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("[experimental] Store transaction to a file");
+    cmd.set_description(_("[experimental] Store transaction to a file"));
     auto & ctx = get_context();
     auto & parser = ctx.get_argument_parser();
 
@@ -41,7 +42,7 @@ void HistoryStoreCommand::set_argument_parser() {
     auto output_arg = parser.add_new_named_arg("output");
     output_arg->set_long_name("output");
     output_arg->set_short_name('o');
-    output_arg->set_description("Path to a directory for storing the transaction, default is \"./transaction\"");
+    output_arg->set_description(_("Path to a directory for storing the transaction, default is \"./transaction\""));
     output_arg->set_has_value(true);
     output_arg->set_arg_value_help("PATH");
     output_arg->link_value(output_option);

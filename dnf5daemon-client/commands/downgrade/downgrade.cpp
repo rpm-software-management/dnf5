@@ -26,6 +26,7 @@
 
 #include <dnf5daemon-server/dbus.hpp>
 #include <libdnf5/conf/option_string.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <memory>
 
@@ -44,10 +45,10 @@ void DowngradeCommand::set_argument_parser() {
     auto & parser = get_context().get_argument_parser();
     auto & cmd = *get_argument_parser_command();
 
-    cmd.set_description("downgrade packages on the system");
+    cmd.set_description(_("downgrade packages on the system"));
 
     auto specs_arg = pkg_specs_argument(parser, libdnf5::cli::ArgumentParser::PositionalArg::AT_LEAST_ONE, pkg_specs);
-    specs_arg->set_description("List of packages to downgrade");
+    specs_arg->set_description(_("List of packages to downgrade"));
     cmd.register_positional_arg(specs_arg);
 
     auto offline_arg = create_offline_option(parser, &offline_option);

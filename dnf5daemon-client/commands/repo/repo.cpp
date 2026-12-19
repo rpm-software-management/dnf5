@@ -39,7 +39,7 @@ void RepoCommand::set_argument_parser() {
 
 void RepoCommand::register_subcommands() {
     auto * config_commands_repo = get_context().get_argument_parser().add_new_group("repo_config_commands");
-    config_commands_repo->set_header("Configuration Commands:");
+    config_commands_repo->set_header(_("Configuration Commands:"));
     get_argument_parser_command()->register_group(config_commands_repo);
     register_subcommand(std::make_unique<RepoEnableCommand>(get_context()), config_commands_repo);
     register_subcommand(std::make_unique<RepoDisableCommand>(get_context()), config_commands_repo);

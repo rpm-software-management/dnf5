@@ -246,13 +246,13 @@ void CheckCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
     cmd.set_description(_("Check for problems in the packagedb"));
     cmd.set_long_description(
-        "Checks the local packagedb and produces information on any problems it finds.\n"
-        "The set of checks performed can be specified with options.");
+        _("Checks the local packagedb and produces information on any problems it finds.\n"
+          "The set of checks performed can be specified with options."));
 
     cmd.register_named_arg(
-        create_option(parser, "dependencies", "Show missing dependencies and conflicts", dependencies));
-    cmd.register_named_arg(create_option(parser, "duplicates", "Show duplicated packages", duplicates));
-    cmd.register_named_arg(create_option(parser, "obsoleted", "Show obsoleted packages", obsoleted));
+        create_option(parser, "dependencies", _("Show missing dependencies and conflicts"), dependencies));
+    cmd.register_named_arg(create_option(parser, "duplicates", _("Show duplicated packages"), duplicates));
+    cmd.register_named_arg(create_option(parser, "obsoleted", _("Show obsoleted packages"), obsoleted));
 }
 
 

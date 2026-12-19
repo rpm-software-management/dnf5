@@ -4,6 +4,7 @@
 #include "repos.hpp"
 
 #include <libdnf5/repo/repo_config_override.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <map>
 
@@ -20,7 +21,7 @@ void RepoCommand::set_argument_parser() {
 
     auto opts_repos =
         parser.add_new_positional_arg("repos", cli::ArgumentParser::PositionalArg::AT_LEAST_ONE, nullptr, nullptr);
-    opts_repos->set_description("List of repos to be adjusted.");
+    opts_repos->set_description(_("List of repos to be adjusted."));
     opts_repos->set_parse_hook_func(
         [this]([[maybe_unused]] cli::ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
             for (int i = 0; i < argc; ++i) {
@@ -32,7 +33,7 @@ void RepoCommand::set_argument_parser() {
 
     auto create_missing_dirs_opt = parser.add_new_named_arg("create-missing-dir");
     create_missing_dirs_opt->set_long_name("create-missing-dir");
-    create_missing_dirs_opt->set_description("Allow to create missing directories");
+    create_missing_dirs_opt->set_description(_("Allow to create missing directories"));
     create_missing_dirs_opt->set_has_value(false);
     create_missing_dirs_opt->set_parse_hook_func([this](cli::ArgumentParser::NamedArg *, const char *, const char *) {
         create_missing_dirs = true;

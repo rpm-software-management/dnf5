@@ -23,6 +23,7 @@
 
 #include <dnf5/shared_options.hpp>
 #include <libdnf5-cli/output/transactioninfo.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 #include <iostream>
 
@@ -31,7 +32,7 @@ namespace dnf5 {
 using namespace libdnf5::cli;
 
 void HistoryInfoCommand::set_argument_parser() {
-    get_argument_parser_command()->set_description("Print details about transactions");
+    get_argument_parser_command()->set_description(_("Print details about transactions"));
 
     transaction_specs = std::make_unique<TransactionSpecArguments>(*this);
     auto & ctx = get_context();

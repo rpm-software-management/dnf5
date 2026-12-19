@@ -30,6 +30,8 @@
 #include "module_reset.hpp"
 #include "module_switch_to.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+
 namespace dnf5 {
 
 void ModuleCommand::set_parent_command() {
@@ -49,7 +51,7 @@ void ModuleCommand::register_subcommands() {
 
     // query commands
     auto * query_commands_group = parser.add_new_group("module_query_commands");
-    query_commands_group->set_header("Query Commands:");
+    query_commands_group->set_header(_("Query Commands:"));
     cmd.register_group(query_commands_group);
     register_subcommand(std::make_unique<ModuleListCommand>(get_context()), query_commands_group);
     register_subcommand(std::make_unique<ModuleInfoCommand>(get_context()), query_commands_group);
@@ -57,7 +59,7 @@ void ModuleCommand::register_subcommands() {
 
     // stream management commands
     auto * stream_management_commands_group = parser.add_new_group("module_stream_management_commands");
-    stream_management_commands_group->set_header("Stream Management Commands:");
+    stream_management_commands_group->set_header(_("Stream Management Commands:"));
     cmd.register_group(stream_management_commands_group);
     register_subcommand(std::make_unique<ModuleEnableCommand>(get_context()), stream_management_commands_group);
     // register_subcommand(std::make_unique<ModuleSwitchToCommand>(get_context()), stream_management_commands_group);

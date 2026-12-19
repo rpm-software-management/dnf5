@@ -19,11 +19,13 @@
 
 #include "module_remove.hpp"
 
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
+
 namespace dnf5 {
 
 void ModuleRemoveCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Remove installed module profiles including their packages.");
+    cmd.set_description(_("Remove installed module profiles including their packages."));
 }
 
 void ModuleRemoveCommand::run() {}

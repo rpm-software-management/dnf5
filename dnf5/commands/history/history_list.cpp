@@ -23,6 +23,7 @@
 
 #include <dnf5/shared_options.hpp>
 #include <libdnf5-cli/output/transactionlist.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 
 namespace dnf5 {
@@ -30,7 +31,7 @@ namespace dnf5 {
 using namespace libdnf5::cli;
 
 void HistoryListCommand::set_argument_parser() {
-    get_argument_parser_command()->set_description("List transactions");
+    get_argument_parser_command()->set_description(_("List transactions"));
 
     transaction_specs = std::make_unique<TransactionSpecArguments>(*this);
     reverse = std::make_unique<ReverseOption>(*this);

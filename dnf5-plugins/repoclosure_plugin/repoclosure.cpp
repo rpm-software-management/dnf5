@@ -26,6 +26,7 @@
 #include <libdnf5/rpm/package.hpp>
 #include <libdnf5/rpm/package_query.hpp>
 #include <libdnf5/rpm/reldep.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 #include <libdnf5/utils/bgettext/bgettext-mark-domain.h>
 #include <libdnf5/utils/format.hpp>
 
@@ -49,7 +50,7 @@ void RepoclosureCommand::set_argument_parser() {
 
     auto specs = parser.add_new_positional_arg(
         "specs", libdnf5::cli::ArgumentParser::PositionalArg::UNLIMITED, nullptr, nullptr);
-    specs->set_description("List of package specs to check closure for");
+    specs->set_description(_("List of package specs to check closure for"));
     specs->set_parse_hook_func(
         [this](
             [[maybe_unused]] libdnf5::cli::ArgumentParser::PositionalArg * arg, int argc, const char * const argv[]) {
@@ -62,7 +63,7 @@ void RepoclosureCommand::set_argument_parser() {
 
     auto * check_repos_arg = parser.add_new_named_arg("check");
     check_repos_arg->set_long_name("check");
-    check_repos_arg->set_description("Specify repo ids to check");
+    check_repos_arg->set_description(_("Specify repo ids to check"));
     check_repos_arg->set_has_value(true);
     check_repos_arg->set_arg_value_help("<REPO_ID>,...");
     check_repos_arg->set_parse_hook_func([this](
@@ -79,7 +80,7 @@ void RepoclosureCommand::set_argument_parser() {
 
     auto * arches_arg = parser.add_new_named_arg("arch");
     arches_arg->set_long_name("arch");
-    arches_arg->set_description("Only check packages of specified architectures.");
+    arches_arg->set_description(_("Only check packages of specified architectures."));
     arches_arg->set_has_value(true);
     arches_arg->set_arg_value_help("<ARCH>,...");
     arches_arg->set_parse_hook_func([this](
@@ -95,7 +96,7 @@ void RepoclosureCommand::set_argument_parser() {
     cmd.register_named_arg(arches_arg);
 
     newest = std::make_unique<libdnf5::cli::session::BoolOption>(
-        *this, "newest", '\0', "Only consider the latest version of a package from each repo.", false);
+        *this, "newest", '\0', _("Only consider the latest version of a package from each repo."), false);
 
     create_json_option(*this);
 }

@@ -21,6 +21,7 @@
 #include "mark.hpp"
 
 #include <dnf5/shared_options.hpp>
+#include <libdnf5/utils/bgettext/bgettext-lib.h>
 
 namespace dnf5 {
 
@@ -59,7 +60,7 @@ void MarkUserCommand::set_argument_parser() {
     auto & parser = ctx.get_argument_parser();
 
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Mark package as user-installed");
+    cmd.set_description(_("Mark package as user-installed"));
 
     pkg_specs = parser.add_new_values();
     auto specs_arg = parser.add_new_positional_arg(
@@ -67,7 +68,7 @@ void MarkUserCommand::set_argument_parser() {
         ArgumentParser::PositionalArg::AT_LEAST_ONE,
         parser.add_init_value(std::unique_ptr<libdnf5::Option>(new libdnf5::OptionString(nullptr))),
         pkg_specs);
-    specs_arg->set_description("List of package-spec-NPFB to mark");
+    specs_arg->set_description(_("List of package-spec-NPFB to mark"));
     specs_arg->set_complete_hook_func(
         [&ctx](const char * arg) { return ctx.match_specs(arg, true, false, false, false); });
     cmd.register_positional_arg(specs_arg);
@@ -92,10 +93,10 @@ void MarkGroupCommand::set_argument_parser() {
     auto & parser = ctx.get_argument_parser();
 
     auto & cmd = *get_argument_parser_command();
-    cmd.set_description("Mark package as installed by a group");
+    cmd.set_description(_("Mark package as installed by a group"));
 
     auto group_id_arg = parser.add_new_positional_arg("group_id", 1, nullptr, nullptr);
-    group_id_arg->set_description("Id of group the packages belong to");
+    group_id_arg->set_description(_("Id of group the packages belong to"));
     group_id_arg->set_parse_hook_func([this](
                                           [[maybe_unused]] ArgumentParser::PositionalArg * arg,
                                           [[maybe_unused]] int argc,
@@ -113,7 +114,7 @@ void MarkGroupCommand::set_argument_parser() {
         ArgumentParser::PositionalArg::AT_LEAST_ONE,
         parser.add_init_value(std::unique_ptr<libdnf5::Option>(new libdnf5::OptionString(nullptr))),
         pkg_specs);
-    specs_arg->set_description("List of package specs");
+    specs_arg->set_description(_("List of package specs"));
     specs_arg->set_complete_hook_func(
         [&ctx](const char * arg) { return ctx.match_specs(arg, true, false, false, false); });
     cmd.register_positional_arg(specs_arg);
