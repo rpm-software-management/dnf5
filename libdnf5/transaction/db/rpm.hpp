@@ -25,6 +25,8 @@
 #include "utils/sqlite3/sqlite3.hpp"
 
 #include <memory>
+#include <set>
+#include <utility>
 #include <vector>
 
 
@@ -58,7 +60,10 @@ public:
 
 
     /// Insert Package objects associated with a transaction into the database
-    static void insert_transaction_packages(libdnf5::utils::SQLite3 & conn, Transaction & trans);
+    static void insert_transaction_packages(
+        libdnf5::utils::SQLite3 & conn,
+        Transaction & trans,
+        const std::set<std::pair<std::size_t, std::size_t>> & replacements);
 };
 
 

@@ -909,9 +909,7 @@ GoalProblem Goal::Impl::add_replay_to_goal(
             // - The transaction doesn't contain an outbound action for this name-arch.
             //   This could happen during transaction reverting because upgrade/downgrade/reinstall (and obsoleting) actions are reverted as a REMOVE.
             //   For example upgrade transaction: [a-2 Upgrade, a-1 Replaced] is reverted to [a-2 Remove, a-1 Install].
-            //   This is because we don't store the "replaces" relationship in history DB (there is a table `item_replaced_by`, but it is not populated
-            //   and it doesn't seem worth it to populate it because of this use case) so we don't know which action to pick. We could try to guess
-            //   based on the transaction packages but check seems easier.
+            //   The replay data does not identify which package replaced each outbound package.
             if (package_replay.action == transaction::TransactionItemAction::INSTALL) {
                 bool na_has_outbound_action = false;
                 query_na.filter_installed();

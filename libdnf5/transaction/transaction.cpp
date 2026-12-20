@@ -36,6 +36,8 @@
 
 #include <libdnf5/utils/bgettext/bgettext-lib.h>
 
+#include <map>
+
 namespace libdnf5::transaction {
 
 class Transaction::Impl {
@@ -63,6 +65,9 @@ private:
     std::optional<std::vector<CompsEnvironment>> comps_environments;
     std::optional<std::vector<CompsGroup>> comps_groups;
     std::optional<std::vector<Package>> packages;
+
+    // Pairs of indices into packages, from the replaced package to its replacement.
+    std::set<std::pair<std::size_t, std::size_t>> package_replacements;
 
     BaseWeakPtr base;
 };
@@ -212,31 +217,44 @@ Package & Transaction::new_package() {
 
 void Transaction::fill_transaction_packages(
     const std::vector<libdnf5::base::TransactionPackage> & transaction_packages) {
-    for (auto & tspkg : transaction_packages) {
+    std::vector<const libdnf5::base::TransactionPackage *> ordered_packages;
+    ordered_packages.reserve(transaction_packages.size());
+    for (const auto & tspkg : transaction_packages) {
+        ordered_packages.push_back(&tspkg);
+    }
+
+    // If SOURCE_DATE_EPOCH is set, sort the package list for reproducibility.
+    // The system state update relies on the original transaction package order.
+    if (std::getenv("SOURCE_DATE_EPOCH") != nullptr) {
+        auto & logger = *p_impl->base->get_logger();
+        logger.debug(
+            "SOURCE_DATE_EPOCH detected; sorting {} packages for history DB reproducibility", ordered_packages.size());
+        std::sort(ordered_packages.begin(), ordered_packages.end(), [](const auto * a, const auto * b) {
+            return a->get_package().get_full_nevra() < b->get_package().get_full_nevra();
+        });
+    }
+
+    std::map<rpm::PackageId, std::size_t> inbound_indices;
+    for (const auto * tspkg : ordered_packages) {
         auto & new_pkg = new_package();
-        auto source_pkg = tspkg.get_package();
+        auto source_pkg = tspkg->get_package();
         new_pkg.set_name(source_pkg.get_name());
         new_pkg.set_epoch(source_pkg.get_epoch());
         new_pkg.set_version(source_pkg.get_version());
         new_pkg.set_release(source_pkg.get_release());
         new_pkg.set_arch(source_pkg.get_arch());
-        new_pkg.set_repoid(tspkg.get_package().get_repo_id());
-        new_pkg.set_action(tspkg.get_action());
-        new_pkg.set_reason(tspkg.get_reason());
+        new_pkg.set_repoid(source_pkg.get_repo_id());
+        new_pkg.set_action(tspkg->get_action());
+        new_pkg.set_reason(tspkg->get_reason());
+        if (new_pkg.is_inbound_action()) {
+            inbound_indices.emplace(source_pkg.get_id(), p_impl->packages->size() - 1);
+        }
     }
 
-    // If SOURCE_DATE_EPOCH is set, sort the package list for reproducibility.
-    // TODO(jlebon): This duplicates the RPM transaction code. Ideally we'd sort
-    // the package list once, but currently it's ordered a specific way for the
-    // system state update logic.
-    if (std::getenv("SOURCE_DATE_EPOCH") != nullptr && p_impl->packages) {
-        auto & logger = *p_impl->base->get_logger();
-        logger.debug(
-            "SOURCE_DATE_EPOCH detected; sorting {} packages for history DB reproducibility", p_impl->packages->size());
-        std::sort(p_impl->packages->begin(), p_impl->packages->end(), [](const auto & a, const auto & b) {
-            // we need to compare across different packages, so just do a stringy NEVRA cmp
-            return a.to_string() < b.to_string();
-        });
+    for (std::size_t i = 0; i < ordered_packages.size(); ++i) {
+        for (const auto & replacement : ordered_packages[i]->get_replaced_by()) {
+            p_impl->package_replacements.emplace(i, inbound_indices.at(replacement.get_id()));
+        }
     }
 }
 
@@ -321,7 +339,7 @@ void Transaction::start() {
 
         CompsEnvironmentDbUtils::insert_transaction_comps_environments(*conn, *this);
         CompsGroupDbUtils::insert_transaction_comps_groups(*conn, *this);
-        RpmDbUtils::insert_transaction_packages(*conn, *this);
+        RpmDbUtils::insert_transaction_packages(*conn, *this, p_impl->package_replacements);
         conn->exec("COMMIT");
     } catch (...) {
         conn->exec("ROLLBACK");

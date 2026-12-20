@@ -177,7 +177,10 @@ std::vector<Package> RpmDbUtils::get_transaction_packages(libdnf5::utils::SQLite
 }
 
 
-void RpmDbUtils::insert_transaction_packages(libdnf5::utils::SQLite3 & conn, Transaction & trans) {
+void RpmDbUtils::insert_transaction_packages(
+    libdnf5::utils::SQLite3 & conn,
+    Transaction & trans,
+    const std::set<std::pair<std::size_t, std::size_t>> & replacements) {
     auto query_rpm_select_pk = rpm_select_pk_new_query(conn);
     auto query_item_insert = item_insert_new_query(conn);
     auto query_pkg_name_insert_if_not_exists = pkg_name_insert_if_not_exists_new_query(conn);
@@ -185,7 +188,8 @@ void RpmDbUtils::insert_transaction_packages(libdnf5::utils::SQLite3 & conn, Tra
     auto query_rpm_insert = rpm_insert_new_query(conn);
     auto query_trans_item_insert = TransItemDbUtils::trans_item_insert_new_query(conn);
 
-    for (auto & pkg : trans.get_packages()) {
+    auto & packages = trans.get_packages();
+    for (auto & pkg : packages) {
         pkg.set_item_id(rpm_select_pk(*query_rpm_select_pk, pkg));
         if (pkg.get_item_id() == 0) {
             // insert into 'item' table, create item_id
@@ -198,6 +202,16 @@ void RpmDbUtils::insert_transaction_packages(libdnf5::utils::SQLite3 & conn, Tra
             rpm_insert(*query_rpm_insert, pkg);
         }
         TransItemDbUtils::transaction_item_insert(*query_trans_item_insert, pkg);
+    }
+
+    if (!replacements.empty()) {
+        libdnf5::utils::SQLite3::Statement insert_replacement(
+            conn, "INSERT INTO item_replaced_by (trans_item_id, by_trans_item_id) VALUES (?, ?)");
+        for (const auto & [replaced, replacement] : replacements) {
+            insert_replacement.bindv(packages[replaced].get_id(), packages[replacement].get_id());
+            insert_replacement.step();
+            insert_replacement.reset();
+        }
     }
 }
 
