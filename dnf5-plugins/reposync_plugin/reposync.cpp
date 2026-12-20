@@ -324,35 +324,48 @@ void ReposyncCommand::download_packages(const ReposyncCommand::download_list_typ
     }
 }
 
-void ReposyncCommand::delete_old_local_packages(
+bool ReposyncCommand::delete_old_local_packages(
     const libdnf5::repo::Repo & repo, const ReposyncCommand::download_list_type & pkg_list) {
     const auto repo_path = repo_download_path(repo);
 
     std::error_code ec;
     std::filesystem::recursive_directory_iterator delete_iterator(repo_path, ec);
-    if (ec) {
-        std::cerr << libdnf5::utils::sformat(
-                         _("Failed to create directory '{0}' iterator: {1}"), repo_path.string(), ec.message())
-                  << std::endl;
-        return;
+    if (ec == std::errc::no_such_file_or_directory) {
+        // No packages were selected and the destination does not exist yet.
+        return true;
     }
-
-    for (const auto & entry : delete_iterator) {
-        if (entry.is_regular_file(ec)) {
-            const auto & file_path = entry.path();
-            if (file_path.extension() == ".rpm" && !pkg_list.contains(file_path)) {
-                // Remove every *.rpm file that was not downloaded from the repo
+    bool success = true;
+    const std::filesystem::recursive_directory_iterator end;
+    while (!ec && delete_iterator != end) {
+        const auto & entry = *delete_iterator;
+        const auto & file_path = entry.path();
+        if (file_path.extension() == ".rpm" && !pkg_list.contains(file_path)) {
+            if (entry.is_regular_file(ec)) {
                 std::filesystem::remove(file_path, ec);
                 if (ec) {
                     std::cerr << libdnf5::utils::sformat(
                                      _("Failed to delete file {0}: {1}"), file_path.string(), ec.message())
                               << std::endl;
+                    success = false;
                 } else {
                     std::cout << libdnf5::utils::sformat(_("[DELETED] {}"), file_path.string()) << std::endl;
                 }
+            } else if (ec && ec != std::errc::no_such_file_or_directory) {
+                std::cerr << libdnf5::utils::sformat(
+                                 _("Failed to inspect file {0}: {1}"), file_path.string(), ec.message())
+                          << std::endl;
+                success = false;
             }
         }
+        delete_iterator.increment(ec);
     }
+    if (ec) {
+        std::cerr << libdnf5::utils::sformat(
+                         _("Failed to iterate directory '{0}': {1}"), repo_path.string(), ec.message())
+                  << std::endl;
+        return false;
+    }
+    return success;
 }
 
 bool ReposyncCommand::pgp_check_packages(const download_list_type & pkg_list) {
@@ -396,14 +409,30 @@ void ReposyncCommand::download_metadata(libdnf5::repo::Repo & repo) {
     repo.download_metadata(repo_path);
 }
 
+void ReposyncCommand::sync_repo(libdnf5::repo::Repo & repo) {
+    const auto pkg_list = get_packages_list(repo);
+    if (download_metadata_option->get_value()) {
+        download_metadata(repo);
+    }
+    download_packages(pkg_list);
+    const bool cleanup_failed = delete_option->get_value() && !delete_old_local_packages(repo, pkg_list);
+    if (gpgcheck_option->get_value() && !pgp_check_packages(pkg_list)) {
+        throw libdnf5::cli::CommandExitError(1, M_("OpenPGP signature check failed"));
+    }
+    if (cleanup_failed) {
+        throw libdnf5::cli::CommandExitError(1, M_("Failed to remove old packages"));
+    }
+}
+
 void ReposyncCommand::run() {
     auto & context = get_context();
     libdnf5::repo::RepoQuery repos_query(context.get_base());
     repos_query.filter_enabled(true);
     std::vector<std::string_view> schemes{"https://", "file://", "http://", "ftp://"};
+    bool failed = false;
     for (const auto & repo : repos_query) {
-        const auto pkg_list = get_packages_list(*repo);
         if (urls_option->get_value()) {
+            const auto pkg_list = get_packages_list(*repo);
             if (download_metadata_option->get_value()) {
                 // get list of repository remote locations (mirrors + base_url)
                 std::vector<std::string> remote_locations;
@@ -444,19 +473,18 @@ void ReposyncCommand::run() {
                 }
             }
         } else {
-            if (download_metadata_option->get_value()) {
-                download_metadata(*repo);
-            }
-            download_packages(pkg_list);
-            if (delete_option->get_value()) {
-                delete_old_local_packages(*repo, pkg_list);
-            }
-            if (gpgcheck_option->get_value()) {
-                if (!pgp_check_packages(pkg_list)) {
-                    throw libdnf5::cli::CommandExitError(1, M_("OpenPGP signature check failed"));
-                }
+            try {
+                sync_repo(*repo);
+            } catch (const std::runtime_error & ex) {
+                std::cerr << libdnf5::utils::sformat(_("Failed to synchronize repository \"{}\":"), repo->get_id())
+                          << '\n'
+                          << libdnf5::format(ex, libdnf5::FormatDetailLevel::Plain);
+                failed = true;
             }
         }
+    }
+    if (failed) {
+        throw libdnf5::cli::SilentCommandExitError(1);
     }
 }
 
