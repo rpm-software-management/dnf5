@@ -30,6 +30,8 @@ constexpr const char * REPOID_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmno
 #include "libdnf5/common/exception.hpp"
 #include "libdnf5/conf/const.hpp"
 #include "libdnf5/utils/bgettext/bgettext-mark-domain.h"
+#include "libdnf5/utils/fs/file.hpp"
+#include "libdnf5/utils/fs/temp.hpp"
 #include "libdnf5/utils/fs/utils.hpp"
 
 extern "C" {
@@ -49,10 +51,12 @@ extern "C" {
 #include <unistd.h>
 #include <utime.h>
 
+#include <array>
 #include <cerrno>
 #include <cstring>
 #include <ctime>
 #include <filesystem>
+#include <optional>
 #include <set>
 
 namespace libdnf5::repo {
@@ -554,16 +558,63 @@ void Repo::internalize() {
 
 namespace {
 
+// Only reuse parsed metadata when the repository index is byte-for-byte unchanged.
+bool equal_repository_indexes(const std::filesystem::path & first, const std::filesystem::path & second) {
+    std::error_code ec;
+    if (!std::filesystem::is_regular_file(first, ec) || !std::filesystem::is_regular_file(second, ec)) {
+        return false;
+    }
+
+    try {
+        utils::fs::File first_file(first, "rb");
+        utils::fs::File second_file(second, "rb");
+        std::array<char, 4096> first_buffer, second_buffer;
+        bool nonempty = false;
+        while (true) {
+            auto size = first_file.read(first_buffer.data(), first_buffer.size());
+            if (size != second_file.read(second_buffer.data(), second_buffer.size()) ||
+                std::memcmp(first_buffer.data(), second_buffer.data(), size) != 0) {
+                return false;
+            }
+            nonempty = nonempty || size != 0;
+            if (size < first_buffer.size()) {
+                return nonempty;
+            }
+        }
+    } catch (const FileSystemError &) {
+        return false;
+    }
+}
+
 // Reflink-or-copy every entry from a flat cache directory into `dest_dir`.
 // Regular files are reflinked when possible; other entry types fall back to std::filesystem::copy.
 void reflink_or_copy_cache(
-    const std::filesystem::path & src_dir, const std::filesystem::path & dest_dir, std::error_code & ec) {
+    const std::filesystem::path & src_dir,
+    const std::filesystem::path & dest_dir,
+    std::error_code & ec,
+    bool replace_entries = false) {
+    std::optional<utils::fs::TempDir> staging;
+    if (replace_entries) {
+        try {
+            staging.emplace(dest_dir, ".import");
+        } catch (const FileSystemError & e) {
+            ec = std::error_code(e.get_error_code(), std::generic_category());
+            return;
+        }
+    }
+
     for (const auto & entry : std::filesystem::directory_iterator(src_dir, ec)) {
-        auto dest = dest_dir / entry.path().filename();
+        const auto name = entry.path().filename();
+        const auto dest = dest_dir / name;
+        const auto copy_dest = staging ? staging->get_path() / name : dest;
         if (entry.is_regular_file()) {
-            utils::fs::reflink_or_copy(entry.path(), dest, ec);
+            utils::fs::reflink_or_copy(entry.path(), copy_dest, ec);
         } else {
-            std::filesystem::copy(entry.path(), dest, ec);
+            std::filesystem::copy(entry.path(), copy_dest, ec);
+        }
+        // Replace the cache entry without opening the existing destination.
+        if (!ec && staging) {
+            std::filesystem::rename(copy_dest, dest, ec);
         }
         if (ec) {
             return;
@@ -607,11 +658,17 @@ bool Repo::clone_root_metadata() {
         return false;
     }
 
+    auto repodata_cachedir = std::filesystem::path(repo_cachedir) / CACHE_METADATA_DIR;
+    const auto solv_cachedir = std::filesystem::path(repo_cachedir) / CACHE_SOLV_FILES_DIR;
+    const bool preserve_solv =
+        std::filesystem::is_directory(std::filesystem::symlink_status(solv_cachedir, ec)) &&
+        equal_repository_indexes(repodata_cachedir / "repomd.xml", root_repodata_cachedir / "repomd.xml");
     auto repo_cache = RepoCache(p_impl->base, repo_cachedir);
     repo_cache.remove_metadata();
-    repo_cache.remove_solv_files();
+    if (!preserve_solv) {
+        repo_cache.remove_solv_files();
+    }
 
-    auto repodata_cachedir = std::filesystem::path(repo_cachedir) / CACHE_METADATA_DIR;
     auto root_repodata_metalink = std::filesystem::path(root_repo_cachedir) / CACHE_METALINK_FILE;
     auto root_repodata_mirrorlist = std::filesystem::path(root_repo_cachedir) / CACHE_MIRRORLIST_FILE;
     std::filesystem::create_directories(repodata_cachedir, ec);
@@ -631,15 +688,17 @@ bool Repo::clone_root_metadata() {
             repodata_cachedir.c_str(),
             ec.message());
         repo_cache.remove_metadata();
+        if (preserve_solv) {
+            repo_cache.remove_solv_files();
+        }
         return false;
     }
 
     auto root_solv_cachedir = std::filesystem::path(root_repo_cachedir) / CACHE_SOLV_FILES_DIR;
-    auto solv_cachedir = std::filesystem::path(repo_cachedir) / CACHE_SOLV_FILES_DIR;
     if (std::filesystem::exists(root_solv_cachedir, ec)) {
         std::filesystem::create_directories(solv_cachedir, ec);
         if (!ec) {
-            reflink_or_copy_cache(root_solv_cachedir, solv_cachedir, ec);
+            reflink_or_copy_cache(root_solv_cachedir, solv_cachedir, ec, preserve_solv);
         }
     }
     if (ec) {
