@@ -53,7 +53,13 @@ void SystemUpgradeCommand::set_parent_command() {
 }
 
 void SystemUpgradeCommand::set_argument_parser() {
-    get_argument_parser_command()->set_description(_("Prepare system for upgrade to a new release"));
+    auto & cmd = *get_argument_parser_command();
+    cmd.set_description(_("Prepare system for upgrade to a new release"));
+    cmd.set_long_description(
+        _("The system-upgrade command upgrades the system to a new major release. "
+          "First, \"download\" fetches packages for the target release (requires --releasever), "
+          "then \"reboot\" applies them offline. Ensure the system is fully upgraded first "
+          "(\"dnf --refresh upgrade\")."));
 }
 
 void SystemUpgradeCommand::register_subcommands() {
@@ -70,6 +76,30 @@ void SystemUpgradeDownloadCommand::set_argument_parser() {
     auto & cmd = *get_argument_parser_command();
 
     cmd.set_description(_("Download everything needed to upgrade to a new release"));
+    cmd.set_long_description(
+        _("Downloads all packages needed to upgrade to a new major release and checks that they "
+          "can be installed. Requires --releasever (e.g. \"dnf system-upgrade download --releasever=42\"). "
+          "The given release must be newer than the current system release."));
+
+    // --releasever is required for this subcommand.  It already exists as a
+    // global option (parser.add_new_named_arg + global_options_group, not
+    // Command::named_args), but registering a local copy here makes
+    // `download --help` self-contained and signals that it is expected.
+    // Duplicate long_name is allowed; parsing is first-match on the local
+    // extended_named_args list.
+    auto * releasever_arg = parser.add_new_named_arg("releasever");
+    releasever_arg->set_long_name("releasever");
+    releasever_arg->set_has_value(true);
+    releasever_arg->set_arg_value_help("RELEASEVER");
+    releasever_arg->set_description(_("Required. The version to upgrade to (e.g. 42 or rawhide)"));
+    releasever_arg->set_parse_hook_func([&ctx](
+                                            [[maybe_unused]] libdnf5::cli::ArgumentParser::NamedArg * arg,
+                                            [[maybe_unused]] const char * option,
+                                            const char * value) {
+        ctx.get_base().get_vars()->set("releasever", value, libdnf5::Vars::Priority::COMMANDLINE);
+        return true;
+    });
+    cmd.register_named_arg(releasever_arg);
 
     no_downgrade =
         dynamic_cast<libdnf5::OptionBool *>(parser.add_init_value(std::make_unique<libdnf5::OptionBool>(false)));
