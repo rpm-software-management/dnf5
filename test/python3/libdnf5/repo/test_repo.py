@@ -17,6 +17,9 @@
 # You should have received a copy of the GNU General Public License
 # along with libdnf.  If not, see <https://www.gnu.org/licenses/>.
 
+from pathlib import Path
+import shutil
+import tempfile
 import unittest
 
 import libdnf5.base
@@ -122,3 +125,65 @@ class TestRepo(base_test_case.BaseTestCase):
                 proxy_option = (option.first, option.second.get_value_string())
 
         self.assertEqual(proxy_option, ('proxy', 'abcd'))
+
+
+class TestRepositoryCache(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.system_cache = self.root / "system"
+        self.user_cache = self.root / "user"
+        fixture = Path(base_test_case.PROJECT_SOURCE_DIR) / "test/data/repos-repomd/repomd-repo1"
+        self.repository = shutil.copytree(fixture, self.root / "repo")
+
+    def load_repo(self, cache, optional_metadata):
+        base = libdnf5.base.Base()
+        config = base.get_config()
+        config.installroot = str(self.root / "installroot")
+        config.cachedir = str(cache)
+        config.system_cachedir = str(self.system_cache)
+        config.logdir = str(self.root / "logs")
+        config.plugins = False
+        config.optional_metadata_types = optional_metadata
+        base.get_vars().get().set("arch", "x86_64")
+        base.setup()
+
+        repo_sack = base.get_repo_sack()
+        repo = repo_sack.create_repo("test-repo")
+        repo.get_config().baseurl = self.repository.as_uri()
+        repo.get_config().skip_if_unavailable = False
+        repo_sack.load_repos(libdnf5.repo.Repo.Type_AVAILABLE)
+        return sorted(pkg.get_nevra() for pkg in libdnf5.rpm.PackageQuery(base))
+
+    def test_preserve_filelists_when_importing_unchanged_system_cache(self):
+        packages = self.load_repo(self.system_cache, [])
+        self.assertTrue(packages)
+        self.assertEqual(self.load_repo(self.user_cache, ["filelists"]), packages)
+        (filelists,) = self.user_cache.glob("test-repo-*/solv/test-repo-filelists.solvx")
+        primary = filelists.with_name("test-repo.solv")
+        primary_inode = primary.stat().st_ino
+
+        # The system cache has primary data but no file list. Importing it
+        # should replace the primary file without disturbing the file list.
+        self.assertEqual(self.load_repo(self.user_cache, ["other"]), packages)
+        self.assertTrue(filelists.with_name("test-repo-other.solvx").is_file())
+        self.assertTrue(filelists.is_file(), "Importing an unchanged repository evicted the parsed file list")
+        self.assertNotEqual(primary.stat().st_ino, primary_inode)
+
+    def test_discard_filelists_when_importing_changed_system_cache(self):
+        packages = self.load_repo(self.user_cache, ["filelists"])
+        self.assertTrue(packages)
+        (filelists,) = self.user_cache.glob("test-repo-*/solv/test-repo-filelists.solvx")
+
+        # Change only the repository revision, leaving the package data intact.
+        repomd = self.repository / "repodata/repomd.xml"
+        old_index = repomd.read_bytes()
+        new_index = old_index.replace(b"<revision>1550000000</revision>", b"<revision>1550000001</revision>")
+        self.assertNotEqual(old_index, new_index)
+        repomd.write_bytes(new_index)
+        self.assertEqual(self.load_repo(self.system_cache, []), packages)
+
+        self.assertEqual(self.load_repo(self.user_cache, ["other"]), packages)
+        self.assertTrue(filelists.with_name("test-repo-other.solvx").is_file())
+        self.assertFalse(filelists.exists(), "Importing a changed repository kept the old parsed file list")
