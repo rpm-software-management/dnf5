@@ -57,3 +57,14 @@ Given I use repository "repoquery-files"
       """
       a-0:1.0-1.fc29.x86_64
       """
+
+
+Scenario: find the owners of a directory with a trailing slash
+Given I use repository "dnf-ci-install-conflicts"
+ When I execute dnf with args "repoquery --file /usr/lib/package/"
+ Then the exit code is 0
+  And stdout is
+      """
+      package-one-0:1.0-1.x86_64
+      package-two-0:1.0-1.x86_64
+      """

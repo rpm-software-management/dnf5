@@ -20,8 +20,10 @@
 #include "libdnf5-cli/output/provides.hpp"
 
 #include "key_value_table.hpp"
+#include "utils/string.hpp"
 
 #include <libdnf5/common/sack/match_string.hpp>
+#include <libdnf5/utils/patterns.hpp>
 #include <libsmartcols/libsmartcols.h>
 
 #include <iostream>
@@ -51,6 +53,15 @@ struct libscols_table * create_provides_heading_table(IPackage & package) {
 }
 
 
+std::string get_file_pattern(const char * spec) {
+    std::string pattern(spec);
+    if (!utils::is_glob_pattern(spec)) {
+        utils::string::strip_trailing_slashes(pattern);
+    }
+    return pattern;
+}
+
+
 struct libscols_table * create_provides_table(IPackage & package, const char * spec, int match) {
     struct libscols_table * table = scols_new_table();
     // don't print provides if don't match for at least one
@@ -74,7 +85,7 @@ struct libscols_table * create_provides_table(IPackage & package, const char * s
             break;
         }
         case ProvidesMatchedBy::FILENAME: {
-            std::string pattern(spec);
+            const auto pattern = get_file_pattern(spec);
             for (const auto & file : package.get_files()) {
                 if (sack::match_string(file, sack::QueryCmp::GLOB, pattern)) {
                     add_line_into_provides_table(table, "Filename", file.c_str());
@@ -83,7 +94,7 @@ struct libscols_table * create_provides_table(IPackage & package, const char * s
             break;
         }
         case ProvidesMatchedBy::BINARY: {
-            std::string pattern(spec);
+            const auto pattern = get_file_pattern(spec);
             std::vector<std::string> prefix{"/bin/", "/sbin/", "/usr/bin/", "/usr/sbin/"};
             for (const auto & file : package.get_files()) {
                 for (const auto & p : prefix) {
