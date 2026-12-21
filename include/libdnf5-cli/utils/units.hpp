@@ -35,10 +35,6 @@ LIBDNF_CLI_API std::pair<float, const char *> to_size(int64_t num);
 
 LIBDNF_CLI_API std::string format_size_aligned(int64_t num);
 
-/// Format a size with a unit, not aligned. Bytes are printed without decimals ("512 B"),
-/// larger units with one decimal place ("2.3 GiB").
-LIBDNF_CLI_API std::string format_size(int64_t num);
-
 
 }  // namespace libdnf5::cli::utils::units
 

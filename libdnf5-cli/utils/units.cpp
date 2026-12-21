@@ -56,14 +56,4 @@ std::string format_size_aligned(int64_t num) {
 }
 
 
-std::string format_size(int64_t num) {
-    auto [value, unit] = to_size(num);
-    // Plain bytes are exact integers, larger units keep one decimal place so that e.g. 2.3 GiB is not shown as 2 GiB.
-    if (unit == SIZE_UNITS[0]) {
-        return fmt::format("{0:.0f} {1:s}", value, unit);
-    }
-    return fmt::format("{0:.1f} {1:s}", value, unit);
-}
-
-
 }  // namespace libdnf5::cli::utils::units
