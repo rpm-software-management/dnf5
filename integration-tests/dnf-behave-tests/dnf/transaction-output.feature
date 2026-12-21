@@ -39,7 +39,7 @@ Scenario: Packages in transaction are sorted by NEVRA
     And stderr matches line by line
       """
       <REPOSYNC>
-      Total size of inbound packages is .. KiB. Need to download .. KiB.
+      Total size of inbound packages is \d+\.\d KiB. Need to download \d+\.\d KiB.
       After this operation, . B extra will be used \(install . B, remove . B\).
       [ 1/11] wget-0:1.19.5-5.fc29.x86_64     100% |  .\d\.\d   B/s |  .\d\.\d KiB |  \d\dm\d\ds
       [ 2/11] flac-0:1.3.2-8.fc29.x86_64      100% |  .\d\.\d   B/s |  .\d\.\d KiB |  \d\dm\d\ds
