@@ -1020,6 +1020,16 @@ static void print_versions(Context & context) {
     }
 }
 
+// Formats a size with a unit. Bytes are printed without decimals ("512 B"), larger units with one decimal place
+// ("2.3 GiB") so that e.g. 2.3 GiB is not shown as 2 GiB.
+static std::string format_size_summary(int64_t num) {
+    const auto [value, unit] = libdnf5::cli::utils::units::to_size(num);
+    if (std::strcmp(unit, "B") == 0) {
+        return fmt::format("{:.0f} {:s}", value, unit);
+    }
+    return fmt::format("{:.1f} {:s}", value, unit);
+}
+
 static void print_transaction_size_stats(Context & context) {
     unsigned long long int in_pkgs_size{0};
     unsigned long long int download_pkgs_size{0};
@@ -1049,46 +1059,28 @@ static void print_transaction_size_stats(Context & context) {
     }
 
     if (in_pkgs_size != 0 && std::in_range<int64_t>(in_pkgs_size) && std::in_range<int64_t>(download_pkgs_size)) {
-        const auto [in_pkgs_size_value, in_pkgs_size_unit] =
-            libdnf5::cli::utils::units::to_size(static_cast<int64_t>(in_pkgs_size));
-        const auto [dwnl_pkgs_size_value, dwnl_pkgs_size_unit] =
-            libdnf5::cli::utils::units::to_size(static_cast<int64_t>(download_pkgs_size));
         context.print_info(libdnf5::utils::sformat(
-            _("Total size of inbound packages is {:.0f} {:s}. Need to download {:.0f} {:s}."),
-            in_pkgs_size_value,
-            in_pkgs_size_unit,
-            dwnl_pkgs_size_value,
-            dwnl_pkgs_size_unit));
+            _("Total size of inbound packages is {:s}. Need to download {:s}."),
+            format_size_summary(static_cast<int64_t>(in_pkgs_size)),
+            format_size_summary(static_cast<int64_t>(download_pkgs_size))));
     }
 
     if (!std::in_range<int64_t>(install_size) || !std::in_range<int64_t>(remove_size))
         return;
-    const auto [install_size_value, install_size_unit] =
-        libdnf5::cli::utils::units::to_size(static_cast<int64_t>(install_size));
-    const auto [remove_size_value, remove_size_unit] =
-        libdnf5::cli::utils::units::to_size(static_cast<int64_t>(remove_size));
+    const auto install_size_str = format_size_summary(static_cast<int64_t>(install_size));
+    const auto remove_size_str = format_size_summary(static_cast<int64_t>(remove_size));
     if (install_size >= remove_size) {
-        const auto [size_diff_value, size_diff_unit] =
-            libdnf5::cli::utils::units::to_size(static_cast<int64_t>(install_size - remove_size));
         context.print_info(libdnf5::utils::sformat(
-            _("After this operation, {:.0f} {:s} extra will be used (install {:.0f} {:s}, remove {:.0f} {:s})."),
-            size_diff_value,
-            size_diff_unit,
-            install_size_value,
-            install_size_unit,
-            remove_size_value,
-            remove_size_unit));
+            _("After this operation, {:s} extra will be used (install {:s}, remove {:s})."),
+            format_size_summary(static_cast<int64_t>(install_size - remove_size)),
+            install_size_str,
+            remove_size_str));
     } else {
-        const auto [size_diff_value, size_diff_unit] =
-            libdnf5::cli::utils::units::to_size(static_cast<int64_t>(remove_size - install_size));
         context.print_info(libdnf5::utils::sformat(
-            _("After this operation, {:.0f} {:s} will be freed (install {:.0f} {:s}, remove {:.0f} {:s})."),
-            size_diff_value,
-            size_diff_unit,
-            install_size_value,
-            install_size_unit,
-            remove_size_value,
-            remove_size_unit));
+            _("After this operation, {:s} will be freed (install {:s}, remove {:s})."),
+            format_size_summary(static_cast<int64_t>(remove_size - install_size)),
+            install_size_str,
+            remove_size_str));
     }
 }
 
